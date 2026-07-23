@@ -123,10 +123,8 @@ async function getAISuggestion(
     });
     const data = await response.json();
     const text = data.content[0].text;
-    console.log('Raw AI response:', text);
     return JSON.parse(text);
   } catch (e) {
-    console.error('AI suggestion failed:', e);
     return {
       verse: 'No os ha sobrevenido ninguna tentación que no sea humana; pero fiel es Dios.',
       verseRef: '1 Corintios 10:13',
@@ -160,7 +158,6 @@ async function callAnthropic(systemPrompt: string, userPrompt: string, maxTokens
   });
   const data = await response.json();
   const text = data.content[0].text;
-  console.log('Raw AI response:', text);
   return text;
 }
 
@@ -514,7 +511,8 @@ function WebCRM() {
   const [pendingInvitations,   setPendingInvitations]   = useState<any[]>([]);
   const [pendingInviteCount,   setPendingInviteCount]   = useState(0);
   const [selectedCircleType,   setSelectedCircleType]   = useState<'family' | 'friends' | 'ministry'>('friends');
-  const searchDebounceRef = React.useRef<ReturnType<typeof setTimeout> | null>(null);
+  const searchDebounceRef    = React.useRef<ReturnType<typeof setTimeout> | null>(null);
+  const fetchedProfileIdsRef = React.useRef<Set<string>>(new Set());
 
   // Fetch current user's profile — single source of truth
   // Auto-creates a profile from email if none exists so the gate never shows on login
@@ -659,12 +657,14 @@ function WebCRM() {
   }, [activeNav, currentUserId]);
 
   // Fetch + cache requester profiles for wall pending cards
+  // Use a ref to track already-fetched IDs so this effect only depends on wallRequests
   useEffect(() => {
     const pendingIds = wallRequests
       .filter((r: any) => r.wall_pending && !r.wall_approved && r.user_id)
       .map((r: any) => r.user_id as string);
-    const missing = Array.from(new Set(pendingIds.filter(id => !profileCache[id])));
+    const missing = Array.from(new Set(pendingIds.filter(id => !fetchedProfileIdsRef.current.has(id))));
     if (missing.length === 0) return;
+    missing.forEach(id => fetchedProfileIdsRef.current.add(id));
     supabase
       .from('profiles')
       .select('id, full_name, phone, city, country, church')
@@ -677,7 +677,7 @@ function WebCRM() {
           return next;
         });
       });
-  }, [wallRequests, profileCache]);
+  }, [wallRequests]);
 
   // Fetch wall requests when panel becomes active
   useEffect(() => {
@@ -740,17 +740,24 @@ function WebCRM() {
     if (!interName.trim() || !interEmail.trim()) { setInterErr('Nombre y email son requeridos.'); return; }
     setInterSubmitting(true); setInterErr('');
     try {
-      const tempPassword = Math.random().toString(36).slice(-10);
+      const tempPassword = Math.random().toString(36).slice(-10) + Math.random().toString(36).slice(-4).toUpperCase();
       const { error } = await supabase.auth.signUp({
         email: interEmail.trim(),
         password: tempPassword,
         options: { data: { full_name: interName.trim(), role: 'intercessor' } },
       });
       if (error) throw error;
+      const addedEmail = interEmail.trim();
       setInterName(''); setInterEmail(''); setInterPhone(''); setInterCountry(''); setInterNota('');
       setShowInterForm(false);
       const { data } = await supabase.from('profiles').select('*').in('role', ['pastor', 'intercessor']);
       setIntercessors(data ?? []);
+      // Show the temp password so the pastor can share it with the new intercessor
+      Alert.alert(
+        '✅ Intercesor añadido',
+        `Cuenta creada para ${addedEmail}.\n\nContraseña temporal:\n${tempPassword}\n\nCompártela con el intercesor para que pueda iniciar sesión y cambiarla.`,
+        [{ text: 'Copiar y cerrar', onPress: () => {} }]
+      );
     } catch (err: any) {
       setInterErr(err.message ?? 'Error al agregar');
     } finally {
@@ -765,7 +772,7 @@ function WebCRM() {
     try {
       const { data: { user } } = await supabase.auth.getUser();
       if (!user) throw new Error('No autenticado');
-      await supabase.from('profiles').upsert({
+      const { error } = await supabase.from('profiles').upsert({
         id: user.id,
         full_name: profileNombre.trim(),
         church: profileIglesia.trim() || null,
@@ -773,10 +780,8 @@ function WebCRM() {
         phone: profileTelefono.trim() || null,
         city: profileCiudad.trim() || null,
       });
-    } catch (err: any) {
-      setProfileErr(err.message ?? 'Error al guardar');
-    } finally {
-      // Always update profile state — gate resolves automatically when full_name is set
+      if (error) throw error;
+      // Only update local state on success so gate/form don't close on error
       const name = profileNombre.trim();
       setCurrentUserName(name);
       setProfile(prev => ({
@@ -788,6 +793,9 @@ function WebCRM() {
         city: profileCiudad.trim() || null,
       }));
       setProfileEditVisible(false);
+    } catch (err: any) {
+      setProfileErr(err.message ?? 'Error al guardar');
+    } finally {
       setProfileSaving(false);
     }
   };
@@ -1113,9 +1121,7 @@ function WebCRM() {
       .eq('code', joinCode.trim())
       .eq('circle_type', 'ministry')
       .single();
-    console.log('Lookup error:', lookupErr);
-    console.log('Invite found:', invite);
-    if (!invite) {
+    if (!invite || lookupErr) {
       setJoinCodeError('Código no válido');
       setJoinCodeSubmitting(false);
       return;
@@ -1126,7 +1132,6 @@ function WebCRM() {
       circle_type: 'ministry',
       status:      'accepted',
     });
-    console.log('Insert error:', insertErr);
     setJoinCodeSubmitting(false);
     if (insertErr) {
       setJoinCodeError('No se pudo unir. Intenta de nuevo.');
