@@ -348,6 +348,17 @@ function WebCRM() {
   const [modoHoy,     setModoHoy]     = useState(false);
   const [activeNav,   setActiveNav]   = useState<NavKey>('incoming');
 
+  // On narrow/mobile web the sidebar sits on top; after picking a section,
+  // scroll down to the content so the tap doesn't look like nothing happened.
+  const scrollToContent = () => {
+    if (IS_NARROW && typeof document !== 'undefined') {
+      setTimeout(() => {
+        const el = document.getElementById('crm-content-anchor');
+        if (el && (el as any).scrollIntoView) (el as any).scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 60);
+    }
+  };
+
   const STATUS_KEYS: readonly NavKey[] = ['incoming', 'in_battle', 'victory'];
   const statusFilter = STATUS_KEYS.includes(activeNav) ? activeNav : undefined;
 
@@ -1460,7 +1471,7 @@ function WebCRM() {
             <Pressable
               key={c.key}
               style={[w.navItem, memberCircle === c.key && w.navItemActive]}
-              onPress={() => { setMemberCircle(c.key as any); setMemberShowForm(false); setCircleTab('members'); }}
+              onPress={() => { setMemberCircle(c.key as any); setMemberShowForm(false); setCircleTab('members'); scrollToContent(); }}
             >
               <Ionicons name={c.icon as any} size={18} color={memberCircle === c.key ? '#a78bfa' : '#475569'} />
               <Text style={[w.navLabel, memberCircle === c.key && w.navLabelActive]}>{c.label}</Text>
@@ -1567,7 +1578,7 @@ function WebCRM() {
         </View>
 
         {/* Main area */}
-        <View style={{ flex: 1 }}>
+        <View style={{ flex: 1 }} nativeID="crm-content-anchor">
           <View style={[w.statsBar, { alignItems: 'center' }]}>
             <Text style={{ color: '#fff', fontSize: 18, fontWeight: '600', flex: 1 }}>
               {MEMBER_CIRCLES.find(c => c.key === memberCircle)?.label ?? 'Personal'}
@@ -2184,6 +2195,7 @@ function WebCRM() {
                 setSelected(null);
                 setShowNewForm(false);
                 setShowInterForm(false);
+                scrollToContent();
               }}
             >
               <Ionicons name={item.icon as any} size={18} color={isActive ? '#a78bfa' : '#475569'} />
@@ -2212,7 +2224,7 @@ function WebCRM() {
       </View>
 
       {/* ══════════════════ RIGHT AREA ══════════════════ */}
-      <View style={{ flex: 1 }}>
+      <View style={{ flex: 1 }} nativeID="crm-content-anchor">
 
         {/* Stats bar */}
         <View style={w.statsBar}>
