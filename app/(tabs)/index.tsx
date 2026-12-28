@@ -5,6 +5,7 @@ import React, { useCallback, useEffect, useState } from 'react';
 import {
   ActivityIndicator,
   Alert,
+  Dimensions,
   FlatList,
   Linking,
   Modal,
@@ -2230,7 +2231,7 @@ function WebCRM() {
 
         {/* ══ PARED DE ORACIÓN PANEL ══ */}
         {activeNav === 'wall' ? (
-          <View style={{ flex: 1, flexDirection: 'row' }}>
+          <View style={w.contentRow}>
             {/* Wall list */}
             <View style={[w.feed, { borderRightWidth: 1, borderRightColor: 'rgba(255,255,255,0.06)' }]}>
               {/* Tabs: Aprobadas / Pendientes */}
@@ -2419,7 +2420,7 @@ function WebCRM() {
           </View>
 
         ) : activeNav === 'intercesores' ? (
-          <View style={{ flex: 1, flexDirection: 'row' }}>
+          <View style={w.contentRow}>
             {/* Member directory */}
             <View style={[w.feed, { borderRightWidth: 1, borderRightColor: 'rgba(255,255,255,0.06)' }]}>
               <View style={[w.feedTopBar, { flexDirection: 'column', alignItems: 'stretch', gap: 10 }]}>
@@ -2606,7 +2607,7 @@ function WebCRM() {
 
         ) : activeNav === 'ajustes' ? (
           /* ══ AJUSTES — GESTIÓN DE USUARIOS ══ */
-          <View style={{ flex: 1, flexDirection: 'row' }}>
+          <View style={w.contentRow}>
             <View style={[w.feed, { borderRightWidth: 0 }]}>
               <View style={w.feedTopBar}>
                 <View style={{ flex: 1, flexDirection: 'row', alignItems: 'center', gap: 10 }}>
@@ -3958,11 +3959,19 @@ export default function HomeScreen() {
 // ─────────────────────────────────────────────────────────────
 //  WEB STYLES
 // ─────────────────────────────────────────────────────────────
+// Responsive: phones/narrow browsers stack the layout vertically instead of
+// forcing the fixed-width 3-column desktop CRM (which overflowed horizontally).
+const IS_NARROW = Platform.OS === 'web' && Dimensions.get('window').width < 820;
+
 const w = StyleSheet.create({
-  root:    { flex: 1, flexDirection: 'row', backgroundColor: '#020617', height: '100vh' as any },
+  root:    IS_NARROW
+    ? { flex: 1, flexDirection: 'column', backgroundColor: '#020617', minHeight: '100vh' as any }
+    : { flex: 1, flexDirection: 'row', backgroundColor: '#020617', height: '100vh' as any },
 
   // Sidebar
-  sidebar:         { width: 240, backgroundColor: '#0f0f1a', borderRightWidth: 1, borderRightColor: 'rgba(255,255,255,0.06)', padding: 20, paddingTop: 24 },
+  sidebar:         IS_NARROW
+    ? { width: '100%' as any, backgroundColor: '#0f0f1a', borderBottomWidth: 1, borderBottomColor: 'rgba(255,255,255,0.06)', padding: 16, paddingTop: 20 }
+    : { width: 240, backgroundColor: '#0f0f1a', borderRightWidth: 1, borderRightColor: 'rgba(255,255,255,0.06)', padding: 20, paddingTop: 24 },
   sidebarBrand:    { flexDirection: 'row', alignItems: 'center', gap: 10, marginBottom: 24 },
   sidebarBrandTxt: { fontSize: 18, fontFamily: 'serif', fontWeight: '700', color: '#fff' },
   pastorRow:       { flexDirection: 'row', alignItems: 'center', gap: 10, marginBottom: 20 },
@@ -3989,17 +3998,22 @@ const w = StyleSheet.create({
   signOutTxt:    { fontSize: 13, color: '#475569' },
 
   // Stats bar
-  statsBar:  { flexDirection: 'row', gap: 8, padding: 16, borderBottomWidth: 1, borderBottomColor: 'rgba(255,255,255,0.06)' },
-  statCard:  { flex: 1, backgroundColor: '#0f0f1a', borderWidth: 1, borderColor: 'rgba(255,255,255,0.06)', borderRadius: 12, padding: 16 },
+  statsBar:  { flexDirection: 'row', flexWrap: 'wrap' as any, gap: 8, padding: 16, borderBottomWidth: 1, borderBottomColor: 'rgba(255,255,255,0.06)' },
+  statCard:  IS_NARROW
+    ? { flexGrow: 1, flexBasis: '45%' as any, minWidth: 130, backgroundColor: '#0f0f1a', borderWidth: 1, borderColor: 'rgba(255,255,255,0.06)', borderRadius: 12, padding: 16 }
+    : { flex: 1, backgroundColor: '#0f0f1a', borderWidth: 1, borderColor: 'rgba(255,255,255,0.06)', borderRadius: 12, padding: 16 },
   statNum:   { fontSize: 28, fontWeight: '600' },
   statLbl:   { fontSize: 11, color: '#475569', marginTop: 4 },
 
-  // Columns
-  columns:   { flex: 1, flexDirection: 'row' },
+  // Columns — stack vertically on narrow screens
+  columns:   IS_NARROW ? { flex: 1, flexDirection: 'column' } : { flex: 1, flexDirection: 'row' },
+  contentRow:IS_NARROW ? { flex: 1, flexDirection: 'column' } : { flex: 1, flexDirection: 'row' },
 
-  // Feed
-  feed:      { flex: 1, borderRightWidth: 1, borderRightColor: 'rgba(255,255,255,0.06)' },
-  feedTopBar:{ flexDirection: 'row', alignItems: 'center', gap: 10, margin: 16 },
+  // Feed — give a usable min height when stacked so it doesn't collapse
+  feed:      IS_NARROW
+    ? { width: '100%' as any, minHeight: 360, borderBottomWidth: 1, borderBottomColor: 'rgba(255,255,255,0.06)' }
+    : { flex: 1, borderRightWidth: 1, borderRightColor: 'rgba(255,255,255,0.06)' },
+  feedTopBar:{ flexDirection: 'row', alignItems: 'center', gap: 10, margin: 16, flexWrap: 'wrap' as any },
   newBtn:    { flexDirection: 'row', alignItems: 'center', gap: 6, backgroundColor: '#7c3aed', paddingHorizontal: 14, paddingVertical: 8, borderRadius: 10 },
   newBtnTxt: { color: '#fff', fontSize: 13, fontWeight: '600' },
   searchBar: { flexDirection: 'row', alignItems: 'center', gap: 8, backgroundColor: '#0f0f1a', borderWidth: 1, borderColor: 'rgba(255,255,255,0.08)', borderRadius: 12, paddingHorizontal: 12, height: 40 },
@@ -4033,7 +4047,9 @@ const w = StyleSheet.create({
   hoverBtnTxt:   { color: '#fff', fontSize: 12, fontWeight: '500' },
 
   // Detail panel
-  detail:      { width: 320, backgroundColor: '#0f0f1a', borderLeftWidth: 1, borderLeftColor: 'rgba(255,255,255,0.06)' },
+  detail:      IS_NARROW
+    ? { width: '100%' as any, backgroundColor: '#0f0f1a', borderTopWidth: 1, borderTopColor: 'rgba(255,255,255,0.06)' }
+    : { width: 320, backgroundColor: '#0f0f1a', borderLeftWidth: 1, borderLeftColor: 'rgba(255,255,255,0.06)' },
   detailEmpty: { color: '#334155', fontSize: 15, marginTop: 12 },
   detailName:  { color: '#fff', fontSize: 18, fontWeight: '600', flex: 1 },
   prayerBox:   { backgroundColor: '#020617', borderRadius: 12, padding: 16, marginBottom: 20 },
