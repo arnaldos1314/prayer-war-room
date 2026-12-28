@@ -3965,7 +3965,7 @@ const IS_NARROW = Platform.OS === 'web' && Dimensions.get('window').width < 820;
 
 const w = StyleSheet.create({
   root:    IS_NARROW
-    ? { flex: 1, flexDirection: 'column', backgroundColor: '#020617', minHeight: '100vh' as any }
+    ? { flexDirection: 'column', backgroundColor: '#020617', height: '100vh' as any, overflowY: 'auto' as any, overflowX: 'hidden' as any, display: 'flex' as any }
     : { flex: 1, flexDirection: 'row', backgroundColor: '#020617', height: '100vh' as any },
 
   // Sidebar
@@ -4006,12 +4006,13 @@ const w = StyleSheet.create({
   statLbl:   { fontSize: 11, color: '#475569', marginTop: 4 },
 
   // Columns — stack vertically on narrow screens
-  columns:   IS_NARROW ? { flex: 1, flexDirection: 'column' } : { flex: 1, flexDirection: 'row' },
-  contentRow:IS_NARROW ? { flex: 1, flexDirection: 'column' } : { flex: 1, flexDirection: 'row' },
+  columns:   IS_NARROW ? { flexDirection: 'column' } : { flex: 1, flexDirection: 'row' },
+  contentRow:IS_NARROW ? { flexDirection: 'column' } : { flex: 1, flexDirection: 'row' },
 
-  // Feed — give a usable min height when stacked so it doesn't collapse
+  // Feed — concrete height when stacked so inner flex:1 ScrollViews can scroll;
+  // the outer root scrolls to reveal the detail panel stacked below.
   feed:      IS_NARROW
-    ? { width: '100%' as any, minHeight: 360, borderBottomWidth: 1, borderBottomColor: 'rgba(255,255,255,0.06)' }
+    ? { width: '100%' as any, height: '72vh' as any, borderBottomWidth: 1, borderBottomColor: 'rgba(255,255,255,0.06)' }
     : { flex: 1, borderRightWidth: 1, borderRightColor: 'rgba(255,255,255,0.06)' },
   feedTopBar:{ flexDirection: 'row', alignItems: 'center', gap: 10, margin: 16, flexWrap: 'wrap' as any },
   newBtn:    { flexDirection: 'row', alignItems: 'center', gap: 6, backgroundColor: '#7c3aed', paddingHorizontal: 14, paddingVertical: 8, borderRadius: 10 },
