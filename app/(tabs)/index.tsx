@@ -342,6 +342,30 @@ const CountrySelect = ({ value, onChange }: { value: string; onChange: (v: strin
 };
 
 // ─────────────────────────────────────────────────────────────
+//  WHATSAPP HELPERS
+//  Build wa.me links (open a chat, optionally pre-filled) and group-share
+//  links (open WhatsApp with a message ready to paste into a community/group).
+// ─────────────────────────────────────────────────────────────
+const waDigits = (phone?: string | null) => (phone || '').replace(/[^0-9]/g, '');
+
+// Open a 1:1 chat with a person, optionally with a pre-written message.
+const openWhatsApp = (phone?: string | null, message?: string) => {
+  const num = waDigits(phone);
+  const text = message ? `?text=${encodeURIComponent(message)}` : '';
+  if (!num) {
+    // No number on file — open WhatsApp's share sheet so the pastor picks the chat.
+    Linking.openURL(`https://wa.me/${text}`);
+    return;
+  }
+  Linking.openURL(`https://wa.me/${num}${text}`);
+};
+
+// Open WhatsApp with a message ready to paste (into a group/community/status).
+const shareWhatsApp = (message: string) => {
+  Linking.openURL(`https://wa.me/?text=${encodeURIComponent(message)}`);
+};
+
+// ─────────────────────────────────────────────────────────────
 //  WEB CRM LAYOUT  (real Supabase data)
 // ─────────────────────────────────────────────────────────────
 function WebCRM() {
@@ -3187,12 +3211,12 @@ function WebCRM() {
                               onPress={() => updateStatus(item.id, 'victory')}>
                               <Text style={w.hoverBtnTxt}>Victoria</Text>
                             </Pressable>
-                            {item.content.includes('wa.me') && (
-                              <Pressable style={[w.hoverBtn, { backgroundColor: '#14532d' }]}
-                                onPress={() => Linking.openURL('https://wa.me/')}>
-                                <Text style={w.hoverBtnTxt}>WhatsApp</Text>
-                              </Pressable>
-                            )}
+                            <Pressable style={[w.hoverBtn, { backgroundColor: '#14532d' }]}
+                              onPress={() => shareWhatsApp(
+                                `🙏 Petición de oración${item.urgent ? ' (URGENTE)' : ''} — ${item.category ?? ''}: "${(item.content || '').slice(0, 200)}". Oremos juntos. 🕊️`
+                              )}>
+                              <Text style={w.hoverBtnTxt}>WhatsApp</Text>
+                            </Pressable>
                           </View>
                         )}
                       </View>
@@ -3382,8 +3406,14 @@ function WebCRM() {
                     <Text style={{ color: '#e2e8f0', fontSize: 15, flex: 1 }}>
                       {localAssign[selected.id] ?? selected.assigned_to ?? 'Sin asignar'}
                     </Text>
-                    <Pressable style={w.contactBtn} onPress={() => Linking.openURL('https://wa.me/')}>
-                      <Text style={{ color: '#a78bfa', fontSize: 13, fontWeight: '600' }}>Contactar</Text>
+                    <Pressable
+                      style={w.contactBtn}
+                      onPress={() => openWhatsApp(
+                        undefined,
+                        `Hola ${(localAssign[selected.id] ?? selected.assigned_to ?? '').split(' ')[0]}, te asigné una nueva petición de oración en el War Room: "${(selected.content || '').slice(0, 120)}". ¡Gracias por interceder! 🙏`
+                      )}
+                    >
+                      <Text style={{ color: '#a78bfa', fontSize: 13, fontWeight: '600' }}>Avisar por WhatsApp</Text>
                     </Pressable>
                   </View>
                 ) : (
@@ -3420,9 +3450,27 @@ function WebCRM() {
                   <Text style={w.saveNoteTxt}>{noteSaving ? 'Guardando…' : 'Guardar nota'}</Text>
                 </Pressable>
 
-                {/* WhatsApp — first action */}
-                <Pressable style={w.whatsappBtn} onPress={() => Linking.openURL('https://wa.me/')}>
+                {/* WhatsApp — first action: contact the requester with context */}
+                <Pressable
+                  style={w.whatsappBtn}
+                  onPress={() => openWhatsApp(
+                    requesterProfile?.phone,
+                    `Hola ${requesterProfile?.full_name?.split(' ')[0] ?? ''}, soy ${currentUserName || 'tu pastor'}. Estamos orando por tu petición: "${(selected.content || '').slice(0, 120)}". Dios te bendiga. 🙏`
+                  )}
+                >
                   <Text style={w.whatsappTxt}>📲 Contactar por WhatsApp</Text>
+                </Pressable>
+
+                {/* Share to the congregation's WhatsApp group/community */}
+                <Pressable
+                  style={w.shareGroupBtn}
+                  onPress={() => shareWhatsApp(
+                    selected.status === 'victory'
+                      ? `🏆 ¡Testimonio de victoria! Dios respondió la oración por ${selected.category ?? 'esta petición'}${selected.testimony ? `: "${selected.testimony}"` : ''}. ¡Gloria a Dios! 🙌`
+                      : `🙏 Petición de oración para la congregación${selected.urgent ? ' (URGENTE)' : ''} — ${selected.category ?? ''}: "${(selected.content || '').slice(0, 200)}". Oremos juntos. 🕊️`
+                  )}
+                >
+                  <Text style={w.shareGroupTxt}>👥 Compartir al grupo</Text>
                 </Pressable>
 
                 {/* ✨ AI Suggestion button */}
@@ -4090,6 +4138,8 @@ const w = StyleSheet.create({
   saveNoteTxt:  { color: '#a78bfa', fontSize: 14, fontWeight: '600' },
   whatsappBtn:  { backgroundColor: 'rgba(37,211,102,0.1)', borderWidth: 1, borderColor: 'rgba(37,211,102,0.3)', borderRadius: 12, height: 44, alignItems: 'center', justifyContent: 'center', marginBottom: 12 },
   whatsappTxt:  { color: '#4ade80', fontSize: 15, fontWeight: '600' },
+  shareGroupBtn:{ backgroundColor: 'rgba(124,58,237,0.1)', borderWidth: 1, borderColor: 'rgba(124,58,237,0.3)', borderRadius: 12, height: 44, alignItems: 'center', justifyContent: 'center', marginBottom: 12 },
+  shareGroupTxt:{ color: '#a78bfa', fontSize: 15, fontWeight: '600' },
   victoriaBtn:  { backgroundColor: '#92400e', borderRadius: 12, height: 52, alignItems: 'center', justifyContent: 'center' },
   victoriaTxt:  { color: '#fbbf24', fontSize: 16, fontWeight: '600' },
 
