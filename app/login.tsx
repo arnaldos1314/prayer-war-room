@@ -219,26 +219,9 @@ export default function LoginScreen() {
                   : <Text style={s.primaryBtnTxt}>Entrar a mi War Room</Text>}
               </Pressable>
 
-              {/* Divider */}
-              <View style={s.divider}>
-                <View style={s.divLine} />
-                <Text style={s.divTxt}>o continúa con</Text>
-                <View style={s.divLine} />
-              </View>
-
-              {/* Apple — iOS only */}
-              {Platform.OS === 'ios' && (
-                <Pressable style={s.socialBtn} disabled>
-                  <Text style={s.appleLogo}></Text>
-                  <Text style={s.socialBtnTxt}>Continuar con Apple</Text>
-                </Pressable>
-              )}
-
-              {/* Google */}
-              <Pressable style={s.socialBtn} disabled>
-                <Ionicons name="logo-google" size={17} color="#2D2A3E" />
-                <Text style={s.socialBtnTxt}>Continuar con Google</Text>
-              </Pressable>
+              {/* Social login (Apple/Google) hidden until OAuth is configured in Supabase.
+                  To re-enable: restore the divider + Pressable blocks and set up the
+                  providers in Supabase → Authentication → Providers. */}
 
               <Pressable onPress={handleForgotPassword} style={s.linkRow}>
                 <Text style={s.forgotTxt}>¿Olvidaste tu contraseña?</Text>
