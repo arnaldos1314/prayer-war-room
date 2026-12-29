@@ -2468,12 +2468,14 @@ function WebCRM() {
                   Peticiones públicas de la congregación
                 </Text>
                 {[
-                  { label: 'Aprobadas',     val: wallRequests.filter((r: any) => r.wall_approved).length,                     color: '#4ade80' },
-                  { label: 'Pendientes',    val: wallRequests.filter((r: any) => r.wall_pending && !r.wall_approved).length,   color: '#fbbf24' },
-                  { label: 'Total oraciones', val: wallRequests.reduce((s: number, r: any) => s + (r.pray_count ?? 0), 0), color: '#4B3FA6' },
+                  { label: 'Aprobadas',     val: wallRequests.filter((r: any) => r.wall_approved).length,                     grad: ['#4A8C7B','#5DCAA5'] as const },
+                  { label: 'Pendientes',    val: wallRequests.filter((r: any) => r.wall_pending && !r.wall_approved).length,   grad: ['#C99A3E','#E0B85C'] as const },
+                  { label: 'Total oraciones', val: wallRequests.reduce((s: number, r: any) => s + (r.pray_count ?? 0), 0), grad: ['#6D5BD0','#8B7FE8'] as const },
                 ].map(stat => (
-                  <View key={stat.label} style={[w.statCard, { marginBottom: 10 }]}>
-                    <Text style={[w.statNum, { color: stat.color }]}>{stat.val}</Text>
+                  <View key={stat.label} style={[w.statCard, { marginBottom: 10 }, Platform.OS==='web'
+                    ? ({ backgroundImage: `linear-gradient(145deg, ${stat.grad[0]}, ${stat.grad[1]})` } as any)
+                    : { backgroundColor: stat.grad[0] }]}>
+                    <Text style={w.statNum}>{stat.val}</Text>
                     <Text style={w.statLbl}>{stat.label}</Text>
                   </View>
                 ))}
@@ -2888,13 +2890,15 @@ function WebCRM() {
                 {/* ROW 1 — Metric cards */}
                 <View style={{ flexDirection: 'row', gap: 10 }}>
                   {[
-                    { label: 'Total peticiones',    val: String(total),         color: '#4B3FA6' },
-                    { label: 'Tasa de victoria',    val: `${victoryRate}%`,     color: '#4ade80' },
-                    { label: 'Promedio en batalla', val: `${avgDays}d`,         color: '#60a5fa' },
-                    { label: 'Países alcanzados',   val: String(countriesSet.size), color: '#fbbf24' },
+                    { label: 'Total peticiones',    val: String(total),             grad: ['#6D5BD0','#8B7FE8'] as const },
+                    { label: 'Tasa de victoria',    val: `${victoryRate}%`,         grad: ['#4A8C7B','#5DCAA5'] as const },
+                    { label: 'Promedio en batalla', val: `${avgDays}d`,             grad: ['#3B7BB8','#5DA0DD'] as const },
+                    { label: 'Países alcanzados',   val: String(countriesSet.size), grad: ['#C99A3E','#E0B85C'] as const },
                   ].map(m => (
-                    <View key={m.label} style={[w.statCard, { flex: 1 }]}>
-                      <Text style={[w.statNum, { color: m.color, fontSize: 32 }]}>{m.val}</Text>
+                    <View key={m.label} style={[w.statCard, { flex: 1 }, Platform.OS==='web'
+                      ? ({ backgroundImage: `linear-gradient(145deg, ${m.grad[0]}, ${m.grad[1]})` } as any)
+                      : { backgroundColor: m.grad[0] }]}>
+                      <Text style={w.statNum}>{m.val}</Text>
                       <Text style={w.statLbl}>{m.label}</Text>
                     </View>
                   ))}
