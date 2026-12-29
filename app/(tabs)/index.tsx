@@ -2253,12 +2253,15 @@ function WebCRM() {
         {/* Stats bar */}
         <View style={w.statsBar}>
           {([
-            { label: 'Activas',       val: stats.active,       color: '#4B3FA6' },
-            { label: 'Sin Asignar',   val: stats.unassigned,   color: '#6B6680' },
-            { label: 'En Batalla',    val: stats.battle,       color: '#60a5fa' },
-            { label: 'Victorias hoy', val: stats.victoriasHoy, color: '#fbbf24' },
+            { label: 'Activas',       val: stats.active,       color: '#6D5BD0', tint: 'rgba(109,91,208,0.12)', icon: 'flame-outline' },
+            { label: 'Sin Asignar',   val: stats.unassigned,   color: '#E8846B', tint: 'rgba(232,132,107,0.14)', icon: 'alert-circle-outline' },
+            { label: 'En Batalla',    val: stats.battle,       color: '#4A8C7B', tint: 'rgba(74,140,123,0.14)', icon: 'shield-outline' },
+            { label: 'Victorias hoy', val: stats.victoriasHoy, color: '#C99A3E', tint: 'rgba(201,154,62,0.14)', icon: 'trophy-outline' },
           ] as const).map(card => (
             <View key={card.label} style={w.statCard}>
+              <View style={[w.statIcon, { backgroundColor: card.tint }]}>
+                <Ionicons name={card.icon as any} size={17} color={card.color} />
+              </View>
               <Text style={[w.statNum, { color: card.color }]}>{card.val}</Text>
               <Text style={w.statLbl}>{card.label}</Text>
             </View>
@@ -3109,7 +3112,7 @@ function WebCRM() {
             </View>
 
             {/* Filter chips */}
-            <ScrollView horizontal showsHorizontalScrollIndicator={false} style={w.chipsRow}>
+            <View style={w.chipsRow}>
               {CHIPS.map(chip => (
                 <Pressable
                   key={chip}
@@ -3119,7 +3122,7 @@ function WebCRM() {
                   <Text style={[w.chipTxt, activeChip === chip && w.chipTxtActive]}>{chip}</Text>
                 </Pressable>
               ))}
-            </ScrollView>
+            </View>
 
             {/* Cards */}
             {loading ? (
@@ -4046,11 +4049,15 @@ const C = {
 };
 const GLASS_SHADOW = { shadowColor: '#2D2A3E', shadowOpacity: 0.08, shadowRadius: 24, shadowOffset: { width: 0, height: 8 }, elevation: 4 };
 const BLUR = Platform.OS === 'web' ? ({ backdropFilter: 'blur(20px)', WebkitBackdropFilter: 'blur(20px)' } as any) : {};
+// Soft dawn gradient wash behind everything (web only) — luminous, not flat.
+const CANVAS_BG = Platform.OS === 'web'
+  ? ({ backgroundImage: 'radial-gradient(1100px 620px at 12% -8%, rgba(109,91,208,0.12), transparent 58%), radial-gradient(900px 520px at 102% 2%, rgba(232,132,107,0.10), transparent 55%), radial-gradient(700px 700px at 85% 110%, rgba(201,154,62,0.08), transparent 60%), linear-gradient(180deg, #FBF7F0 0%, #F6F1FB 100%)' } as any)
+  : { backgroundColor: '#FBF7F0' };
 
 const w = StyleSheet.create({
   root:    IS_NARROW
-    ? { flexDirection: 'column', backgroundColor: C.canvas, height: '100vh' as any, overflowY: 'auto' as any, overflowX: 'hidden' as any, display: 'flex' as any }
-    : { flex: 1, flexDirection: 'row', backgroundColor: C.canvas, height: '100vh' as any },
+    ? { flexDirection: 'column', ...CANVAS_BG, height: '100vh' as any, overflowY: 'auto' as any, overflowX: 'hidden' as any, display: 'flex' as any }
+    : { flex: 1, flexDirection: 'row', ...CANVAS_BG, height: '100vh' as any },
 
   // Sidebar — glass rail
   sidebar:         IS_NARROW
@@ -4086,8 +4093,9 @@ const w = StyleSheet.create({
   statCard:  IS_NARROW
     ? { flexGrow: 1, flexBasis: '45%' as any, minWidth: 130, backgroundColor: C.glass, ...BLUR, borderWidth: 1, borderColor: C.glassLine, borderRadius: 18, padding: 16, ...GLASS_SHADOW }
     : { flex: 1, backgroundColor: C.glass, ...BLUR, borderWidth: 1, borderColor: C.glassLine, borderRadius: 18, padding: 18, ...GLASS_SHADOW },
-  statNum:   { fontSize: 30, fontWeight: '700', letterSpacing: -0.5 },
-  statLbl:   { fontSize: 11, color: C.ink2, marginTop: 4, fontWeight: '500' },
+  statIcon:  { width: 34, height: 34, borderRadius: 11, alignItems: 'center', justifyContent: 'center', marginBottom: 12 },
+  statNum:   { fontSize: 32, fontWeight: '800', letterSpacing: -1 },
+  statLbl:   { fontSize: 11.5, color: C.ink2, marginTop: 3, fontWeight: '600' },
 
   // Columns — stack vertically on narrow screens
   columns:   IS_NARROW ? { flexDirection: 'column' } : { flex: 1, flexDirection: 'row' },
@@ -4101,8 +4109,8 @@ const w = StyleSheet.create({
   newBtnTxt: { color: '#fff', fontSize: 13, fontWeight: '700' },
   searchBar: { flexDirection: 'row', alignItems: 'center', gap: 8, backgroundColor: C.glassSoft, ...BLUR, borderWidth: 1, borderColor: C.glassLine, borderRadius: 14, paddingHorizontal: 14, height: 44 },
   searchInput:{ flex: 1, color: C.ink, fontSize: 14, outlineStyle: 'none' as any },
-  chipsRow:  { paddingHorizontal: 18, marginBottom: 6 },
-  chip:      { paddingHorizontal: 14, paddingVertical: 7, borderRadius: 99, borderWidth: 1, borderColor: C.hairline, backgroundColor: C.glassSoft, marginRight: 8 },
+  chipsRow:  { flexDirection: 'row', flexWrap: 'wrap' as any, gap: 8, paddingHorizontal: 18, marginBottom: 6 },
+  chip:      { alignSelf: 'flex-start' as any, paddingHorizontal: 14, paddingVertical: 7, borderRadius: 99, borderWidth: 1, borderColor: C.hairline, backgroundColor: C.glassSoft },
   chipActive:{ backgroundColor: C.indigo, borderColor: C.indigo },
   chipTxt:   { fontSize: 12, color: C.ink2, fontWeight: '500' },
   chipTxtActive: { color: '#fff', fontWeight: '600' },
