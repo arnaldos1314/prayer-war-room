@@ -1,16 +1,14 @@
 import { Tabs } from 'expo-router';
 import React from 'react';
-import { Platform } from 'react-native';
 
 export default function TabLayout() {
   return (
     <Tabs
       screenOptions={{
         headerShown: false,
-        tabBarStyle: Platform.select({
-          ios: { position: 'absolute' },
-          default: {},
-        }),
+        // The app uses its own in-app sidebar navigation, so hide the
+        // default Expo tab bar (the white "Home" strip at the bottom).
+        tabBarStyle: { display: 'none' },
       }}>
       <Tabs.Screen name='index' options={{ title: 'Home' }} />
     </Tabs>

@@ -346,6 +346,18 @@ const CountrySelect = ({ value, onChange }: { value: string; onChange: (v: strin
 //  Build wa.me links (open a chat, optionally pre-filled) and group-share
 //  links (open WhatsApp with a message ready to paste into a community/group).
 // ─────────────────────────────────────────────────────────────
+// Verse of the day — rotates daily (day-of-year picks one)
+const VERSES = [
+  { text: 'No os ha sobrevenido ninguna tentación que no sea humana; mas fiel es Dios.', ref: '1 Corintios 10:13' },
+  { text: 'Echad toda vuestra ansiedad sobre él, porque él tiene cuidado de vosotros.', ref: '1 Pedro 5:7' },
+  { text: 'El Señor es mi pastor; nada me faltará.', ref: 'Salmos 23:1' },
+  { text: 'Todo lo puedo en Cristo que me fortalece.', ref: 'Filipenses 4:13' },
+  { text: 'Esforzaos y cobrad ánimo; no temáis, porque Jehová tu Dios estará contigo.', ref: 'Josué 1:9' },
+  { text: 'Venid a mí todos los que estáis trabajados y cargados, y yo os haré descansar.', ref: 'Mateo 11:28' },
+  { text: 'Y sabemos que a los que aman a Dios, todas las cosas les ayudan a bien.', ref: 'Romanos 8:28' },
+];
+const VERSE_OF_DAY = VERSES[Math.floor((Date.now() / 86400000)) % VERSES.length];
+
 const waDigits = (phone?: string | null) => (phone || '').replace(/[^0-9]/g, '');
 
 // Open a 1:1 chat with a person, optionally with a pre-written message.
@@ -1603,8 +1615,12 @@ function WebCRM() {
 
         {/* Main area */}
         <View style={{ flex: 1 }} nativeID="crm-content-anchor">
-          <View style={[w.statsBar, { alignItems: 'center' }]}>
-            <Text style={{ color: '#2D2A3E', fontSize: 18, fontWeight: '700', flex: 1 }}>
+          <View style={w.hero}>
+            <Text style={w.heroVerse}>"{VERSE_OF_DAY.text}"</Text>
+            <Text style={w.heroRef}>{VERSE_OF_DAY.ref}</Text>
+          </View>
+          <View style={[w.statsBar, { alignItems: 'center', paddingTop: 6 }]}>
+            <Text style={{ color: '#2D2A3E', fontFamily: 'Georgia, serif', fontSize: 20, fontWeight: '700', flex: 1 }}>
               {MEMBER_CIRCLES.find(c => c.key === memberCircle)?.label ?? 'Personal'}
             </Text>
             <Pressable style={w.newBtn} onPress={() => setMemberShowForm(v => !v)}>
@@ -2251,18 +2267,25 @@ function WebCRM() {
       <View style={{ flex: 1 }} nativeID="crm-content-anchor">
 
         {/* Stats bar */}
+        {/* Editorial hero — verse of the day */}
+        <View style={w.hero}>
+          <Text style={w.heroVerse}>"{VERSE_OF_DAY.text}"</Text>
+          <Text style={w.heroRef}>{VERSE_OF_DAY.ref}</Text>
+        </View>
+
+        {/* Vivid stat blocks */}
         <View style={w.statsBar}>
           {([
-            { label: 'Activas',       val: stats.active,       color: '#6D5BD0', tint: 'rgba(109,91,208,0.12)', icon: 'flame-outline' },
-            { label: 'Sin Asignar',   val: stats.unassigned,   color: '#E8846B', tint: 'rgba(232,132,107,0.14)', icon: 'alert-circle-outline' },
-            { label: 'En Batalla',    val: stats.battle,       color: '#4A8C7B', tint: 'rgba(74,140,123,0.14)', icon: 'shield-outline' },
-            { label: 'Victorias hoy', val: stats.victoriasHoy, color: '#C99A3E', tint: 'rgba(201,154,62,0.14)', icon: 'trophy-outline' },
+            { label: 'Activas',       val: stats.active,       grad: ['#6D5BD0','#8B7FE8'] as const, icon: 'flame' },
+            { label: 'Sin asignar',   val: stats.unassigned,   grad: ['#E8846B','#F0997B'] as const, icon: 'alert-circle' },
+            { label: 'En batalla',    val: stats.battle,       grad: ['#4A8C7B','#5DCAA5'] as const, icon: 'shield-half' },
+            { label: 'Victorias hoy', val: stats.victoriasHoy, grad: ['#C99A3E','#E0B85C'] as const, icon: 'trophy' },
           ] as const).map(card => (
-            <View key={card.label} style={w.statCard}>
-              <View style={[w.statIcon, { backgroundColor: card.tint }]}>
-                <Ionicons name={card.icon as any} size={17} color={card.color} />
-              </View>
-              <Text style={[w.statNum, { color: card.color }]}>{card.val}</Text>
+            <View key={card.label} style={[w.statCard, Platform.OS==='web'
+              ? ({ backgroundImage: `linear-gradient(145deg, ${card.grad[0]}, ${card.grad[1]})` } as any)
+              : { backgroundColor: card.grad[0] }]}>
+              <Ionicons name={card.icon as any} size={18} color="rgba(255,255,255,0.9)" />
+              <Text style={w.statNum}>{card.val}</Text>
               <Text style={w.statLbl}>{card.label}</Text>
             </View>
           ))}
@@ -4088,14 +4111,18 @@ const w = StyleSheet.create({
   signOutBtn:    { flexDirection: 'row', alignItems: 'center', gap: 8, paddingVertical: 10 },
   signOutTxt:    { fontSize: 13, color: C.ink2 },
 
-  // Stats bar
-  statsBar:  { flexDirection: 'row', flexWrap: 'wrap' as any, gap: 10, padding: 18, borderBottomWidth: 1, borderBottomColor: C.hairline },
+  // Editorial hero — verse of the day
+  hero:      { paddingHorizontal: 20, paddingTop: 20, paddingBottom: 6 },
+  heroVerse: { fontFamily: 'Georgia, serif', fontSize: IS_NARROW ? 19 : 23, fontStyle: 'italic', color: C.ink, lineHeight: IS_NARROW ? 27 : 32, letterSpacing: -0.2, maxWidth: 680 },
+  heroRef:   { fontSize: 13, color: C.coral, fontWeight: '700', marginTop: 8, letterSpacing: 0.3 },
+
+  // Vivid stat blocks
+  statsBar:  { flexDirection: 'row', flexWrap: 'wrap' as any, gap: 10, padding: 18, paddingTop: 12 },
   statCard:  IS_NARROW
-    ? { flexGrow: 1, flexBasis: '45%' as any, minWidth: 130, backgroundColor: C.glass, ...BLUR, borderWidth: 1, borderColor: C.glassLine, borderRadius: 18, padding: 16, ...GLASS_SHADOW }
-    : { flex: 1, backgroundColor: C.glass, ...BLUR, borderWidth: 1, borderColor: C.glassLine, borderRadius: 18, padding: 18, ...GLASS_SHADOW },
-  statIcon:  { width: 34, height: 34, borderRadius: 11, alignItems: 'center', justifyContent: 'center', marginBottom: 12 },
-  statNum:   { fontSize: 32, fontWeight: '800', letterSpacing: -1 },
-  statLbl:   { fontSize: 11.5, color: C.ink2, marginTop: 3, fontWeight: '600' },
+    ? { flexGrow: 1, flexBasis: '45%' as any, minWidth: 140, minHeight: 92, borderRadius: 18, padding: 16, justifyContent: 'space-between', ...GLASS_SHADOW }
+    : { flex: 1, minHeight: 100, borderRadius: 20, padding: 18, justifyContent: 'space-between', ...GLASS_SHADOW },
+  statNum:   { fontSize: 34, fontWeight: '800', letterSpacing: -1, color: '#fff', marginTop: 8 },
+  statLbl:   { fontSize: 12, color: 'rgba(255,255,255,0.92)', marginTop: 2, fontWeight: '600' },
 
   // Columns — stack vertically on narrow screens
   columns:   IS_NARROW ? { flexDirection: 'column' } : { flex: 1, flexDirection: 'row' },
