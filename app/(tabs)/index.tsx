@@ -85,7 +85,7 @@ const CAT_COLORS: Record<string, string> = {
   familia:  '#db2777',
   finanzas: '#2563eb',
   trabajo:  '#d97706',
-  otro:     '#7c3aed',
+  otro:     '#6D5BD0',
 };
 
 const NEW_CATS = ['salud', 'familia', 'finanzas', 'trabajo', 'otro'] as const;
@@ -316,23 +316,23 @@ const CountrySelect = ({ value, onChange }: { value: string; onChange: (v: strin
           width: '100%', padding: '12px 14px', borderRadius: 12,
           background: 'rgba(255,255,255,0.05)',
           border: '1px solid rgba(255,255,255,0.1)',
-          color: '#e2e8f0', fontSize: 14, marginBottom: 12,
+          color: '#2D2A3E', fontSize: 14, marginBottom: 12,
           appearance: 'none', WebkitAppearance: 'none',
           cursor: 'pointer',
         } as any}
       >
-        <option value="" style={{ background: '#0f0f1a' }}>Selecciona tu país</option>
+        <option value="" style={{ background: 'rgba(255,255,255,0.72)' }}>Selecciona tu país</option>
         {COUNTRIES.map(c => (
-          <option key={c.code} value={c.code} style={{ background: '#0f0f1a' }}>{c.name}</option>
+          <option key={c.code} value={c.code} style={{ background: 'rgba(255,255,255,0.72)' }}>{c.name}</option>
         ))}
       </select>
     );
   }
   return (
     <TextInput
-      style={{ backgroundColor: 'rgba(255,255,255,0.05)', borderWidth: 1, borderColor: 'rgba(255,255,255,0.10)', borderRadius: 12, paddingHorizontal: 14, paddingVertical: 12, color: '#e2e8f0', fontSize: 14, marginBottom: 12 }}
+      style={{ backgroundColor: 'rgba(255,255,255,0.05)', borderWidth: 1, borderColor: 'rgba(255,255,255,0.10)', borderRadius: 12, paddingHorizontal: 14, paddingVertical: 12, color: '#2D2A3E', fontSize: 14, marginBottom: 12 }}
       placeholder="Código de país (CO, MX…)"
-      placeholderTextColor="#475569"
+      placeholderTextColor="#9D98AD"
       value={value}
       onChangeText={v => onChange(v.toUpperCase().slice(0, 2))}
       maxLength={2}
@@ -1306,14 +1306,14 @@ function WebCRM() {
     }
   };
 
-  const selectedCatColor = selected ? (CAT_COLORS[selected.category ?? ''] ?? '#7c3aed') : '#7c3aed';
+  const selectedCatColor = selected ? (CAT_COLORS[selected.category ?? ''] ?? '#6D5BD0') : '#6D5BD0';
   const statusStep = selected ? getStatusStep(selected) : 0;
 
   // ── Loading gate — wait for profile fetch before rendering anything ──
   if (profileLoading) {
     return (
       <View style={[w.root, { justifyContent: 'center', alignItems: 'center' }]}>
-        <ActivityIndicator color="#7c3aed" size="large" />
+        <ActivityIndicator color="#6D5BD0" size="large" />
       </View>
     );
   }
@@ -1323,9 +1323,9 @@ function WebCRM() {
     return (
       <View style={[w.root, { flexDirection: 'column', justifyContent: 'center', alignItems: 'center' }]}>
         <ScrollView contentContainerStyle={{ paddingHorizontal: 32, paddingVertical: 40, alignItems: 'center', maxWidth: 400, width: '100%', alignSelf: 'center' as any }}>
-          <Ionicons name="person-circle-outline" size={56} color="#7c3aed" />
-          <Text style={{ color: '#f8fafc', fontSize: 22, fontWeight: '700', marginTop: 16, marginBottom: 6 }}>Completa tu perfil</Text>
-          <Text style={{ color: '#475569', fontSize: 14, textAlign: 'center', marginBottom: 28 }}>
+          <Ionicons name="person-circle-outline" size={56} color="#6D5BD0" />
+          <Text style={{ color: '#2D2A3E', fontFamily: 'Georgia, serif', fontSize: 24, fontWeight: '700', marginTop: 16, marginBottom: 6 }}>Completa tu perfil</Text>
+          <Text style={{ color: '#9D98AD', fontSize: 14, textAlign: 'center', marginBottom: 28 }}>
             Antes de continuar, dinos cómo llamarte.
           </Text>
 
@@ -1333,7 +1333,7 @@ function WebCRM() {
           <TextInput
             style={[w.formInput as any, { marginBottom: 16, width: '100%' as any }]}
             placeholder="Tu nombre completo"
-            placeholderTextColor="#475569"
+            placeholderTextColor="#9D98AD"
             value={profileNombre}
             onChangeText={setProfileNombre}
             autoCapitalize="words"
@@ -1343,7 +1343,7 @@ function WebCRM() {
           <TextInput
             style={[w.formInput as any, { marginBottom: 16, width: '100%' as any }]}
             placeholder="+1 786 555 0123"
-            placeholderTextColor="#475569"
+            placeholderTextColor="#9D98AD"
             value={profileTelefono}
             onChangeText={setProfileTelefono}
             keyboardType="phone-pad"
@@ -1353,7 +1353,7 @@ function WebCRM() {
           <TextInput
             style={[w.formInput as any, { marginBottom: 16, width: '100%' as any }]}
             placeholder="Tu ciudad"
-            placeholderTextColor="#475569"
+            placeholderTextColor="#9D98AD"
             value={profileCiudad}
             onChangeText={setProfileCiudad}
           />
@@ -1362,7 +1362,7 @@ function WebCRM() {
           <TextInput
             style={[w.formInput as any, { marginBottom: 16, width: '100%' as any }]}
             placeholder="Nombre de tu iglesia"
-            placeholderTextColor="#475569"
+            placeholderTextColor="#9D98AD"
             value={profileIglesia}
             onChangeText={setProfileIglesia}
           />
@@ -1373,7 +1373,7 @@ function WebCRM() {
           {profileErr ? <Text style={{ color: '#f87171', fontSize: 12, marginBottom: 12 }}>{profileErr}</Text> : null}
 
           <Pressable
-            style={[w.victoriaBtn, { backgroundColor: '#7c3aed', width: '100%' as any }]}
+            style={[w.victoriaBtn, { backgroundColor: '#6D5BD0', width: '100%' as any }]}
             onPress={handleProfileSave}
             disabled={profileSaving}
           >
@@ -1383,7 +1383,7 @@ function WebCRM() {
           </Pressable>
 
           <Pressable onPress={() => supabase.auth.signOut()} style={{ marginTop: 20 }}>
-            <Text style={{ color: '#334155', fontSize: 13 }}>Cerrar sesión</Text>
+            <Text style={{ color: '#9D98AD', fontSize: 13 }}>Cerrar sesión</Text>
           </Pressable>
         </ScrollView>
       </View>
@@ -1395,14 +1395,14 @@ function WebCRM() {
     return (
       <View style={[w.root, { flexDirection: 'column', justifyContent: 'center', alignItems: 'center' }]}>
         <ScrollView contentContainerStyle={{ paddingHorizontal: 32, paddingVertical: 40, alignItems: 'center', maxWidth: 400, width: '100%', alignSelf: 'center' as any }}>
-          <Ionicons name="person-circle-outline" size={56} color="#7c3aed" />
-          <Text style={{ color: '#f8fafc', fontSize: 22, fontWeight: '700', marginTop: 16, marginBottom: 28 }}>Mi perfil</Text>
+          <Ionicons name="person-circle-outline" size={56} color="#6D5BD0" />
+          <Text style={{ color: '#2D2A3E', fontFamily: 'Georgia, serif', fontSize: 24, fontWeight: '700', marginTop: 16, marginBottom: 28 }}>Mi perfil</Text>
 
           <Text style={[w.sectionLbl, { alignSelf: 'flex-start' as any }]}>NOMBRE COMPLETO *</Text>
           <TextInput
             style={[w.formInput as any, { marginBottom: 16, width: '100%' as any }]}
             placeholder="Tu nombre completo"
-            placeholderTextColor="#475569"
+            placeholderTextColor="#9D98AD"
             value={profileNombre}
             onChangeText={setProfileNombre}
             autoCapitalize="words"
@@ -1412,7 +1412,7 @@ function WebCRM() {
           <TextInput
             style={[w.formInput as any, { marginBottom: 16, width: '100%' as any }]}
             placeholder="+1 786 555 0123"
-            placeholderTextColor="#475569"
+            placeholderTextColor="#9D98AD"
             value={profileTelefono}
             onChangeText={setProfileTelefono}
             keyboardType="phone-pad"
@@ -1422,7 +1422,7 @@ function WebCRM() {
           <TextInput
             style={[w.formInput as any, { marginBottom: 16, width: '100%' as any }]}
             placeholder="Tu ciudad"
-            placeholderTextColor="#475569"
+            placeholderTextColor="#9D98AD"
             value={profileCiudad}
             onChangeText={setProfileCiudad}
           />
@@ -1431,7 +1431,7 @@ function WebCRM() {
           <TextInput
             style={[w.formInput as any, { marginBottom: 16, width: '100%' as any }]}
             placeholder="Nombre de tu iglesia"
-            placeholderTextColor="#475569"
+            placeholderTextColor="#9D98AD"
             value={profileIglesia}
             onChangeText={setProfileIglesia}
           />
@@ -1442,7 +1442,7 @@ function WebCRM() {
           {profileErr ? <Text style={{ color: '#f87171', fontSize: 12, marginBottom: 12 }}>{profileErr}</Text> : null}
 
           <Pressable
-            style={[w.victoriaBtn, { backgroundColor: '#7c3aed', width: '100%' as any }]}
+            style={[w.victoriaBtn, { backgroundColor: '#6D5BD0', width: '100%' as any }]}
             onPress={handleProfileSave}
             disabled={profileSaving}
           >
@@ -1452,7 +1452,7 @@ function WebCRM() {
           </Pressable>
 
           <Pressable onPress={() => setProfileEditVisible(false)} style={{ marginTop: 20 }}>
-            <Text style={{ color: '#334155', fontSize: 13 }}>Cancelar</Text>
+            <Text style={{ color: '#9D98AD', fontSize: 13 }}>Cancelar</Text>
           </Pressable>
         </ScrollView>
       </View>
@@ -1462,7 +1462,7 @@ function WebCRM() {
   // PART 5 — Members see their personal prayer space
   if (currentUserRole !== 'pastor') {
     const MEMBER_CIRCLES = [
-      { key: 'personal',  label: 'Personal',   icon: 'person-outline',  color: '#7c3aed' },
+      { key: 'personal',  label: 'Personal',   icon: 'person-outline',  color: '#6D5BD0' },
       { key: 'family',    label: 'Familia',     icon: 'home-outline',    color: '#2563eb' },
       { key: 'friends',   label: 'Amigos',      icon: 'people-outline',  color: '#059669' },
       { key: 'ministry',  label: 'Ministerio',  icon: 'shield-outline',  color: '#d97706' },
@@ -1478,7 +1478,7 @@ function WebCRM() {
         {/* Sidebar */}
         <View style={w.sidebar}>
           <View style={w.sidebarBrand}>
-            <Ionicons name="shield" size={22} color="#7c3aed" />
+            <Ionicons name="shield" size={22} color="#6D5BD0" />
             <Text style={w.sidebarBrandTxt}>War Room</Text>
           </View>
           <View style={w.pastorRow}>
@@ -1497,7 +1497,7 @@ function WebCRM() {
               style={[w.navItem, memberCircle === c.key && w.navItemActive]}
               onPress={() => { setMemberCircle(c.key as any); setMemberShowForm(false); setCircleTab('members'); scrollToContent(); }}
             >
-              <Ionicons name={c.icon as any} size={18} color={memberCircle === c.key ? '#a78bfa' : '#475569'} />
+              <Ionicons name={c.icon as any} size={18} color={memberCircle === c.key ? '#4B3FA6' : '#9D98AD'} />
               <Text style={[w.navLabel, memberCircle === c.key && w.navLabelActive]}>{c.label}</Text>
             </Pressable>
           ))}
@@ -1507,8 +1507,8 @@ function WebCRM() {
           <Text style={[w.sectionLbl, { marginBottom: 8, marginLeft: 4 }]}>MI EQUIPO</Text>
 
           {pendingInviteCount > 0 && (
-            <View style={{ backgroundColor: '#7c3aed22', borderRadius: 10, padding: 10, marginBottom: 8, borderWidth: 1, borderColor: '#7c3aed44' }}>
-              <Text style={{ color: '#a78bfa', fontSize: 12, fontWeight: '600' }}>
+            <View style={{ backgroundColor: '#6D5BD022', borderRadius: 10, padding: 10, marginBottom: 8, borderWidth: 1, borderColor: '#6D5BD044' }}>
+              <Text style={{ color: '#4B3FA6', fontSize: 12, fontWeight: '600' }}>
                 🔔 {pendingInviteCount} invitación{pendingInviteCount > 1 ? 'es' : ''} pendiente{pendingInviteCount > 1 ? 's' : ''}
               </Text>
               {pendingInvitations.slice(0, 3).map((inv: any) => (
@@ -1518,16 +1518,16 @@ function WebCRM() {
                   </Text>
                   <View style={{ flexDirection: 'row', gap: 6 }}>
                     <Pressable
-                      style={{ backgroundColor: '#7c3aed', borderRadius: 6, paddingHorizontal: 10, paddingVertical: 4 }}
+                      style={{ backgroundColor: '#6D5BD0', borderRadius: 6, paddingHorizontal: 10, paddingVertical: 4 }}
                       onPress={() => acceptCircle(inv.id)}
                     >
                       <Text style={{ color: '#fff', fontSize: 11, fontWeight: '600' }}>Aceptar</Text>
                     </Pressable>
                     <Pressable
-                      style={{ backgroundColor: '#1e293b', borderRadius: 6, paddingHorizontal: 10, paddingVertical: 4 }}
+                      style={{ backgroundColor: '#EEEAFB', borderRadius: 8, paddingHorizontal: 10, paddingVertical: 4 }}
                       onPress={() => declineCircle(inv.id)}
                     >
-                      <Text style={{ color: '#475569', fontSize: 11 }}>Rechazar</Text>
+                      <Text style={{ color: '#9D98AD', fontSize: 11 }}>Rechazar</Text>
                     </Pressable>
                   </View>
                 </View>
@@ -1546,7 +1546,7 @@ function WebCRM() {
                   <View style={[w.assignedAvatarBig, { width: 28, height: 28, borderRadius: 14 }]}>
                     <Text style={[w.assignedAvatarTxt, { fontSize: 10 }]}>{shortId}</Text>
                   </View>
-                  <Text style={{ color: '#64748b', fontSize: 12, flex: 1 }} numberOfLines={1}>Miembro del círculo</Text>
+                  <Text style={{ color: '#6B6680', fontSize: 12, flex: 1 }} numberOfLines={1}>Miembro del círculo</Text>
                 </View>
               );
             })
@@ -1558,12 +1558,12 @@ function WebCRM() {
           ) : joinCodeSuccess ? (
             <Text style={{ color: '#4ade80', fontSize: 12, marginBottom: 10, marginLeft: 4 }}>Te uniste al ministerio ✓</Text>
           ) : (
-            <View style={{ backgroundColor: '#0f0f1a', borderRadius: 10, padding: 10, marginBottom: 10, borderWidth: 1, borderColor: 'rgba(255,255,255,0.06)' }}>
-              <Text style={{ color: '#94a3b8', fontSize: 12, fontWeight: '600', marginBottom: 8 }}>¿Tu iglesia usa War Room?</Text>
+            <View style={{ backgroundColor: 'rgba(255,255,255,0.72)', borderRadius: 10, padding: 10, marginBottom: 10, borderWidth: 1, borderColor: 'rgba(255,255,255,0.06)' }}>
+              <Text style={{ color: '#6B6680', fontSize: 12, fontWeight: '600', marginBottom: 8 }}>¿Tu iglesia usa War Room?</Text>
               <TextInput
-                style={{ backgroundColor: 'rgba(255,255,255,0.05)', borderWidth: 1, borderColor: 'rgba(255,255,255,0.10)', borderRadius: 8, paddingHorizontal: 10, paddingVertical: 8, color: '#e2e8f0', fontSize: 14, marginBottom: 8, letterSpacing: 2 }}
+                style={{ backgroundColor: 'rgba(255,255,255,0.05)', borderWidth: 1, borderColor: 'rgba(255,255,255,0.10)', borderRadius: 8, paddingHorizontal: 10, paddingVertical: 8, color: '#2D2A3E', fontSize: 14, marginBottom: 8, letterSpacing: 2 }}
                 placeholder="Código de 6 dígitos"
-                placeholderTextColor="#475569"
+                placeholderTextColor="#9D98AD"
                 value={joinCode}
                 onChangeText={t => { setJoinCode(t.replace(/[^0-9]/g, '').slice(0, 6)); setJoinCodeError(''); }}
                 keyboardType="numeric"
@@ -1571,7 +1571,7 @@ function WebCRM() {
               />
               {joinCodeError ? <Text style={{ color: '#f87171', fontSize: 11, marginBottom: 6 }}>{joinCodeError}</Text> : null}
               <Pressable
-                style={{ backgroundColor: '#7c3aed', borderRadius: 8, paddingVertical: 8, alignItems: 'center' }}
+                style={{ backgroundColor: '#6D5BD0', borderRadius: 8, paddingVertical: 8, alignItems: 'center' }}
                 disabled={joinCodeSubmitting}
                 onPress={handleJoinByCode}
               >
@@ -1583,20 +1583,20 @@ function WebCRM() {
           )}
 
           <Pressable
-            style={[w.navItem, { borderStyle: 'dashed', borderWidth: 1, borderColor: '#334155', borderRadius: 8 }]}
+            style={[w.navItem, { borderStyle: 'dashed', borderWidth: 1, borderColor: '#9D98AD', borderRadius: 8 }]}
             onPress={() => { setCircleTab('add'); setMemberShowForm(false); }}
           >
-            <Ionicons name="person-add-outline" size={16} color="#475569" />
+            <Ionicons name="person-add-outline" size={16} color="#9D98AD" />
             <Text style={[w.navLabel, { fontSize: 12 }]}>+ Agregar miembro</Text>
           </Pressable>
 
           <View style={{ flex: 1 }} />
           <Pressable style={w.signOutBtn} onPress={openProfileEdit}>
-            <Ionicons name="person-outline" size={15} color="#475569" />
+            <Ionicons name="person-outline" size={15} color="#9D98AD" />
             <Text style={w.signOutTxt}>Mi perfil</Text>
           </Pressable>
           <Pressable style={w.signOutBtn} onPress={() => supabase.auth.signOut()}>
-            <Ionicons name="log-out-outline" size={15} color="#475569" />
+            <Ionicons name="log-out-outline" size={15} color="#9D98AD" />
             <Text style={w.signOutTxt}>Salir</Text>
           </Pressable>
         </View>
@@ -1604,7 +1604,7 @@ function WebCRM() {
         {/* Main area */}
         <View style={{ flex: 1 }} nativeID="crm-content-anchor">
           <View style={[w.statsBar, { alignItems: 'center' }]}>
-            <Text style={{ color: '#fff', fontSize: 18, fontWeight: '600', flex: 1 }}>
+            <Text style={{ color: '#2D2A3E', fontSize: 18, fontWeight: '700', flex: 1 }}>
               {MEMBER_CIRCLES.find(c => c.key === memberCircle)?.label ?? 'Personal'}
             </Text>
             <Pressable style={w.newBtn} onPress={() => setMemberShowForm(v => !v)}>
@@ -1618,16 +1618,16 @@ function WebCRM() {
             <View style={w.feed}>
               {memberLoading ? (
                 <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
-                  <ActivityIndicator color="#7c3aed" />
+                  <ActivityIndicator color="#6D5BD0" />
                 </View>
               ) : memberTotalCount === 0 ? (
                 /* Welcome empty state — user has 0 requests across ALL circles */
                 <ScrollView style={{ flex: 1 }} contentContainerStyle={{ flexGrow: 1, justifyContent: 'center', alignItems: 'center', padding: 32, gap: 0 }}>
-                  <Ionicons name="heart-outline" size={64} color="#475569" />
-                  <Text style={{ color: '#fff', fontFamily: 'serif', fontSize: 22, fontWeight: '700', marginTop: 20, textAlign: 'center' }}>
+                  <Ionicons name="heart-outline" size={64} color="#9D98AD" />
+                  <Text style={{ color: '#2D2A3E', fontFamily: 'Georgia, serif', fontSize: 22, fontWeight: '700', marginTop: 20, textAlign: 'center' }}>
                     Bienvenido a tu War Room
                   </Text>
-                  <Text style={{ color: '#475569', fontSize: 14, textAlign: 'center', maxWidth: 320, marginTop: 10, lineHeight: 21 }}>
+                  <Text style={{ color: '#9D98AD', fontSize: 14, textAlign: 'center', maxWidth: 320, marginTop: 10, lineHeight: 21 }}>
                     Este es tu espacio personal de oración. Empieza agregando tu primera petición.
                   </Text>
                   <Pressable
@@ -1640,17 +1640,17 @@ function WebCRM() {
 
                   {/* Secondary: join a ministry */}
                   <View style={[w.card, { marginTop: 40, padding: 20, maxWidth: 360, width: '100%' as any, alignItems: 'center' }]}>
-                    <Text style={{ color: '#fff', fontSize: 15, fontWeight: '500', marginBottom: 6, textAlign: 'center' }}>
+                    <Text style={{ color: '#2D2A3E', fontSize: 15, fontWeight: '600', marginBottom: 6, textAlign: 'center' }}>
                       ¿Tu iglesia usa War Room?
                     </Text>
-                    <Text style={{ color: '#475569', fontSize: 13, textAlign: 'center', marginBottom: 16, lineHeight: 19 }}>
+                    <Text style={{ color: '#9D98AD', fontSize: 13, textAlign: 'center', marginBottom: 16, lineHeight: 19 }}>
                       Conéctate con tu ministerio para sumar fuerzas en oración.
                     </Text>
                     <Pressable
-                      style={{ borderWidth: 1, borderColor: '#334155', borderRadius: 10, paddingHorizontal: 18, paddingVertical: 10 }}
+                      style={{ borderWidth: 1, borderColor: '#9D98AD', borderRadius: 10, paddingHorizontal: 18, paddingVertical: 10 }}
                       onPress={() => { setCircleTab('add'); setSelectedCircleType('ministry'); setMemberShowForm(false); }}
                     >
-                      <Text style={{ color: '#94a3b8', fontSize: 13, fontWeight: '600' }}>Unirme a un ministerio</Text>
+                      <Text style={{ color: '#6B6680', fontSize: 13, fontWeight: '600' }}>Unirme a un ministerio</Text>
                     </Pressable>
                   </View>
                 </ScrollView>
@@ -1659,15 +1659,15 @@ function WebCRM() {
                   {memberPrayers.length === 0 && (
                     <View style={{ paddingTop: 48, alignItems: 'center', gap: 10 }}>
                       <Ionicons name="heart-outline" size={44} color="#1e293b" />
-                      <Text style={{ color: '#334155', fontSize: 14 }}>No hay peticiones en este espacio</Text>
+                      <Text style={{ color: '#9D98AD', fontSize: 14 }}>No hay peticiones en este espacio</Text>
                       <Text style={{ color: '#1e293b', fontSize: 12 }}>Toca "Nueva Petición" para agregar una</Text>
                     </View>
                   )}
                   {memberPrayers.map((item: any) => (
                     <View key={item.id} style={w.card}>
                       <View style={[w.cardRow, { marginBottom: 8 }]}>
-                        <View style={[w.badge, { backgroundColor: (CAT_COLORS[item.category] ?? '#7c3aed') + '22', borderColor: (CAT_COLORS[item.category] ?? '#7c3aed') + '55' }]}>
-                          <Text style={[w.badgeTxt, { color: CAT_COLORS[item.category] ?? '#7c3aed' }]}>
+                        <View style={[w.badge, { backgroundColor: (CAT_COLORS[item.category] ?? '#6D5BD0') + '22', borderColor: (CAT_COLORS[item.category] ?? '#6D5BD0') + '55' }]}>
+                          <Text style={[w.badgeTxt, { color: CAT_COLORS[item.category] ?? '#6D5BD0' }]}>
                             {item.category ? item.category.charAt(0).toUpperCase() + item.category.slice(1) : 'Otro'}
                           </Text>
                         </View>
@@ -1675,10 +1675,10 @@ function WebCRM() {
                         <Text style={w.cardTime}>{timeAgo(item.created_at)}</Text>
                         {/* Edit / delete actions */}
                         <Pressable style={{ padding: 4 }} onPress={() => startEditPrayer(item)}>
-                          <Ionicons name="pencil-outline" size={15} color="#475569" />
+                          <Ionicons name="pencil-outline" size={15} color="#9D98AD" />
                         </Pressable>
                         <Pressable style={{ padding: 4 }} onPress={() => setDeleteConfirmId(prev => prev === item.id ? null : item.id)}>
-                          <Ionicons name="trash-outline" size={15} color={deleteConfirmId === item.id ? '#ef4444' : '#475569'} />
+                          <Ionicons name="trash-outline" size={15} color={deleteConfirmId === item.id ? '#ef4444' : '#9D98AD'} />
                         </Pressable>
                       </View>
                       {deleteConfirmId === item.id && (
@@ -1691,10 +1691,10 @@ function WebCRM() {
                             <Text style={{ color: '#fff', fontSize: 12, fontWeight: '600' }}>Sí</Text>
                           </Pressable>
                           <Pressable
-                            style={{ backgroundColor: '#1e293b', borderRadius: 6, paddingHorizontal: 12, paddingVertical: 5 }}
+                            style={{ backgroundColor: '#EEEAFB', borderRadius: 8, paddingHorizontal: 12, paddingVertical: 5 }}
                             onPress={() => setDeleteConfirmId(null)}
                           >
-                            <Text style={{ color: '#94a3b8', fontSize: 12 }}>No</Text>
+                            <Text style={{ color: '#6B6680', fontSize: 12 }}>No</Text>
                           </Pressable>
                         </View>
                       )}
@@ -1713,8 +1713,8 @@ function WebCRM() {
                           </View>
                         )}
                         {(item.pray_count ?? 0) > 0 && (
-                          <View style={[w.badge, { backgroundColor: '#1e1b4b', borderColor: '#7c3aed44' }]}>
-                            <Text style={[w.badgeTxt, { color: '#a78bfa' }]}>🙏 {item.pray_count}</Text>
+                          <View style={[w.badge, { backgroundColor: '#EEEAFB', borderColor: '#6D5BD044' }]}>
+                            <Text style={[w.badgeTxt, { color: '#4B3FA6' }]}>🙏 {item.pray_count}</Text>
                           </View>
                         )}
                       </View>
@@ -1746,7 +1746,7 @@ function WebCRM() {
                   <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10, marginBottom: 20 }}>
                     <Text style={w.detailName}>Editar Petición</Text>
                     <Pressable style={{ marginLeft: 'auto' as any }} onPress={() => setEditingPrayer(null)}>
-                      <Ionicons name="close" size={20} color="#475569" />
+                      <Ionicons name="close" size={20} color="#9D98AD" />
                     </Pressable>
                   </View>
 
@@ -1765,7 +1765,7 @@ function WebCRM() {
                   <TextInput
                     style={[w.noteInput as any, { minHeight: 100, marginBottom: 16 }]}
                     placeholder="Escribe tu petición…"
-                    placeholderTextColor="#475569"
+                    placeholderTextColor="#9D98AD"
                     value={editContent}
                     onChangeText={setEditContent}
                     multiline
@@ -1777,13 +1777,13 @@ function WebCRM() {
                     <Switch
                       value={editUrgent}
                       onValueChange={setEditUrgent}
-                      trackColor={{ false: '#1e293b', true: '#7c3aed' }}
-                      thumbColor={editUrgent ? '#a78bfa' : '#475569'}
+                      trackColor={{ false: '#1e293b', true: '#6D5BD0' }}
+                      thumbColor={editUrgent ? '#4B3FA6' : '#9D98AD'}
                     />
                   </View>
 
                   <Pressable
-                    style={[w.victoriaBtn, { backgroundColor: '#7c3aed' }]}
+                    style={[w.victoriaBtn, { backgroundColor: '#6D5BD0' }]}
                     onPress={handleEditSave}
                     disabled={editSaving}
                   >
@@ -1797,7 +1797,7 @@ function WebCRM() {
                   <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10, marginBottom: 20 }}>
                     <Text style={w.detailName}>Agregar a mi equipo</Text>
                     <Pressable style={{ marginLeft: 'auto' as any }} onPress={() => setCircleTab('members')}>
-                      <Ionicons name="close" size={20} color="#475569" />
+                      <Ionicons name="close" size={20} color="#9D98AD" />
                     </Pressable>
                   </View>
 
@@ -1818,25 +1818,25 @@ function WebCRM() {
 
                   <Text style={w.sectionLbl}>BUSCAR MIEMBRO</Text>
                   <View style={[w.searchBar, { marginBottom: 12 }]}>
-                    <Ionicons name="search-outline" size={16} color="#475569" />
+                    <Ionicons name="search-outline" size={16} color="#9D98AD" />
                     <TextInput
                       style={w.searchInput as any}
                       placeholder="Nombre del miembro…"
-                      placeholderTextColor="#475569"
+                      placeholderTextColor="#9D98AD"
                       value={circleSearch}
                       onChangeText={searchMembers}
                     />
                   </View>
 
                   {searchResults.length === 0 && circleSearch.trim().length > 0 && (
-                    <Text style={{ color: '#334155', fontSize: 13 }}>Sin resultados para "{circleSearch}"</Text>
+                    <Text style={{ color: '#9D98AD', fontSize: 13 }}>Sin resultados para "{circleSearch}"</Text>
                   )}
                   {searchResults.map((member: any) => (
                     <View key={member.id} style={[w.card, { flexDirection: 'row', alignItems: 'center', gap: 12, padding: 12, marginBottom: 8 }]}>
                       <View style={[w.assignedAvatarBig, { width: 36, height: 36, borderRadius: 18 }]}>
                         <Text style={[w.assignedAvatarTxt, { fontSize: 12 }]}>{getInitials(member.full_name ?? '?')}</Text>
                       </View>
-                      <Text style={{ color: '#e2e8f0', fontSize: 14, flex: 1 }}>{member.full_name}</Text>
+                      <Text style={{ color: '#2D2A3E', fontSize: 14, flex: 1 }}>{member.full_name}</Text>
                       <Pressable
                         style={[w.victoriaBtn, { paddingHorizontal: 16, paddingVertical: 8, marginBottom: 0, opacity: circleInviting === member.id ? 0.6 : 1 }]}
                         disabled={circleInviting === member.id}
@@ -1861,8 +1861,8 @@ function WebCRM() {
                               <Text style={[w.assignedAvatarTxt, { fontSize: 12 }]}>{shortId}</Text>
                             </View>
                             <View style={{ flex: 1 }}>
-                              <Text style={{ color: '#e2e8f0', fontSize: 13, fontWeight: '600' }}>Miembro del círculo</Text>
-                              <Text style={{ color: '#475569', fontSize: 11 }}>
+                              <Text style={{ color: '#2D2A3E', fontSize: 13, fontWeight: '600' }}>Miembro del círculo</Text>
+                              <Text style={{ color: '#9D98AD', fontSize: 11 }}>
                                 {c.circle_type === 'family' ? 'Familia' : c.circle_type === 'friends' ? 'Amigos' : 'Ministerio'}
                               </Text>
                             </View>
@@ -1879,9 +1879,9 @@ function WebCRM() {
                 <ScrollView contentContainerStyle={{ padding: 24, paddingBottom: 40 }}>
                   <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8, marginBottom: 16 }}>
                     <Text style={{ fontSize: 20 }}>✨</Text>
-                    <Text style={{ color: '#a78bfa', fontSize: 16, fontWeight: '600', flex: 1 }}>Palabra para ti</Text>
+                    <Text style={{ color: '#4B3FA6', fontSize: 16, fontWeight: '600', flex: 1 }}>Palabra para ti</Text>
                     <Pressable onPress={closeAiPanel}>
-                      <Ionicons name="close" size={20} color="#475569" />
+                      <Ionicons name="close" size={20} color="#9D98AD" />
                     </Pressable>
                   </View>
 
@@ -1890,10 +1890,10 @@ function WebCRM() {
                     <>
                       <View style={[w.aiCard, { marginBottom: 20, alignItems: 'center', paddingVertical: 24 }]}>
                         <Text style={{ fontSize: 28, marginBottom: 8 }}>✨</Text>
-                        <Text style={{ color: '#e2e8f0', fontSize: 16, fontWeight: '600' }}>Tu oración está guardada</Text>
+                        <Text style={{ color: '#2D2A3E', fontSize: 16, fontWeight: '600' }}>Tu oración está guardada</Text>
                       </View>
 
-                      <Text style={{ color: '#64748b', fontSize: 13, marginBottom: 14 }}>
+                      <Text style={{ color: '#6B6680', fontSize: 13, marginBottom: 14 }}>
                         ¿Quieres sumar más personas a esta oración?
                       </Text>
 
@@ -1905,7 +1905,7 @@ function WebCRM() {
                         >
                           <Text style={{ fontSize: 18 }}>👥</Text>
                           <Text style={{ color: '#c4b5fd', fontSize: 14, fontWeight: '500', flex: 1 }}>Compartir con mi familia</Text>
-                          {aiSharing && <ActivityIndicator size="small" color="#a78bfa" />}
+                          {aiSharing && <ActivityIndicator size="small" color="#4B3FA6" />}
                         </Pressable>
                       ) : (
                         <Pressable
@@ -1914,7 +1914,7 @@ function WebCRM() {
                         >
                           <Text style={{ fontSize: 18 }}>👥</Text>
                           <Text style={{ color: '#c4b5fd', fontSize: 14, fontWeight: '500', flex: 1 }}>Conectar con mi familia</Text>
-                          <Ionicons name="arrow-forward" size={15} color="#475569" />
+                          <Ionicons name="arrow-forward" size={15} color="#9D98AD" />
                         </Pressable>
                       )}
 
@@ -1925,9 +1925,9 @@ function WebCRM() {
                       >
                         <Text style={{ fontSize: 18 }}>⛪</Text>
                         <Text style={{ color: '#c4b5fd', fontSize: 14, fontWeight: '500', flex: 1 }}>Pedir oración a mi congregación</Text>
-                        {aiSharing && <ActivityIndicator size="small" color="#a78bfa" />}
+                        {aiSharing && <ActivityIndicator size="small" color="#4B3FA6" />}
                       </Pressable>
-                      <Text style={{ color: '#334155', fontSize: 11, marginBottom: 16, marginLeft: 4 }}>
+                      <Text style={{ color: '#9D98AD', fontSize: 11, marginBottom: 16, marginLeft: 4 }}>
                         El pastor revisará antes de publicarla
                       </Text>
 
@@ -1935,52 +1935,52 @@ function WebCRM() {
                         style={{ alignItems: 'center', paddingVertical: 12 }}
                         onPress={closeAiPanel}
                       >
-                        <Text style={{ color: '#475569', fontSize: 14 }}>Listo, gracias</Text>
+                        <Text style={{ color: '#9D98AD', fontSize: 14 }}>Listo, gracias</Text>
                       </Pressable>
                     </>
                   ) : memberAiLoading ? (
                     /* Loading stage 1 */
                     <View style={[w.aiCard, { flexDirection: 'row', alignItems: 'center', gap: 12 }]}>
-                      <ActivityIndicator color="#a78bfa" />
-                      <Text style={{ color: '#64748b', fontSize: 13 }}>Buscando versículos para tu situación…</Text>
+                      <ActivityIndicator color="#4B3FA6" />
+                      <Text style={{ color: '#6B6680', fontSize: 13 }}>Buscando versículos para tu situación…</Text>
                     </View>
                   ) : selectedVerse ? (
                     /* ── STAGE 2 — selected verse + guided prayer ── */
                     <>
-                      <View style={[w.aiCard, { marginBottom: 12, borderColor: '#7c3aed', borderWidth: 1 }]}>
-                        <Text style={{ color: '#a78bfa', fontSize: 10, fontWeight: '700', letterSpacing: 1, textTransform: 'uppercase' as any, marginBottom: 8 }}>
+                      <View style={[w.aiCard, { marginBottom: 12, borderColor: '#6D5BD0', borderWidth: 1 }]}>
+                        <Text style={{ color: '#4B3FA6', fontSize: 10, fontWeight: '700', letterSpacing: 1, textTransform: 'uppercase' as any, marginBottom: 8 }}>
                           {selectedVerse.angle}
                         </Text>
                         <Text style={{ color: '#c4b5fd', fontSize: 14, fontStyle: 'italic', lineHeight: 22 }}>
                           {selectedVerse.verse}
                         </Text>
-                        <Text style={{ color: '#7c3aed', fontSize: 12, textAlign: 'right', marginTop: 6 }}>
+                        <Text style={{ color: '#6D5BD0', fontSize: 12, textAlign: 'right', marginTop: 6 }}>
                           {selectedVerse.verseRef}
                         </Text>
                       </View>
 
                       {guidedLoading ? (
                         <View style={[w.aiCard, { flexDirection: 'row', alignItems: 'center', gap: 12, marginBottom: 12 }]}>
-                          <ActivityIndicator color="#a78bfa" />
-                          <Text style={{ color: '#64748b', fontSize: 13 }}>Escribiendo tu oración guiada…</Text>
+                          <ActivityIndicator color="#4B3FA6" />
+                          <Text style={{ color: '#6B6680', fontSize: 13 }}>Escribiendo tu oración guiada…</Text>
                         </View>
                       ) : guidedPrayer ? (
                         <>
                           <View style={[w.aiCard, { marginBottom: 12 }]}>
                             <Text style={[w.sectionLbl, { marginBottom: 6 }]}>🙏 ORACIÓN GUIADA</Text>
-                            <Text style={{ color: '#94a3b8', fontSize: 13, lineHeight: 20 }}>
+                            <Text style={{ color: '#6B6680', fontSize: 13, lineHeight: 20 }}>
                               {guidedPrayer.prayer}
                             </Text>
                           </View>
 
                           <View style={[w.aiCard, { marginBottom: 20 }]}>
-                            <Text style={{ color: '#e2e8f0', fontSize: 14, fontStyle: 'italic', lineHeight: 22 }}>
+                            <Text style={{ color: '#2D2A3E', fontSize: 14, fontStyle: 'italic', lineHeight: 22 }}>
                               💡 {guidedPrayer.encouragement}
                             </Text>
                           </View>
 
                           <Pressable
-                            style={[w.victoriaBtn, { backgroundColor: '#7c3aed', marginBottom: 10 }]}
+                            style={[w.victoriaBtn, { backgroundColor: '#6D5BD0', marginBottom: 10 }]}
                             onPress={handleSaveAiToRequest}
                             disabled={memberAiSaving}
                           >
@@ -1995,28 +1995,28 @@ function WebCRM() {
                         style={{ alignItems: 'center', paddingVertical: 10 }}
                         onPress={() => { setSelectedVerse(null); setGuidedPrayer(null); }}
                       >
-                        <Text style={{ color: '#a78bfa', fontSize: 13 }}>← Elegir otro versículo</Text>
+                        <Text style={{ color: '#4B3FA6', fontSize: 13 }}>← Elegir otro versículo</Text>
                       </Pressable>
                     </>
                   ) : verseOptions ? (
                     /* ── STAGE 1 — pick one of 3 verses ── */
                     <>
-                      <Text style={{ color: '#94a3b8', fontSize: 13, marginBottom: 14 }}>
+                      <Text style={{ color: '#6B6680', fontSize: 13, marginBottom: 14 }}>
                         Elige el versículo que más resuene contigo:
                       </Text>
                       {verseOptions.map((opt, i) => (
                         <Pressable
                           key={i}
-                          style={({ pressed }) => [w.aiCard, { marginBottom: 10 }, pressed && { borderColor: '#7c3aed', opacity: 0.9 }]}
+                          style={({ pressed }) => [w.aiCard, { marginBottom: 10 }, pressed && { borderColor: '#6D5BD0', opacity: 0.9 }]}
                           onPress={() => handleSelectVerse(opt)}
                         >
-                          <Text style={{ color: '#a78bfa', fontSize: 10, fontWeight: '700', letterSpacing: 1, textTransform: 'uppercase' as any, marginBottom: 8 }}>
+                          <Text style={{ color: '#4B3FA6', fontSize: 10, fontWeight: '700', letterSpacing: 1, textTransform: 'uppercase' as any, marginBottom: 8 }}>
                             {opt.angle}
                           </Text>
                           <Text style={{ color: '#c4b5fd', fontSize: 14, fontStyle: 'italic', lineHeight: 22 }}>
                             {opt.verse}
                           </Text>
-                          <Text style={{ color: '#7c3aed', fontSize: 12, textAlign: 'right', marginTop: 6 }}>
+                          <Text style={{ color: '#6D5BD0', fontSize: 12, textAlign: 'right', marginTop: 6 }}>
                             {opt.verseRef}
                           </Text>
                         </Pressable>
@@ -2025,7 +2025,7 @@ function WebCRM() {
                         style={{ alignItems: 'center', paddingVertical: 10 }}
                         onPress={closeAiPanel}
                       >
-                        <Text style={{ color: '#475569', fontSize: 13 }}>Cerrar</Text>
+                        <Text style={{ color: '#9D98AD', fontSize: 13 }}>Cerrar</Text>
                       </Pressable>
                     </>
                   ) : null}
@@ -2033,7 +2033,7 @@ function WebCRM() {
               ) : memberShowForm ? (
                 <ScrollView contentContainerStyle={{ padding: 24, paddingBottom: 40 }}>
                   <Text style={w.detailName}>Nueva Petición</Text>
-                  <Text style={{ color: '#475569', fontSize: 12, marginBottom: 20, marginTop: 4 }}>
+                  <Text style={{ color: '#9D98AD', fontSize: 12, marginBottom: 20, marginTop: 4 }}>
                     {MEMBER_CIRCLES.find(c => c.key === memberCircle)?.label}
                   </Text>
 
@@ -2052,7 +2052,7 @@ function WebCRM() {
                   <TextInput
                     style={[w.noteInput as any, { minHeight: 100, marginBottom: 16 }]}
                     placeholder="Escribe tu petición…"
-                    placeholderTextColor="#475569"
+                    placeholderTextColor="#9D98AD"
                     value={memberContent}
                     onChangeText={setMemberContent}
                     multiline
@@ -2063,15 +2063,15 @@ function WebCRM() {
                   {VIS_OPTIONS.map(v => (
                     <Pressable
                       key={v.key}
-                      style={[w.card, { marginBottom: 8, flexDirection: 'row', alignItems: 'center', gap: 12, padding: 12 }, memberVisibility === v.key && { borderColor: '#7c3aed', borderWidth: 2 }]}
+                      style={[w.card, { marginBottom: 8, flexDirection: 'row', alignItems: 'center', gap: 12, padding: 12 }, memberVisibility === v.key && { borderColor: '#6D5BD0', borderWidth: 2 }]}
                       onPress={() => setMemberVisibility(v.key as any)}
                     >
-                      <Ionicons name={v.icon as any} size={18} color={memberVisibility === v.key ? '#a78bfa' : '#475569'} />
+                      <Ionicons name={v.icon as any} size={18} color={memberVisibility === v.key ? '#4B3FA6' : '#9D98AD'} />
                       <View style={{ flex: 1 }}>
-                        <Text style={{ color: memberVisibility === v.key ? '#e2e8f0' : '#64748b', fontWeight: '600', fontSize: 13 }}>{v.label}</Text>
-                        <Text style={{ color: '#334155', fontSize: 11 }}>{v.desc}</Text>
+                        <Text style={{ color: memberVisibility === v.key ? '#2D2A3E' : '#6B6680', fontWeight: '600', fontSize: 13 }}>{v.label}</Text>
+                        <Text style={{ color: '#9D98AD', fontSize: 11 }}>{v.desc}</Text>
                       </View>
-                      {memberVisibility === v.key && <Ionicons name="checkmark-circle" size={18} color="#7c3aed" />}
+                      {memberVisibility === v.key && <Ionicons name="checkmark-circle" size={18} color="#6D5BD0" />}
                     </Pressable>
                   ))}
 
@@ -2080,10 +2080,10 @@ function WebCRM() {
                       style={{ flexDirection: 'row', alignItems: 'center', gap: 10, marginVertical: 12 }}
                       onPress={() => setMemberAnonymous(v => !v)}
                     >
-                      <View style={{ width: 20, height: 20, borderRadius: 4, borderWidth: 1, borderColor: memberAnonymous ? '#7c3aed' : '#334155', backgroundColor: memberAnonymous ? '#7c3aed' : 'transparent', alignItems: 'center', justifyContent: 'center' }}>
+                      <View style={{ width: 20, height: 20, borderRadius: 4, borderWidth: 1, borderColor: memberAnonymous ? '#6D5BD0' : '#9D98AD', backgroundColor: memberAnonymous ? '#6D5BD0' : 'transparent', alignItems: 'center', justifyContent: 'center' }}>
                         {memberAnonymous && <Ionicons name="checkmark" size={12} color="#fff" />}
                       </View>
-                      <Text style={{ color: '#64748b', fontSize: 13 }}>Publicar como anónimo</Text>
+                      <Text style={{ color: '#6B6680', fontSize: 13 }}>Publicar como anónimo</Text>
                     </Pressable>
                   )}
 
@@ -2092,15 +2092,15 @@ function WebCRM() {
                     <Switch
                       value={memberUrgent}
                       onValueChange={setMemberUrgent}
-                      trackColor={{ false: '#1e293b', true: '#7c3aed' }}
-                      thumbColor={memberUrgent ? '#a78bfa' : '#475569'}
+                      trackColor={{ false: '#1e293b', true: '#6D5BD0' }}
+                      thumbColor={memberUrgent ? '#4B3FA6' : '#9D98AD'}
                     />
                   </View>
 
                   {memberErr ? <Text style={{ color: '#f87171', fontSize: 12, marginBottom: 12 }}>{memberErr}</Text> : null}
 
                   <Pressable
-                    style={[w.victoriaBtn, { backgroundColor: '#7c3aed' }]}
+                    style={[w.victoriaBtn, { backgroundColor: '#6D5BD0' }]}
                     onPress={handleMemberSubmit}
                     disabled={memberSubmitting}
                   >
@@ -2111,7 +2111,7 @@ function WebCRM() {
                 </ScrollView>
               ) : (
                 <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
-                  <Ionicons name="heart-outline" size={40} color="#334155" />
+                  <Ionicons name="heart-outline" size={40} color="#9D98AD" />
                   <Text style={w.detailEmpty}>Agrega una nueva petición</Text>
                 </View>
               )}
@@ -2122,12 +2122,12 @@ function WebCRM() {
         {/* Celebration modal — prayer answered */}
         <Modal visible={celebrationVisible} transparent animationType="fade" onRequestClose={() => setCelebrationVisible(false)}>
           <View style={{ flex: 1, backgroundColor: 'rgba(0,0,0,0.75)', justifyContent: 'center', alignItems: 'center', padding: 24 }}>
-            <View style={{ backgroundColor: '#0f0f1a', borderRadius: 20, padding: 28, width: '100%', maxWidth: 420, borderWidth: 1, borderColor: '#fbbf2444' }}>
+            <View style={{ backgroundColor: 'rgba(255,255,255,0.72)', borderRadius: 20, padding: 28, width: '100%', maxWidth: 420, borderWidth: 1, borderColor: '#fbbf2444' }}>
               <Text style={{ fontSize: 44, textAlign: 'center', marginBottom: 8 }}>🏆</Text>
-              <Text style={{ color: '#fbbf24', fontSize: 22, fontWeight: '700', textAlign: 'center', marginBottom: 6 }}>
+              <Text style={{ color: '#C99A3E', fontFamily: 'Georgia, serif', fontSize: 24, fontWeight: '700', textAlign: 'center', marginBottom: 6 }}>
                 ¡Gloria a Dios! 🎉
               </Text>
-              <Text style={{ color: '#94a3b8', fontSize: 14, textAlign: 'center', marginBottom: 20 }}>
+              <Text style={{ color: '#6B6680', fontSize: 14, textAlign: 'center', marginBottom: 20 }}>
                 Tu oración sobre {celebrationRequest?.category ?? 'tu petición'} fue concedida
               </Text>
 
@@ -2135,7 +2135,7 @@ function WebCRM() {
               <TextInput
                 style={[w.noteInput as any, { minHeight: 80, marginBottom: 14 }]}
                 placeholder="Escribe tu testimonio…"
-                placeholderTextColor="#475569"
+                placeholderTextColor="#9D98AD"
                 value={testimonyText}
                 onChangeText={setTestimonyText}
                 multiline
@@ -2147,10 +2147,10 @@ function WebCRM() {
                   style={{ flexDirection: 'row', alignItems: 'center', gap: 10, marginBottom: 16 }}
                   onPress={() => setShareTestimony(v => !v)}
                 >
-                  <View style={{ width: 20, height: 20, borderRadius: 4, borderWidth: 1, borderColor: shareTestimony ? '#fbbf24' : '#334155', backgroundColor: shareTestimony ? '#fbbf24' : 'transparent', alignItems: 'center', justifyContent: 'center' }}>
-                    {shareTestimony && <Ionicons name="checkmark" size={12} color="#0f0f1a" />}
+                  <View style={{ width: 20, height: 20, borderRadius: 4, borderWidth: 1, borderColor: shareTestimony ? '#fbbf24' : '#9D98AD', backgroundColor: shareTestimony ? '#fbbf24' : 'transparent', alignItems: 'center', justifyContent: 'center' }}>
+                    {shareTestimony && <Ionicons name="checkmark" size={12} color="#fff" />}
                   </View>
-                  <Text style={{ color: '#94a3b8', fontSize: 13, flex: 1 }}>
+                  <Text style={{ color: '#6B6680', fontSize: 13, flex: 1 }}>
                     Compartir este testimonio en la Pared de Oración
                   </Text>
                 </Pressable>
@@ -2162,15 +2162,15 @@ function WebCRM() {
                 disabled={testimonySaving}
               >
                 {testimonySaving
-                  ? <ActivityIndicator color="#0f0f1a" />
-                  : <Text style={[w.victoriaTxt, { color: '#0f0f1a' }]}>Guardar</Text>}
+                  ? <ActivityIndicator color="#fff" />
+                  : <Text style={[w.victoriaTxt, { color: '#fff' }]}>Guardar</Text>}
               </Pressable>
 
               <Pressable
                 style={{ alignItems: 'center', paddingVertical: 8 }}
                 onPress={() => { setCelebrationVisible(false); setCelebrationRequest(null); }}
               >
-                <Text style={{ color: '#475569', fontSize: 13 }}>Cerrar</Text>
+                <Text style={{ color: '#9D98AD', fontSize: 13 }}>Cerrar</Text>
               </Pressable>
             </View>
           </View>
@@ -2185,7 +2185,7 @@ function WebCRM() {
       {/* ══════════════════ SIDEBAR ══════════════════ */}
       <View style={w.sidebar}>
         <View style={w.sidebarBrand}>
-          <Ionicons name="shield" size={22} color="#7c3aed" />
+          <Ionicons name="shield" size={22} color="#6D5BD0" />
           <Text style={w.sidebarBrandTxt}>War Room</Text>
         </View>
 
@@ -2222,7 +2222,7 @@ function WebCRM() {
                 scrollToContent();
               }}
             >
-              <Ionicons name={item.icon as any} size={18} color={isActive ? '#a78bfa' : '#475569'} />
+              <Ionicons name={item.icon as any} size={18} color={isActive ? '#4B3FA6' : '#9D98AD'} />
               <Text style={[w.navLabel, isActive && w.navLabelActive]}>{item.label}</Text>
               {count !== undefined && count > 0 && (
                 <View style={w.navBadge}><Text style={w.navBadgeTxt}>{count}</Text></View>
@@ -2234,15 +2234,15 @@ function WebCRM() {
         <View style={{ flex: 1 }} />
 
         <Pressable style={w.modoHoyRow} onPress={() => setModoHoy(v => !v)}>
-          <Ionicons name="today-outline" size={16} color={modoHoy ? '#7c3aed' : '#475569'} />
-          <Text style={[w.modoHoyTxt, modoHoy && { color: '#7c3aed' }]}>Modo Hoy</Text>
+          <Ionicons name="today-outline" size={16} color={modoHoy ? '#6D5BD0' : '#9D98AD'} />
+          <Text style={[w.modoHoyTxt, modoHoy && { color: '#6D5BD0' }]}>Modo Hoy</Text>
           <View style={[w.toggle, modoHoy && w.toggleOn]}>
             <View style={[w.toggleThumb, modoHoy && w.toggleThumbOn]} />
           </View>
         </Pressable>
 
         <Pressable style={w.signOutBtn} onPress={() => supabase.auth.signOut()}>
-          <Ionicons name="log-out-outline" size={15} color="#475569" />
+          <Ionicons name="log-out-outline" size={15} color="#9D98AD" />
           <Text style={w.signOutTxt}>Salir</Text>
         </Pressable>
       </View>
@@ -2253,8 +2253,8 @@ function WebCRM() {
         {/* Stats bar */}
         <View style={w.statsBar}>
           {([
-            { label: 'Activas',       val: stats.active,       color: '#a78bfa' },
-            { label: 'Sin Asignar',   val: stats.unassigned,   color: '#94a3b8' },
+            { label: 'Activas',       val: stats.active,       color: '#4B3FA6' },
+            { label: 'Sin Asignar',   val: stats.unassigned,   color: '#6B6680' },
             { label: 'En Batalla',    val: stats.battle,       color: '#60a5fa' },
             { label: 'Victorias hoy', val: stats.victoriasHoy, color: '#fbbf24' },
           ] as const).map(card => (
@@ -2273,16 +2273,16 @@ function WebCRM() {
               {/* Tabs: Aprobadas / Pendientes */}
               <View style={{ flexDirection: 'row', margin: 16, backgroundColor: 'rgba(255,255,255,0.06)', borderRadius: 12, padding: 4 }}>
                 <Pressable
-                  style={[{ flex: 1, paddingVertical: 8, alignItems: 'center', borderRadius: 10 }, wallTab === 'approved' && { backgroundColor: '#7c3aed' }]}
+                  style={[{ flex: 1, paddingVertical: 8, alignItems: 'center', borderRadius: 10 }, wallTab === 'approved' && { backgroundColor: '#6D5BD0' }]}
                   onPress={() => setWallTab('approved')}
                 >
-                  <Text style={{ color: wallTab === 'approved' ? '#fff' : '#64748b', fontWeight: '600', fontSize: 14 }}>Aprobadas</Text>
+                  <Text style={{ color: wallTab === 'approved' ? '#fff' : '#6B6680', fontWeight: '600', fontSize: 14 }}>Aprobadas</Text>
                 </Pressable>
                 <Pressable
-                  style={[{ flex: 1, paddingVertical: 8, alignItems: 'center', borderRadius: 10, flexDirection: 'row', justifyContent: 'center', gap: 6 }, wallTab === 'pending' && { backgroundColor: '#7c3aed' }]}
+                  style={[{ flex: 1, paddingVertical: 8, alignItems: 'center', borderRadius: 10, flexDirection: 'row', justifyContent: 'center', gap: 6 }, wallTab === 'pending' && { backgroundColor: '#6D5BD0' }]}
                   onPress={() => setWallTab('pending')}
                 >
-                  <Text style={{ color: wallTab === 'pending' ? '#fff' : '#64748b', fontWeight: '600', fontSize: 14 }}>Pendientes</Text>
+                  <Text style={{ color: wallTab === 'pending' ? '#fff' : '#6B6680', fontWeight: '600', fontSize: 14 }}>Pendientes</Text>
                   {wallPendingCount > 0 && (
                     <View style={w.navBadge}>
                       <Text style={w.navBadgeTxt}>{wallPendingCount}</Text>
@@ -2293,13 +2293,13 @@ function WebCRM() {
                   style={[{ flex: 1, paddingVertical: 8, alignItems: 'center', borderRadius: 10 }, wallTab === 'victories' && { backgroundColor: '#b45309' }]}
                   onPress={() => setWallTab('victories')}
                 >
-                  <Text style={{ color: wallTab === 'victories' ? '#fff' : '#64748b', fontWeight: '600', fontSize: 14 }}>🏆 Victorias</Text>
+                  <Text style={{ color: wallTab === 'victories' ? '#fff' : '#6B6680', fontWeight: '600', fontSize: 14 }}>🏆 Victorias</Text>
                 </Pressable>
               </View>
 
               {wallLoading ? (
                 <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
-                  <ActivityIndicator color="#7c3aed" />
+                  <ActivityIndicator color="#6D5BD0" />
                 </View>
               ) : (
                 <ScrollView style={{ flex: 1 }} contentContainerStyle={{ paddingHorizontal: 16, paddingBottom: 16, gap: 10 }}>
@@ -2307,7 +2307,7 @@ function WebCRM() {
                     wallRequests.filter((r: any) => r.status === 'victory').length === 0 ? (
                       <View style={{ paddingTop: 48, alignItems: 'center', gap: 10 }}>
                         <Text style={{ fontSize: 40 }}>🏆</Text>
-                        <Text style={{ color: '#334155', fontSize: 14 }}>Aún no hay victorias compartidas</Text>
+                        <Text style={{ color: '#9D98AD', fontSize: 14 }}>Aún no hay victorias compartidas</Text>
                       </View>
                     ) : wallRequests.filter((r: any) => r.status === 'victory').map((r: any) => (
                       <View key={r.id} style={[w.card, { borderColor: '#fbbf2444', borderWidth: 1 }]}>
@@ -2318,7 +2318,7 @@ function WebCRM() {
                           <Text style={w.cardTime}>{timeAgo(r.victory_date ?? r.created_at)}</Text>
                         </View>
                         {!r.anonymous && r.title && (
-                          <Text style={{ color: '#64748b', fontSize: 12, marginBottom: 6 }}>{r.title} {toFlag(r.country_code)}</Text>
+                          <Text style={{ color: '#6B6680', fontSize: 12, marginBottom: 6 }}>{r.title} {toFlag(r.country_code)}</Text>
                         )}
                         <Text style={w.cardExcerpt}>{r.content}</Text>
                         {r.testimony && (
@@ -2333,28 +2333,28 @@ function WebCRM() {
                     wallRequests.filter((r: any) => r.wall_approved).length === 0 ? (
                       <View style={{ paddingTop: 48, alignItems: 'center', gap: 10 }}>
                         <Ionicons name="heart-outline" size={44} color="#1e293b" />
-                        <Text style={{ color: '#334155', fontSize: 14 }}>Aún no hay testimonios compartidos</Text>
+                        <Text style={{ color: '#9D98AD', fontSize: 14 }}>Aún no hay testimonios compartidos</Text>
                       </View>
                     ) : wallRequests.filter((r: any) => r.wall_approved).map((r: any) => (
                       <View key={r.id} style={w.card}>
                         <View style={w.cardRow}>
-                          <View style={[w.badge, { backgroundColor: (CAT_COLORS[r.category] ?? '#7c3aed') + '22', borderColor: (CAT_COLORS[r.category] ?? '#7c3aed') + '55' }]}>
-                            <Text style={[w.badgeTxt, { color: CAT_COLORS[r.category] ?? '#7c3aed' }]}>
+                          <View style={[w.badge, { backgroundColor: (CAT_COLORS[r.category] ?? '#6D5BD0') + '22', borderColor: (CAT_COLORS[r.category] ?? '#6D5BD0') + '55' }]}>
+                            <Text style={[w.badgeTxt, { color: CAT_COLORS[r.category] ?? '#6D5BD0' }]}>
                               {r.category ? r.category.charAt(0).toUpperCase() + r.category.slice(1) : 'Otro'}
                             </Text>
                           </View>
                           <Text style={w.cardTime}>{timeAgo(r.created_at)}</Text>
                         </View>
                         {!r.anonymous && r.title && (
-                          <Text style={{ color: '#64748b', fontSize: 12, marginBottom: 6 }}>{r.title} {toFlag(r.country_code)}</Text>
+                          <Text style={{ color: '#6B6680', fontSize: 12, marginBottom: 6 }}>{r.title} {toFlag(r.country_code)}</Text>
                         )}
                         <Text style={w.cardExcerpt}>{r.content}</Text>
                         <Pressable
-                          style={{ flexDirection: 'row', alignItems: 'center', gap: 6, marginTop: 12, alignSelf: 'flex-start' as any, backgroundColor: '#1e1b4b', borderRadius: 8, paddingHorizontal: 12, paddingVertical: 6 }}
+                          style={{ flexDirection: 'row', alignItems: 'center', gap: 6, marginTop: 12, alignSelf: 'flex-start' as any, backgroundColor: '#EEEAFB', borderRadius: 8, paddingHorizontal: 12, paddingVertical: 6 }}
                           onPress={() => handleWallPray(r.id)}
                         >
                           <Text style={{ fontSize: 14 }}>🙏</Text>
-                          <Text style={{ color: '#a78bfa', fontWeight: '600', fontSize: 13 }}>
+                          <Text style={{ color: '#4B3FA6', fontWeight: '600', fontSize: 13 }}>
                             Orar{(r.pray_count ?? 0) > 0 ? ` (${r.pray_count})` : ''}
                           </Text>
                         </Pressable>
@@ -2364,19 +2364,19 @@ function WebCRM() {
                     wallRequests.filter((r: any) => r.wall_pending && !r.wall_approved).length === 0 ? (
                       <View style={{ paddingTop: 48, alignItems: 'center', gap: 10 }}>
                         <Ionicons name="checkmark-circle-outline" size={44} color="#1e293b" />
-                        <Text style={{ color: '#334155', fontSize: 14 }}>No hay peticiones pendientes</Text>
+                        <Text style={{ color: '#9D98AD', fontSize: 14 }}>No hay peticiones pendientes</Text>
                       </View>
                     ) : wallRequests.filter((r: any) => r.wall_pending && !r.wall_approved).map((r: any) => (
                       <View key={r.id} style={w.card}>
                         <View style={w.cardRow}>
-                          <View style={[w.badge, { backgroundColor: (CAT_COLORS[r.category] ?? '#7c3aed') + '22', borderColor: (CAT_COLORS[r.category] ?? '#7c3aed') + '55' }]}>
-                            <Text style={[w.badgeTxt, { color: CAT_COLORS[r.category] ?? '#7c3aed' }]}>
+                          <View style={[w.badge, { backgroundColor: (CAT_COLORS[r.category] ?? '#6D5BD0') + '22', borderColor: (CAT_COLORS[r.category] ?? '#6D5BD0') + '55' }]}>
+                            <Text style={[w.badgeTxt, { color: CAT_COLORS[r.category] ?? '#6D5BD0' }]}>
                               {r.category ? r.category.charAt(0).toUpperCase() + r.category.slice(1) : 'Otro'}
                             </Text>
                           </View>
                           {r.anonymous && (
-                            <View style={[w.badge, { backgroundColor: '#33415522', borderColor: '#47556955' }]}>
-                              <Text style={[w.badgeTxt, { color: '#64748b' }]}>Anónimo</Text>
+                            <View style={[w.badge, { backgroundColor: '#9D98AD22', borderColor: '#9D98AD55' }]}>
+                              <Text style={[w.badgeTxt, { color: '#6B6680' }]}>Anónimo</Text>
                             </View>
                           )}
                           <Text style={w.cardTime}>{timeAgo(r.created_at)}</Text>
@@ -2388,18 +2388,18 @@ function WebCRM() {
                           return (
                             <View style={{ marginBottom: 8 }}>
                               <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8, marginBottom: 4 }}>
-                                <View style={{ width: 28, height: 28, borderRadius: 14, backgroundColor: '#1e1b4b', alignItems: 'center', justifyContent: 'center' }}>
-                                  <Text style={{ color: '#a78bfa', fontWeight: '700', fontSize: 11 }}>{getInitials(hasName ? rp.full_name : '?')}</Text>
+                                <View style={{ width: 28, height: 28, borderRadius: 14, backgroundColor: '#EEEAFB', alignItems: 'center', justifyContent: 'center' }}>
+                                  <Text style={{ color: '#4B3FA6', fontWeight: '700', fontSize: 11 }}>{getInitials(hasName ? rp.full_name : '?')}</Text>
                                 </View>
                                 <Text style={{ color: '#fff', fontWeight: '700', fontSize: 13 }}>
                                   {hasName ? rp.full_name : 'Miembro sin perfil completo'}
                                 </Text>
                               </View>
                               {(rp.city || rp.country) && (
-                                <Text style={{ color: '#94a3b8', fontSize: 11, marginBottom: 2 }}>📍 {[rp.city, rp.country].filter(Boolean).join(', ')}</Text>
+                                <Text style={{ color: '#6B6680', fontSize: 11, marginBottom: 2 }}>📍 {[rp.city, rp.country].filter(Boolean).join(', ')}</Text>
                               )}
                               {rp.church && (
-                                <Text style={{ color: '#94a3b8', fontSize: 11, marginBottom: 2 }}>⛪ {rp.church}</Text>
+                                <Text style={{ color: '#6B6680', fontSize: 11, marginBottom: 2 }}>⛪ {rp.church}</Text>
                               )}
                               {rp.phone && (
                                 <Pressable onPress={() => Linking.openURL(`https://wa.me/${rp.phone.replace(/[^0-9]/g, '')}`)}>
@@ -2410,7 +2410,7 @@ function WebCRM() {
                           );
                         })()}
                         {!r.anonymous && r.title && (
-                          <Text style={{ color: '#64748b', fontSize: 12, marginBottom: 6 }}>{r.title} {toFlag(r.country_code)}</Text>
+                          <Text style={{ color: '#6B6680', fontSize: 12, marginBottom: 6 }}>{r.title} {toFlag(r.country_code)}</Text>
                         )}
                         <Text style={w.cardExcerpt}>{r.content}</Text>
                         <View style={{ flexDirection: 'row', gap: 8, marginTop: 12 }}>
@@ -2438,13 +2438,13 @@ function WebCRM() {
             <View style={w.detail}>
               <View style={{ padding: 24 }}>
                 <Text style={w.detailName}>Pared de Oración</Text>
-                <Text style={{ color: '#475569', fontSize: 13, marginTop: 4, marginBottom: 24 }}>
+                <Text style={{ color: '#9D98AD', fontSize: 13, marginTop: 4, marginBottom: 24 }}>
                   Peticiones públicas de la congregación
                 </Text>
                 {[
                   { label: 'Aprobadas',     val: wallRequests.filter((r: any) => r.wall_approved).length,                     color: '#4ade80' },
                   { label: 'Pendientes',    val: wallRequests.filter((r: any) => r.wall_pending && !r.wall_approved).length,   color: '#fbbf24' },
-                  { label: 'Total oraciones', val: wallRequests.reduce((s: number, r: any) => s + (r.pray_count ?? 0), 0), color: '#a78bfa' },
+                  { label: 'Total oraciones', val: wallRequests.reduce((s: number, r: any) => s + (r.pray_count ?? 0), 0), color: '#4B3FA6' },
                 ].map(stat => (
                   <View key={stat.label} style={[w.statCard, { marginBottom: 10 }]}>
                     <Text style={[w.statNum, { color: stat.color }]}>{stat.val}</Text>
@@ -2461,10 +2461,10 @@ function WebCRM() {
             <View style={[w.feed, { borderRightWidth: 1, borderRightColor: 'rgba(255,255,255,0.06)' }]}>
               <View style={[w.feedTopBar, { flexDirection: 'column', alignItems: 'stretch', gap: 10 }]}>
                 <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
-                  <Text style={{ color: '#fff', fontSize: 18, fontWeight: '600', flex: 1 }}>Miembros del Ministerio</Text>
+                  <Text style={{ color: '#2D2A3E', fontSize: 18, fontWeight: '700', flex: 1 }}>Miembros del Ministerio</Text>
                   {memberDirectory.length > 0 && (
-                    <View style={[w.badge, { backgroundColor: '#1e1b4b', borderColor: '#7c3aed55' }]}>
-                      <Text style={[w.badgeTxt, { color: '#a78bfa' }]}>{memberDirectory.length}</Text>
+                    <View style={[w.badge, { backgroundColor: '#EEEAFB', borderColor: '#6D5BD055' }]}>
+                      <Text style={[w.badgeTxt, { color: '#4B3FA6' }]}>{memberDirectory.length}</Text>
                     </View>
                   )}
                   <Pressable style={w.newBtn} onPress={() => setShowInterForm(true)}>
@@ -2475,21 +2475,21 @@ function WebCRM() {
                 <TextInput
                   style={[w.formInput as any, { width: '100%' as any }]}
                   placeholder="Buscar por nombre…"
-                  placeholderTextColor="#475569"
+                  placeholderTextColor="#9D98AD"
                   value={memberSearch}
                   onChangeText={setMemberSearch}
                 />
               </View>
               {memberDirLoading ? (
                 <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
-                  <ActivityIndicator color="#7c3aed" />
+                  <ActivityIndicator color="#6D5BD0" />
                 </View>
               ) : (
                 <ScrollView style={{ flex: 1 }} contentContainerStyle={{ padding: 16, gap: 10 }}>
                   {memberDirectory.length === 0 ? (
                     <View style={{ paddingTop: 48, alignItems: 'center', gap: 10 }}>
                       <Ionicons name="people-outline" size={44} color="#1e293b" />
-                      <Text style={{ color: '#334155', fontSize: 14, textAlign: 'center', paddingHorizontal: 32 }}>
+                      <Text style={{ color: '#9D98AD', fontSize: 14, textAlign: 'center', paddingHorizontal: 32 }}>
                         Aún no hay miembros conectados a tu ministerio. Comparte tu código desde Ajustes.
                       </Text>
                     </View>
@@ -2497,9 +2497,9 @@ function WebCRM() {
                     const ROLE_OPTIONS = ['user', 'intercessor', 'pastor'] as const;
                     type RoleKey = typeof ROLE_OPTIONS[number];
                     const roleMeta: Record<RoleKey, { label: string; color: string; bg: string }> = {
-                      pastor:      { label: 'Pastor',    color: '#a78bfa', bg: 'rgba(124,58,237,0.2)'  },
+                      pastor:      { label: 'Pastor',    color: '#4B3FA6', bg: 'rgba(124,58,237,0.2)'  },
                       intercessor: { label: 'Intercesor',color: '#2dd4bf', bg: 'rgba(20,184,166,0.2)'  },
-                      user:        { label: 'Miembro',   color: '#94a3b8', bg: 'rgba(100,116,139,0.2)' },
+                      user:        { label: 'Miembro',   color: '#6B6680', bg: 'rgba(100,116,139,0.2)' },
                     };
                     const filtered = memberDirectory.filter((p: any) =>
                       !memberSearch.trim() || (p.full_name ?? '').toLowerCase().includes(memberSearch.trim().toLowerCase())
@@ -2508,22 +2508,22 @@ function WebCRM() {
                       const meta = roleMeta[(p.role as RoleKey) ?? 'user'] ?? roleMeta.user;
                       const isUpdating = roleUpdating === p.id;
                       return (
-                        <View key={p.id} style={{ backgroundColor: '#0f0f1a', borderRadius: 8, padding: 14, marginBottom: 6, flexDirection: 'row', alignItems: 'flex-start', gap: 14 }}>
-                          <View style={{ width: 40, height: 40, borderRadius: 20, backgroundColor: '#1e1b4b', alignItems: 'center', justifyContent: 'center' }}>
-                            <Text style={{ color: '#a78bfa', fontWeight: '700', fontSize: 14 }}>{getInitials(p.full_name ?? '?')}</Text>
+                        <View key={p.id} style={{ backgroundColor: 'rgba(255,255,255,0.72)', borderRadius: 8, padding: 14, marginBottom: 6, flexDirection: 'row', alignItems: 'flex-start', gap: 14 }}>
+                          <View style={{ width: 40, height: 40, borderRadius: 20, backgroundColor: '#EEEAFB', alignItems: 'center', justifyContent: 'center' }}>
+                            <Text style={{ color: '#4B3FA6', fontWeight: '700', fontSize: 14 }}>{getInitials(p.full_name ?? '?')}</Text>
                           </View>
                           <View style={{ flex: 1 }}>
                             <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8, marginBottom: 4, flexWrap: 'wrap' as any }}>
-                              <Text style={{ color: '#fff', fontWeight: '600', fontSize: 14 }}>{p.full_name ?? 'Sin nombre'}</Text>
+                              <Text style={{ color: '#2D2A3E', fontWeight: '700', fontSize: 14 }}>{p.full_name ?? 'Sin nombre'}</Text>
                               <View style={[w.badge, { backgroundColor: meta.bg, borderColor: meta.color + '55' }]}>
                                 <Text style={[w.badgeTxt, { color: meta.color }]}>{meta.label}</Text>
                               </View>
                             </View>
                             {(p.city || p.country) && (
-                              <Text style={{ color: '#94a3b8', fontSize: 12, marginBottom: 2 }}>📍 {[p.city, p.country].filter(Boolean).join(', ')}</Text>
+                              <Text style={{ color: '#6B6680', fontSize: 12, marginBottom: 2 }}>📍 {[p.city, p.country].filter(Boolean).join(', ')}</Text>
                             )}
                             {p.church && (
-                              <Text style={{ color: '#94a3b8', fontSize: 12, marginBottom: 2 }}>⛪ {p.church}</Text>
+                              <Text style={{ color: '#6B6680', fontSize: 12, marginBottom: 2 }}>⛪ {p.church}</Text>
                             )}
                             {p.phone && (
                               <Pressable onPress={() => Linking.openURL(`https://wa.me/${p.phone.replace(/[^0-9]/g, '')}`)}>
@@ -2531,11 +2531,11 @@ function WebCRM() {
                               </Pressable>
                             )}
                             {p.joined_at && (
-                              <Text style={{ color: '#475569', fontSize: 11, marginTop: 2 }}>Se unió hace {timeAgo(p.joined_at)}</Text>
+                              <Text style={{ color: '#9D98AD', fontSize: 11, marginTop: 2 }}>Se unió hace {timeAgo(p.joined_at)}</Text>
                             )}
                           </View>
                           {isUpdating ? (
-                            <ActivityIndicator color="#7c3aed" size="small" />
+                            <ActivityIndicator color="#6D5BD0" size="small" />
                           ) : (
                             <View style={{ flexDirection: 'row', gap: 4, flexWrap: 'wrap' as any, maxWidth: 140, justifyContent: 'flex-end' }}>
                               {ROLE_OPTIONS.filter(r => r !== p.role).map(r => (
@@ -2564,7 +2564,7 @@ function WebCRM() {
                   <View style={[w.cardRow, { marginBottom: 20 }]}>
                     <Text style={w.detailName}>Nuevo Intercesor</Text>
                     <Pressable onPress={() => setShowInterForm(false)}>
-                      <Ionicons name="close" size={20} color="#475569" />
+                      <Ionicons name="close" size={20} color="#9D98AD" />
                     </Pressable>
                   </View>
 
@@ -2572,7 +2572,7 @@ function WebCRM() {
                   <TextInput
                     style={[w.formInput as any, { marginBottom: 16 }]}
                     placeholder="Ej. Carlos Pérez"
-                    placeholderTextColor="#475569"
+                    placeholderTextColor="#9D98AD"
                     value={interName}
                     onChangeText={setInterName}
                   />
@@ -2581,7 +2581,7 @@ function WebCRM() {
                   <TextInput
                     style={[w.formInput as any, { marginBottom: 16 }]}
                     placeholder="correo@ejemplo.com"
-                    placeholderTextColor="#475569"
+                    placeholderTextColor="#9D98AD"
                     value={interEmail}
                     onChangeText={setInterEmail}
                     autoCapitalize="none"
@@ -2592,7 +2592,7 @@ function WebCRM() {
                   <TextInput
                     style={[w.formInput as any, { marginBottom: 16 }]}
                     placeholder="+1 786…"
-                    placeholderTextColor="#475569"
+                    placeholderTextColor="#9D98AD"
                     value={interPhone}
                     onChangeText={setInterPhone}
                     keyboardType="phone-pad"
@@ -2602,7 +2602,7 @@ function WebCRM() {
                   <TextInput
                     style={[w.formInput as any, { marginBottom: 16 }]}
                     placeholder="CO, MX, PE…"
-                    placeholderTextColor="#475569"
+                    placeholderTextColor="#9D98AD"
                     value={interCountry}
                     onChangeText={t => setInterCountry(t.toUpperCase().slice(0, 2))}
                     maxLength={2}
@@ -2613,7 +2613,7 @@ function WebCRM() {
                   <TextInput
                     style={[w.noteInput as any, { marginBottom: 16 }]}
                     placeholder="Especialidad o disponibilidad…"
-                    placeholderTextColor="#475569"
+                    placeholderTextColor="#9D98AD"
                     value={interNota}
                     onChangeText={setInterNota}
                     multiline
@@ -2623,7 +2623,7 @@ function WebCRM() {
                   {interErr ? <Text style={{ color: '#f87171', fontSize: 12, marginBottom: 12 }}>{interErr}</Text> : null}
 
                   <Pressable
-                    style={[w.victoriaBtn, { backgroundColor: '#7c3aed' }]}
+                    style={[w.victoriaBtn, { backgroundColor: '#6D5BD0' }]}
                     onPress={handleAddIntercessor}
                     disabled={interSubmitting}
                   >
@@ -2634,7 +2634,7 @@ function WebCRM() {
                 </ScrollView>
               ) : (
                 <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
-                  <Ionicons name="people-outline" size={40} color="#334155" />
+                  <Ionicons name="people-outline" size={40} color="#9D98AD" />
                   <Text style={w.detailEmpty}>Agrega un intercesor</Text>
                 </View>
               )}
@@ -2647,10 +2647,10 @@ function WebCRM() {
             <View style={[w.feed, { borderRightWidth: 0 }]}>
               <View style={w.feedTopBar}>
                 <View style={{ flex: 1, flexDirection: 'row', alignItems: 'center', gap: 10 }}>
-                  <Text style={{ color: '#fff', fontSize: 18, fontWeight: '600' }}>Gestión de usuarios</Text>
+                  <Text style={{ color: '#2D2A3E', fontSize: 18, fontWeight: '700' }}>Gestión de usuarios</Text>
                   {allProfiles.length > 0 && (
                     <View style={[w.badge, { backgroundColor: 'rgba(124,58,237,0.2)', borderColor: 'rgba(124,58,237,0.4)' }]}>
-                      <Text style={[w.badgeTxt, { color: '#a78bfa' }]}>{allProfiles.length}</Text>
+                      <Text style={[w.badgeTxt, { color: '#4B3FA6' }]}>{allProfiles.length}</Text>
                     </View>
                   )}
                 </View>
@@ -2668,78 +2668,78 @@ function WebCRM() {
                       });
                   }}
                 >
-                  <Ionicons name="refresh-outline" size={18} color="#475569" />
+                  <Ionicons name="refresh-outline" size={18} color="#9D98AD" />
                 </Pressable>
               </View>
 
               {profilesLoading ? (
                 <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
-                  <ActivityIndicator color="#7c3aed" />
+                  <ActivityIndicator color="#6D5BD0" />
                 </View>
               ) : (
                 <ScrollView style={{ flex: 1 }} contentContainerStyle={{ padding: 16, gap: 6 }}>
                   {/* Ministry code section */}
                   <View style={[w.card, { padding: 16, marginBottom: 12, alignItems: 'center' }]}>
-                    <Text style={{ color: '#e2e8f0', fontWeight: '700', fontSize: 15, marginBottom: 12, alignSelf: 'flex-start' as any }}>⛪ Código de tu ministerio:</Text>
+                    <Text style={{ color: '#2D2A3E', fontWeight: '700', fontSize: 15, marginBottom: 12, alignSelf: 'flex-start' as any }}>⛪ Código de tu ministerio:</Text>
                     {ministryInvite ? (
-                      <Text style={{ color: '#a78bfa', fontSize: 32, fontFamily: Platform.OS === 'web' ? 'monospace' : 'Courier', fontWeight: '700', letterSpacing: 6, marginBottom: 8 }} selectable>
+                      <Text style={{ color: '#4B3FA6', fontSize: 32, fontFamily: Platform.OS === 'web' ? 'monospace' : 'Courier', fontWeight: '700', letterSpacing: 6, marginBottom: 8 }} selectable>
                         {ministryInvite.code}
                       </Text>
                     ) : (
-                      <ActivityIndicator color="#7c3aed" style={{ marginVertical: 12 }} />
+                      <ActivityIndicator color="#6D5BD0" style={{ marginVertical: 12 }} />
                     )}
-                    <Text style={{ color: '#475569', fontSize: 12, marginBottom: 14 }}>
+                    <Text style={{ color: '#9D98AD', fontSize: 12, marginBottom: 14 }}>
                       Comparte este código con tu congregación
                     </Text>
                     <Pressable
-                      style={{ borderWidth: 1, borderColor: '#334155', borderRadius: 10, paddingVertical: 8, paddingHorizontal: 18 }}
+                      style={{ borderWidth: 1, borderColor: '#9D98AD', borderRadius: 10, paddingVertical: 8, paddingHorizontal: 18 }}
                       disabled={ministryInviteLoading}
                       onPress={handleGenerateMinistryInvite}
                     >
                       {ministryInviteLoading
-                        ? <ActivityIndicator size="small" color="#a78bfa" />
-                        : <Text style={{ color: '#94a3b8', fontSize: 13 }}>Generar nuevo código</Text>}
+                        ? <ActivityIndicator size="small" color="#4B3FA6" />
+                        : <Text style={{ color: '#6B6680', fontSize: 13 }}>Generar nuevo código</Text>}
                     </Pressable>
                   </View>
 
                   {allProfiles.length === 0 && (
                     <View style={{ paddingTop: 48, alignItems: 'center', gap: 10 }}>
                       <Ionicons name="people-outline" size={44} color="#1e293b" />
-                      <Text style={{ color: '#334155', fontSize: 14 }}>Sin perfiles registrados</Text>
+                      <Text style={{ color: '#9D98AD', fontSize: 14 }}>Sin perfiles registrados</Text>
                     </View>
                   )}
                   {allProfiles.map((p: any) => {
                     const ROLE_OPTIONS = ['user', 'intercessor', 'pastor'] as const;
                     type RoleKey = typeof ROLE_OPTIONS[number];
                     const roleMeta: Record<RoleKey, { label: string; color: string; bg: string }> = {
-                      pastor:      { label: 'Pastor',    color: '#a78bfa', bg: 'rgba(124,58,237,0.2)'  },
+                      pastor:      { label: 'Pastor',    color: '#4B3FA6', bg: 'rgba(124,58,237,0.2)'  },
                       intercessor: { label: 'Intercesor',color: '#2dd4bf', bg: 'rgba(20,184,166,0.2)'  },
-                      user:        { label: 'Miembro',   color: '#94a3b8', bg: 'rgba(100,116,139,0.2)' },
+                      user:        { label: 'Miembro',   color: '#6B6680', bg: 'rgba(100,116,139,0.2)' },
                     };
                     const meta = roleMeta[(p.role as RoleKey) ?? 'user'] ?? roleMeta.user;
                     const isUpdating = roleUpdating === p.id;
                     return (
                       <View
                         key={p.id}
-                        style={{ backgroundColor: '#0f0f1a', borderRadius: 8, padding: 12, marginBottom: 6, flexDirection: 'row', alignItems: 'center', gap: 12 }}
+                        style={{ backgroundColor: 'rgba(255,255,255,0.72)', borderRadius: 8, padding: 12, marginBottom: 6, flexDirection: 'row', alignItems: 'center', gap: 12 }}
                       >
                         {/* Avatar */}
-                        <View style={{ width: 36, height: 36, borderRadius: 18, backgroundColor: '#1e1b4b', alignItems: 'center', justifyContent: 'center' }}>
-                          <Text style={{ color: '#a78bfa', fontWeight: '700', fontSize: 13 }}>
+                        <View style={{ width: 36, height: 36, borderRadius: 18, backgroundColor: '#EEEAFB', alignItems: 'center', justifyContent: 'center' }}>
+                          <Text style={{ color: '#4B3FA6', fontWeight: '700', fontSize: 13 }}>
                             {getInitials(p.full_name ?? '?')}
                           </Text>
                         </View>
 
                         {/* Name + church */}
                         <View style={{ flex: 1 }}>
-                          <Text style={{ color: '#fff', fontWeight: '500', fontSize: 14 }}>
+                          <Text style={{ color: '#2D2A3E', fontWeight: '700', fontSize: 14 }}>
                             {p.full_name ?? 'Sin nombre'}
                           </Text>
                           {p.church ? (
-                            <Text style={{ color: '#64748b', fontSize: 12, marginTop: 1 }}>{p.church}</Text>
+                            <Text style={{ color: '#6B6680', fontSize: 12, marginTop: 1 }}>{p.church}</Text>
                           ) : null}
                           {(p.city || p.phone) ? (
-                            <Text style={{ color: '#64748b', fontSize: 12, marginTop: 1 }}>
+                            <Text style={{ color: '#6B6680', fontSize: 12, marginTop: 1 }}>
                               {[p.city, p.phone].filter(Boolean).join(' · ')}
                             </Text>
                           ) : null}
@@ -2752,7 +2752,7 @@ function WebCRM() {
 
                         {/* Role change buttons — only show OTHER roles */}
                         {isUpdating ? (
-                          <ActivityIndicator color="#7c3aed" size="small" />
+                          <ActivityIndicator color="#6D5BD0" size="small" />
                         ) : (
                           <View style={{ flexDirection: 'row', gap: 4 }}>
                             {ROLE_OPTIONS.filter(r => r !== p.role).map(r => (
@@ -2780,8 +2780,8 @@ function WebCRM() {
           /* ══ ANALYTICS PANEL ══ */
           analyticsLoading ? (
             <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
-              <ActivityIndicator color="#7c3aed" size="large" />
-              <Text style={{ color: '#475569', marginTop: 12 }}>Calculando estadísticas…</Text>
+              <ActivityIndicator color="#6D5BD0" size="large" />
+              <Text style={{ color: '#9D98AD', marginTop: 12 }}>Calculando estadísticas…</Text>
             </View>
           ) : (() => {
             // ── Empty state — no data yet ──
@@ -2789,7 +2789,7 @@ function WebCRM() {
               return (
                 <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center', padding: 32 }}>
                   <Ionicons name="bar-chart-outline" size={48} color="#1e293b" />
-                  <Text style={{ color: '#334155', fontSize: 14, textAlign: 'center', maxWidth: 380, marginTop: 14, lineHeight: 21 }}>
+                  <Text style={{ color: '#9D98AD', fontSize: 14, textAlign: 'center', maxWidth: 380, marginTop: 14, lineHeight: 21 }}>
                     Aún no hay suficientes datos para mostrar estadísticas. Las gráficas aparecerán cuando tu congregación comience a compartir peticiones.
                   </Text>
                 </View>
@@ -2857,12 +2857,12 @@ function WebCRM() {
 
             return (
               <ScrollView style={{ flex: 1 }} contentContainerStyle={{ padding: 20, gap: 16 }}>
-                <Text style={{ color: '#fff', fontSize: 20, fontWeight: '700', marginBottom: 4 }}>Estadísticas del Ministerio</Text>
+                <Text style={{ color: '#2D2A3E', fontSize: 20, fontWeight: '700', marginBottom: 4 }}>Estadísticas del Ministerio</Text>
 
                 {/* ROW 1 — Metric cards */}
                 <View style={{ flexDirection: 'row', gap: 10 }}>
                   {[
-                    { label: 'Total peticiones',    val: String(total),         color: '#a78bfa' },
+                    { label: 'Total peticiones',    val: String(total),         color: '#4B3FA6' },
                     { label: 'Tasa de victoria',    val: `${victoryRate}%`,     color: '#4ade80' },
                     { label: 'Promedio en batalla', val: `${avgDays}d`,         color: '#60a5fa' },
                     { label: 'Países alcanzados',   val: String(countriesSet.size), color: '#fbbf24' },
@@ -2878,19 +2878,19 @@ function WebCRM() {
                 <View style={{ flexDirection: 'row', gap: 12 }}>
                   {/* Category bar chart */}
                   <View style={[w.card, { flex: 1, padding: 20 }]}>
-                    <Text style={{ color: '#e2e8f0', fontWeight: '700', fontSize: 15, marginBottom: 16 }}>Por categoría</Text>
+                    <Text style={{ color: '#2D2A3E', fontWeight: '700', fontSize: 15, marginBottom: 16 }}>Por categoría</Text>
                     {NEW_CATS.map(cat => {
                       const cnt = byCategory[cat] ?? 0;
                       const pct = cnt / maxCat;
                       return (
                         <View key={cat} style={{ flexDirection: 'row', alignItems: 'center', gap: 10, marginBottom: 12 }}>
-                          <Text style={{ color: '#64748b', fontSize: 12, width: 72 }}>
+                          <Text style={{ color: '#6B6680', fontSize: 12, width: 72 }}>
                             {cat.charAt(0).toUpperCase() + cat.slice(1)}
                           </Text>
-                          <View style={{ flex: 1, backgroundColor: '#1e1b4b', borderRadius: 4, height: 28, overflow: 'hidden' }}>
-                            <View style={{ width: `${Math.max(pct * 100, cnt > 0 ? 4 : 0)}%` as any, backgroundColor: CAT_COLORS[cat] ?? '#7c3aed', height: 28, borderRadius: 4 }} />
+                          <View style={{ flex: 1, backgroundColor: '#EEEAFB', borderRadius: 4, height: 28, overflow: 'hidden' }}>
+                            <View style={{ width: `${Math.max(pct * 100, cnt > 0 ? 4 : 0)}%` as any, backgroundColor: CAT_COLORS[cat] ?? '#6D5BD0', height: 28, borderRadius: 4 }} />
                           </View>
-                          <Text style={{ color: '#64748b', fontSize: 13, width: 28, textAlign: 'right' }}>{cnt}</Text>
+                          <Text style={{ color: '#6B6680', fontSize: 13, width: 28, textAlign: 'right' }}>{cnt}</Text>
                         </View>
                       );
                     })}
@@ -2898,18 +2898,18 @@ function WebCRM() {
 
                   {/* Country list */}
                   <View style={[w.card, { flex: 1, padding: 20 }]}>
-                    <Text style={{ color: '#e2e8f0', fontWeight: '700', fontSize: 15, marginBottom: 16 }}>Países alcanzados</Text>
+                    <Text style={{ color: '#2D2A3E', fontWeight: '700', fontSize: 15, marginBottom: 16 }}>Países alcanzados</Text>
                     {sortedCountries.length === 0 && (
-                      <Text style={{ color: '#334155', fontSize: 13 }}>Sin datos de país</Text>
+                      <Text style={{ color: '#9D98AD', fontSize: 13 }}>Sin datos de país</Text>
                     )}
                     {sortedCountries.map(([code, cnt]) => (
                       <View key={code} style={{ flexDirection: 'row', alignItems: 'center', gap: 8, marginBottom: 10 }}>
                         <Text style={{ fontSize: 18, width: 28 }}>{toFlag(code)}</Text>
-                        <Text style={{ color: '#64748b', fontSize: 12, width: 30 }}>{code}</Text>
-                        <View style={{ flex: 1, backgroundColor: '#1e1b4b', borderRadius: 4, height: 20, overflow: 'hidden' }}>
+                        <Text style={{ color: '#6B6680', fontSize: 12, width: 30 }}>{code}</Text>
+                        <View style={{ flex: 1, backgroundColor: '#EEEAFB', borderRadius: 4, height: 20, overflow: 'hidden' }}>
                           <View style={{ width: `${((cnt as number) / maxCountry) * 100}%` as any, backgroundColor: '#3b82f6', height: 20, borderRadius: 4 }} />
                         </View>
-                        <Text style={{ color: '#64748b', fontSize: 12, width: 24, textAlign: 'right' }}>{cnt as number}</Text>
+                        <Text style={{ color: '#6B6680', fontSize: 12, width: 24, textAlign: 'right' }}>{cnt as number}</Text>
                       </View>
                     ))}
                   </View>
@@ -2917,7 +2917,7 @@ function WebCRM() {
 
                 {/* ROW 3 — 8-week timeline */}
                 <View style={[w.card, { padding: 20 }]}>
-                  <Text style={{ color: '#e2e8f0', fontWeight: '700', fontSize: 15, marginBottom: 20 }}>Últimas 8 semanas</Text>
+                  <Text style={{ color: '#2D2A3E', fontWeight: '700', fontSize: 15, marginBottom: 20 }}>Últimas 8 semanas</Text>
                   <View style={{ flexDirection: 'row', alignItems: 'flex-end', gap: 6, height: 100 }}>
                     {weekBuckets.map((wk, i) => {
                       const barH = Math.max(4, (wk.total / maxWeek) * 80);
@@ -2925,25 +2925,25 @@ function WebCRM() {
                       return (
                         <View key={i} style={{ flex: 1, alignItems: 'center', gap: 4 }}>
                           {wk.total > 0 && (
-                            <Text style={{ color: '#475569', fontSize: 10 }}>{wk.total}</Text>
+                            <Text style={{ color: '#9D98AD', fontSize: 10 }}>{wk.total}</Text>
                           )}
-                          <View style={{ width: '100%', height: barH, borderRadius: 4, overflow: 'hidden', backgroundColor: '#1e1b4b' }}>
+                          <View style={{ width: '100%', height: barH, borderRadius: 4, overflow: 'hidden', backgroundColor: '#EEEAFB' }}>
                             <View style={{ position: 'absolute', bottom: 0, left: 0, right: 0, height: vicH, backgroundColor: '#f59e0b', borderRadius: 4 }} />
-                            <View style={{ position: 'absolute', bottom: vicH, left: 0, right: 0, height: barH - vicH, backgroundColor: '#7c3aed', borderTopLeftRadius: 4, borderTopRightRadius: 4 }} />
+                            <View style={{ position: 'absolute', bottom: vicH, left: 0, right: 0, height: barH - vicH, backgroundColor: '#6D5BD0', borderTopLeftRadius: 4, borderTopRightRadius: 4 }} />
                           </View>
-                          <Text style={{ color: '#334155', fontSize: 9 }}>{wk.label}</Text>
+                          <Text style={{ color: '#9D98AD', fontSize: 9 }}>{wk.label}</Text>
                         </View>
                       );
                     })}
                   </View>
                   <View style={{ flexDirection: 'row', gap: 16, marginTop: 12 }}>
                     <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
-                      <View style={{ width: 10, height: 10, borderRadius: 2, backgroundColor: '#7c3aed' }} />
-                      <Text style={{ color: '#475569', fontSize: 11 }}>Peticiones</Text>
+                      <View style={{ width: 10, height: 10, borderRadius: 2, backgroundColor: '#6D5BD0' }} />
+                      <Text style={{ color: '#9D98AD', fontSize: 11 }}>Peticiones</Text>
                     </View>
                     <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
                       <View style={{ width: 10, height: 10, borderRadius: 2, backgroundColor: '#f59e0b' }} />
-                      <Text style={{ color: '#475569', fontSize: 11 }}>Victorias</Text>
+                      <Text style={{ color: '#9D98AD', fontSize: 11 }}>Victorias</Text>
                     </View>
                   </View>
                 </View>
@@ -2952,9 +2952,9 @@ function WebCRM() {
                 <View style={{ flexDirection: 'row', gap: 12 }}>
                   {/* Top intercessors */}
                   <View style={[w.card, { flex: 1, padding: 20 }]}>
-                    <Text style={{ color: '#e2e8f0', fontWeight: '700', fontSize: 15, marginBottom: 16 }}>Intercesores activos</Text>
+                    <Text style={{ color: '#2D2A3E', fontWeight: '700', fontSize: 15, marginBottom: 16 }}>Intercesores activos</Text>
                     {topIntercessors.length === 0 && (
-                      <Text style={{ color: '#334155', fontSize: 13 }}>Sin asignaciones aún</Text>
+                      <Text style={{ color: '#9D98AD', fontSize: 13 }}>Sin asignaciones aún</Text>
                     )}
                     {topIntercessors.map((inter, i) => (
                       <View key={i} style={{ flexDirection: 'row', alignItems: 'center', gap: 10, marginBottom: 12 }}>
@@ -2962,8 +2962,8 @@ function WebCRM() {
                           <Text style={[w.assignedAvatarTxt, { fontSize: 12 }]}>{getInitials(inter.name)}</Text>
                         </View>
                         <View style={{ flex: 1 }}>
-                          <Text style={{ color: '#e2e8f0', fontWeight: '600', fontSize: 13 }}>{inter.name}</Text>
-                          <Text style={{ color: '#475569', fontSize: 11, marginTop: 1 }}>{inter.count} peticiones asignadas</Text>
+                          <Text style={{ color: '#2D2A3E', fontWeight: '600', fontSize: 13 }}>{inter.name}</Text>
+                          <Text style={{ color: '#9D98AD', fontSize: 11, marginTop: 1 }}>{inter.count} peticiones asignadas</Text>
                         </View>
                         <View style={[w.badge, { backgroundColor: '#14532d22', borderColor: '#4ade8044' }]}>
                           <Text style={[w.badgeTxt, { color: '#4ade80' }]}>activo</Text>
@@ -2974,9 +2974,9 @@ function WebCRM() {
 
                   {/* Recent victories */}
                   <View style={[w.card, { flex: 1, padding: 20 }]}>
-                    <Text style={{ color: '#e2e8f0', fontWeight: '700', fontSize: 15, marginBottom: 16 }}>🏆 Victorias recientes</Text>
+                    <Text style={{ color: '#2D2A3E', fontWeight: '700', fontSize: 15, marginBottom: 16 }}>🏆 Victorias recientes</Text>
                     {recentVictories.length === 0 && (
-                      <Text style={{ color: '#334155', fontSize: 13 }}>Sin victorias registradas aún</Text>
+                      <Text style={{ color: '#9D98AD', fontSize: 13 }}>Sin victorias registradas aún</Text>
                     )}
                     {recentVictories.map((r, i) => {
                       const days = r.created_at
@@ -2986,8 +2986,8 @@ function WebCRM() {
                         <View key={i} style={{ borderWidth: 1, borderColor: '#fbbf2444', borderRadius: 10, padding: 10, marginBottom: 8 }}>
                           <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6, marginBottom: 4 }}>
                             <Text style={{ fontSize: 14 }}>🏆</Text>
-                            <View style={[w.badge, { backgroundColor: (CAT_COLORS[r.category] ?? '#7c3aed') + '22', borderColor: (CAT_COLORS[r.category] ?? '#7c3aed') + '55' }]}>
-                              <Text style={[w.badgeTxt, { color: CAT_COLORS[r.category] ?? '#7c3aed' }]}>
+                            <View style={[w.badge, { backgroundColor: (CAT_COLORS[r.category] ?? '#6D5BD0') + '22', borderColor: (CAT_COLORS[r.category] ?? '#6D5BD0') + '55' }]}>
+                              <Text style={[w.badgeTxt, { color: CAT_COLORS[r.category] ?? '#6D5BD0' }]}>
                                 {r.category ? r.category.charAt(0).toUpperCase() + r.category.slice(1) : 'Otro'}
                               </Text>
                             </View>
@@ -3004,7 +3004,7 @@ function WebCRM() {
                 {/* ROW 5 — Sermon AI suggestion */}
                 <View style={[w.card, { padding: 20 }]}>
                   <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: 14 }}>
-                    <Text style={{ color: '#e2e8f0', fontWeight: '700', fontSize: 15 }}>✨ Sugerencia de Sermón IA</Text>
+                    <Text style={{ color: '#2D2A3E', fontWeight: '700', fontSize: 15 }}>✨ Sugerencia de Sermón IA</Text>
                     <Pressable
                       style={({ pressed }) => [w.aiBtn, pressed && { opacity: 0.8 }, sermonLoading && { opacity: 0.6 }]}
                       disabled={sermonLoading || analyticsLoading}
@@ -3022,33 +3022,33 @@ function WebCRM() {
                       }}
                     >
                       {sermonLoading
-                        ? <ActivityIndicator size="small" color="#a78bfa" />
+                        ? <ActivityIndicator size="small" color="#4B3FA6" />
                         : <Text style={w.aiBtnTxt}>Generar</Text>}
                     </Pressable>
                   </View>
                   {!sermonSuggestion && !sermonLoading && (
-                    <Text style={{ color: '#334155', fontSize: 13 }}>Presiona "Generar" para obtener una sugerencia de sermón basada en las necesidades actuales del rebaño.</Text>
+                    <Text style={{ color: '#9D98AD', fontSize: 13 }}>Presiona "Generar" para obtener una sugerencia de sermón basada en las necesidades actuales del rebaño.</Text>
                   )}
                   {sermonLoading && (
                     <View style={{ alignItems: 'center', paddingVertical: 20 }}>
-                      <ActivityIndicator color="#7c3aed" />
-                      <Text style={{ color: '#475569', fontSize: 13, marginTop: 8 }}>Preparando sugerencia pastoral…</Text>
+                      <ActivityIndicator color="#6D5BD0" />
+                      <Text style={{ color: '#9D98AD', fontSize: 13, marginTop: 8 }}>Preparando sugerencia pastoral…</Text>
                     </View>
                   )}
                   {sermonSuggestion && !sermonLoading && (
                     <View style={w.aiCard}>
-                      <Text style={{ color: '#a78bfa', fontWeight: '700', fontSize: 16, marginBottom: 6 }}>{sermonSuggestion.title}</Text>
-                      <Text style={{ color: '#7c3aed', fontSize: 12, fontStyle: 'italic', marginBottom: 10 }}>{sermonSuggestion.verseRef}</Text>
+                      <Text style={{ color: '#4B3FA6', fontWeight: '700', fontSize: 16, marginBottom: 6 }}>{sermonSuggestion.title}</Text>
+                      <Text style={{ color: '#6D5BD0', fontSize: 12, fontStyle: 'italic', marginBottom: 10 }}>{sermonSuggestion.verseRef}</Text>
                       <Text style={{ color: '#cbd5e1', fontSize: 13, marginBottom: 14, lineHeight: 20 }}>"{sermonSuggestion.verse}"</Text>
-                      <Text style={{ color: '#64748b', fontWeight: '600', fontSize: 12, marginBottom: 8 }}>BOSQUEJO</Text>
+                      <Text style={{ color: '#6B6680', fontWeight: '600', fontSize: 12, marginBottom: 8 }}>BOSQUEJO</Text>
                       {sermonSuggestion.outline.map((point, i) => (
                         <View key={i} style={{ flexDirection: 'row', gap: 8, marginBottom: 6 }}>
-                          <Text style={{ color: '#7c3aed', fontWeight: '700', fontSize: 13 }}>{i + 1}.</Text>
+                          <Text style={{ color: '#6D5BD0', fontWeight: '700', fontSize: 13 }}>{i + 1}.</Text>
                           <Text style={{ color: '#cbd5e1', fontSize: 13, flex: 1 }}>{point}</Text>
                         </View>
                       ))}
                       <View style={{ borderTopWidth: 1, borderTopColor: 'rgba(124,58,237,0.2)', marginTop: 10, paddingTop: 10 }}>
-                        <Text style={{ color: '#a78bfa', fontSize: 12, fontStyle: 'italic' }}>{sermonSuggestion.encouragement}</Text>
+                        <Text style={{ color: '#4B3FA6', fontSize: 12, fontStyle: 'italic' }}>{sermonSuggestion.encouragement}</Text>
                       </View>
                     </View>
                   )}
@@ -3056,22 +3056,22 @@ function WebCRM() {
 
                 {/* ROW 6 — Flock insight (auto-generated) */}
                 <View style={[w.card, { padding: 20 }]}>
-                  <Text style={{ color: '#e2e8f0', fontWeight: '700', fontSize: 15, marginBottom: 12 }}>🕊️ Perspectiva Pastoral del Rebaño</Text>
+                  <Text style={{ color: '#2D2A3E', fontWeight: '700', fontSize: 15, marginBottom: 12 }}>🕊️ Perspectiva Pastoral del Rebaño</Text>
                   {flockInsightLoading && (
                     <View style={{ alignItems: 'center', paddingVertical: 16 }}>
-                      <ActivityIndicator color="#7c3aed" />
-                      <Text style={{ color: '#475569', fontSize: 13, marginTop: 8 }}>Analizando el estado espiritual…</Text>
+                      <ActivityIndicator color="#6D5BD0" />
+                      <Text style={{ color: '#9D98AD', fontSize: 13, marginTop: 8 }}>Analizando el estado espiritual…</Text>
                     </View>
                   )}
                   {!flockInsight && !flockInsightLoading && analyticsData.length === 0 && (
-                    <Text style={{ color: '#334155', fontSize: 13 }}>Sin datos suficientes para generar una perspectiva.</Text>
+                    <Text style={{ color: '#9D98AD', fontSize: 13 }}>Sin datos suficientes para generar una perspectiva.</Text>
                   )}
                   {flockInsight && !flockInsightLoading && (
                     <View style={w.aiCard}>
-                      <Text style={{ color: '#e2e8f0', fontSize: 14, lineHeight: 22, marginBottom: 14 }}>{flockInsight.insight}</Text>
-                      <View style={{ borderLeftWidth: 3, borderLeftColor: '#7c3aed', paddingLeft: 12 }}>
-                        <Text style={{ color: '#a78bfa', fontSize: 13, fontStyle: 'italic', lineHeight: 20 }}>"{flockInsight.verse}"</Text>
-                        <Text style={{ color: '#7c3aed', fontSize: 12, marginTop: 4 }}>— {flockInsight.verseRef}</Text>
+                      <Text style={{ color: '#2D2A3E', fontSize: 14, lineHeight: 22, marginBottom: 14 }}>{flockInsight.insight}</Text>
+                      <View style={{ borderLeftWidth: 3, borderLeftColor: '#6D5BD0', paddingLeft: 12 }}>
+                        <Text style={{ color: '#4B3FA6', fontSize: 13, fontStyle: 'italic', lineHeight: 20 }}>"{flockInsight.verse}"</Text>
+                        <Text style={{ color: '#6D5BD0', fontSize: 12, marginTop: 4 }}>— {flockInsight.verseRef}</Text>
                       </View>
                     </View>
                   )}
@@ -3090,11 +3090,11 @@ function WebCRM() {
             {/* Search + new button */}
             <View style={w.feedTopBar}>
               <View style={[w.searchBar, { flex: 1 }]}>
-                <Ionicons name="search-outline" size={16} color="#475569" />
+                <Ionicons name="search-outline" size={16} color="#9D98AD" />
                 <TextInput
                   style={w.searchInput as any}
                   placeholder="Buscar peticiones..."
-                  placeholderTextColor="#475569"
+                  placeholderTextColor="#9D98AD"
                   value={search}
                   onChangeText={setSearch}
                 />
@@ -3124,8 +3124,8 @@ function WebCRM() {
             {/* Cards */}
             {loading ? (
               <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center', gap: 12 }}>
-                <ActivityIndicator color="#7c3aed" size="large" />
-                <Text style={{ color: '#475569', fontSize: 13 }}>Cargando peticiones…</Text>
+                <ActivityIndicator color="#6D5BD0" size="large" />
+                <Text style={{ color: '#9D98AD', fontSize: 13 }}>Cargando peticiones…</Text>
               </View>
             ) : (
               <ScrollView style={{ flex: 1 }} contentContainerStyle={{ padding: 16, gap: 8 }}>
@@ -3135,10 +3135,10 @@ function WebCRM() {
                     <View style={{ paddingTop: 64, alignItems: 'center' }}>
                       <View style={[w.card, { padding: 28, maxWidth: 420, width: '100%' as any, alignItems: 'center' }]}>
                         <Text style={{ fontSize: 32, marginBottom: 10 }}>👋</Text>
-                        <Text style={{ color: '#f8fafc', fontSize: 18, fontWeight: '700', marginBottom: 10, textAlign: 'center' }}>
+                        <Text style={{ color: '#2D2A3E', fontSize: 18, fontWeight: '700', marginBottom: 10, textAlign: 'center' }}>
                           Bienvenido a tu War Room
                         </Text>
-                        <Text style={{ color: '#64748b', fontSize: 13, textAlign: 'center', lineHeight: 20, marginBottom: 20 }}>
+                        <Text style={{ color: '#6B6680', fontSize: 13, textAlign: 'center', lineHeight: 20, marginBottom: 20 }}>
                           Tu CRM está listo. Comparte tu código de ministerio (en Ajustes) con tu congregación para empezar a recibir peticiones de oración.
                         </Text>
                         <Pressable
@@ -3152,14 +3152,14 @@ function WebCRM() {
                   ) : (
                     <View style={{ paddingTop: 48, alignItems: 'center', gap: 10 }}>
                       <Ionicons name="checkmark-circle-outline" size={44} color="#1e293b" />
-                      <Text style={{ color: '#334155', fontSize: 14 }}>Sin peticiones en esta vista</Text>
+                      <Text style={{ color: '#9D98AD', fontSize: 14 }}>Sin peticiones en esta vista</Text>
                     </View>
                   )
                 )}
                 {filtered.map(item => {
                   const isHov = hoveredId === item.id;
                   const isSel = selected?.id === item.id;
-                  const catColor = CAT_COLORS[item.category ?? ''] ?? '#7c3aed';
+                  const catColor = CAT_COLORS[item.category ?? ''] ?? '#6D5BD0';
                   const assignName = localAssign[item.id] ?? item.assigned_to ?? null;
                   return (
                     <Pressable
@@ -3199,7 +3199,7 @@ function WebCRM() {
                         )}
                         {isHov && (
                           <View style={w.hoverActions}>
-                            <Pressable style={[w.hoverBtn, { backgroundColor: '#7c3aed' }]}
+                            <Pressable style={[w.hoverBtn, { backgroundColor: '#6D5BD0' }]}
                               onPress={() => selectRequest(item)}>
                               <Text style={w.hoverBtnTxt}>Asignar</Text>
                             </Pressable>
@@ -3235,7 +3235,7 @@ function WebCRM() {
                 <View style={[w.cardRow, { marginBottom: 20 }]}>
                   <Text style={w.detailName}>Nueva Petición</Text>
                   <Pressable onPress={() => setShowNewForm(false)}>
-                    <Ionicons name="close" size={20} color="#475569" />
+                    <Ionicons name="close" size={20} color="#9D98AD" />
                   </Pressable>
                 </View>
 
@@ -3243,7 +3243,7 @@ function WebCRM() {
                 <TextInput
                   style={[w.formInput as any, { marginBottom: 16 }]}
                   placeholder="Ej. María González"
-                  placeholderTextColor="#475569"
+                  placeholderTextColor="#9D98AD"
                   value={newName}
                   onChangeText={setNewName}
                 />
@@ -3271,8 +3271,8 @@ function WebCRM() {
                   <Switch
                     value={newUrgent}
                     onValueChange={setNewUrgent}
-                    trackColor={{ false: '#1e293b', true: '#7c3aed' }}
-                    thumbColor={newUrgent ? '#a78bfa' : '#475569'}
+                    trackColor={{ false: '#1e293b', true: '#6D5BD0' }}
+                    thumbColor={newUrgent ? '#4B3FA6' : '#9D98AD'}
                   />
                 </View>
 
@@ -3280,7 +3280,7 @@ function WebCRM() {
                 <TextInput
                   style={[w.noteInput as any, { minHeight: 120, marginBottom: 16 }]}
                   placeholder="Describe la situación…"
-                  placeholderTextColor="#475569"
+                  placeholderTextColor="#9D98AD"
                   value={newContent}
                   onChangeText={setNewContent}
                   multiline
@@ -3295,14 +3295,14 @@ function WebCRM() {
                 ] as const).map(vis => (
                   <Pressable
                     key={vis.key}
-                    style={[w.card, { marginBottom: 8, flexDirection: 'row', alignItems: 'center', gap: 12, padding: 12 }, newVisibility === vis.key && { borderColor: '#7c3aed', borderWidth: 2 }]}
+                    style={[w.card, { marginBottom: 8, flexDirection: 'row', alignItems: 'center', gap: 12, padding: 12 }, newVisibility === vis.key && { borderColor: '#6D5BD0', borderWidth: 2 }]}
                     onPress={() => setNewVisibility(vis.key)}
                   >
                     <View style={{ flex: 1 }}>
-                      <Text style={{ color: newVisibility === vis.key ? '#e2e8f0' : '#64748b', fontWeight: '600', fontSize: 13 }}>{vis.label}</Text>
-                      <Text style={{ color: '#334155', fontSize: 11 }}>{vis.desc}</Text>
+                      <Text style={{ color: newVisibility === vis.key ? '#2D2A3E' : '#6B6680', fontWeight: '600', fontSize: 13 }}>{vis.label}</Text>
+                      <Text style={{ color: '#9D98AD', fontSize: 11 }}>{vis.desc}</Text>
                     </View>
-                    {newVisibility === vis.key && <Ionicons name="checkmark-circle" size={18} color="#7c3aed" />}
+                    {newVisibility === vis.key && <Ionicons name="checkmark-circle" size={18} color="#6D5BD0" />}
                   </Pressable>
                 ))}
 
@@ -3311,16 +3311,16 @@ function WebCRM() {
                     style={{ flexDirection: 'row', alignItems: 'center', gap: 10, marginBottom: 16 }}
                     onPress={() => setNewAnonymous(v => !v)}
                   >
-                    <View style={{ width: 20, height: 20, borderRadius: 4, borderWidth: 1, borderColor: newAnonymous ? '#7c3aed' : '#334155', backgroundColor: newAnonymous ? '#7c3aed' : 'transparent', alignItems: 'center', justifyContent: 'center' }}>
+                    <View style={{ width: 20, height: 20, borderRadius: 4, borderWidth: 1, borderColor: newAnonymous ? '#6D5BD0' : '#9D98AD', backgroundColor: newAnonymous ? '#6D5BD0' : 'transparent', alignItems: 'center', justifyContent: 'center' }}>
                       {newAnonymous && <Ionicons name="checkmark" size={12} color="#fff" />}
                     </View>
-                    <Text style={{ color: '#64748b', fontSize: 13 }}>Publicar como anónimo</Text>
+                    <Text style={{ color: '#6B6680', fontSize: 13 }}>Publicar como anónimo</Text>
                   </Pressable>
                 )}
 
                 {submitErr ? <Text style={{ color: '#f87171', fontSize: 12, marginBottom: 12 }}>{submitErr}</Text> : null}
 
-                <Pressable style={[w.victoriaBtn, { backgroundColor: '#7c3aed' }]} onPress={handleSubmitNew} disabled={submitting}>
+                <Pressable style={[w.victoriaBtn, { backgroundColor: '#6D5BD0' }]} onPress={handleSubmitNew} disabled={submitting}>
                   {submitting
                     ? <ActivityIndicator color="#fff" />
                     : <Text style={[w.victoriaTxt, { color: '#fff' }]}>Agregar al War Room</Text>}
@@ -3329,7 +3329,7 @@ function WebCRM() {
 
             ) : !selected ? (
               <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
-                <Ionicons name="hand-left-outline" size={40} color="#334155" />
+                <Ionicons name="hand-left-outline" size={40} color="#9D98AD" />
                 <Text style={w.detailEmpty}>Selecciona una petición</Text>
               </View>
 
@@ -3339,7 +3339,7 @@ function WebCRM() {
                 <View style={[w.cardRow, { marginBottom: 4 }]}>
                   <Text style={w.detailName}>{selected.title ?? 'Anónimo'} {toFlag(selected.country_code)}</Text>
                   <Pressable onPress={() => setSelected(null)}>
-                    <Ionicons name="close" size={20} color="#475569" />
+                    <Ionicons name="close" size={20} color="#9D98AD" />
                   </Pressable>
                 </View>
 
@@ -3355,13 +3355,13 @@ function WebCRM() {
                 {requesterProfile && (
                   <View style={[w.card, { marginBottom: 16, padding: 12 }]}>
                     <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10, marginBottom: 8 }}>
-                      <View style={{ width: 36, height: 36, borderRadius: 18, backgroundColor: '#1e1b4b', alignItems: 'center', justifyContent: 'center' }}>
-                        <Text style={{ color: '#a78bfa', fontWeight: '700', fontSize: 13 }}>{getInitials(requesterProfile.full_name ?? '?')}</Text>
+                      <View style={{ width: 36, height: 36, borderRadius: 18, backgroundColor: '#EEEAFB', alignItems: 'center', justifyContent: 'center' }}>
+                        <Text style={{ color: '#4B3FA6', fontWeight: '700', fontSize: 13 }}>{getInitials(requesterProfile.full_name ?? '?')}</Text>
                       </View>
                       <Text style={{ color: '#fff', fontWeight: '700', fontSize: 14 }}>{requesterProfile.full_name ?? 'Miembro'}</Text>
                     </View>
                     {(requesterProfile.city || requesterProfile.country) && (
-                      <Text style={{ color: '#94a3b8', fontSize: 12, marginBottom: 4 }}>
+                      <Text style={{ color: '#6B6680', fontSize: 12, marginBottom: 4 }}>
                         📍 {[requesterProfile.city, requesterProfile.country].filter(Boolean).join(', ')}
                       </Text>
                     )}
@@ -3371,7 +3371,7 @@ function WebCRM() {
                       </Pressable>
                     )}
                     {requesterProfile.church && (
-                      <Text style={{ color: '#94a3b8', fontSize: 12 }}>⛪ {requesterProfile.church}</Text>
+                      <Text style={{ color: '#6B6680', fontSize: 12 }}>⛪ {requesterProfile.church}</Text>
                     )}
                   </View>
                 )}
@@ -3390,7 +3390,7 @@ function WebCRM() {
                         </View>
                         <Text style={[w.stepLbl, statusStep >= idx && w.stepLblActive]}>{step}</Text>
                       </View>
-                      {idx < 2 && <View style={[w.stepLine, statusStep > idx && { backgroundColor: '#7c3aed' }]} />}
+                      {idx < 2 && <View style={[w.stepLine, statusStep > idx && { backgroundColor: '#6D5BD0' }]} />}
                     </React.Fragment>
                   ))}
                 </View>
@@ -3403,7 +3403,7 @@ function WebCRM() {
                         {getInitials(localAssign[selected.id] ?? selected.assigned_to ?? '')}
                       </Text>
                     </View>
-                    <Text style={{ color: '#e2e8f0', fontSize: 15, flex: 1 }}>
+                    <Text style={{ color: '#2D2A3E', fontSize: 15, flex: 1 }}>
                       {localAssign[selected.id] ?? selected.assigned_to ?? 'Sin asignar'}
                     </Text>
                     <Pressable
@@ -3413,14 +3413,14 @@ function WebCRM() {
                         `Hola ${(localAssign[selected.id] ?? selected.assigned_to ?? '').split(' ')[0]}, te asigné una nueva petición de oración en el War Room: "${(selected.content || '').slice(0, 120)}". ¡Gracias por interceder! 🙏`
                       )}
                     >
-                      <Text style={{ color: '#a78bfa', fontSize: 13, fontWeight: '600' }}>Avisar por WhatsApp</Text>
+                      <Text style={{ color: '#4B3FA6', fontSize: 13, fontWeight: '600' }}>Avisar por WhatsApp</Text>
                     </Pressable>
                   </View>
                 ) : (
                   <TextInput
                     style={w.interInput as any}
                     placeholder="Nombre del intercesor…"
-                    placeholderTextColor="#475569"
+                    placeholderTextColor="#9D98AD"
                     value={interSearch}
                     onChangeText={setInterSearch}
                     onSubmitEditing={() => {
@@ -3436,7 +3436,7 @@ function WebCRM() {
                 <TextInput
                   style={w.noteInput as any}
                   placeholder="Añade una nota privada…"
-                  placeholderTextColor="#475569"
+                  placeholderTextColor="#9D98AD"
                   value={note}
                   onChangeText={setNote}
                   multiline
@@ -3485,8 +3485,8 @@ function WebCRM() {
                   }}
                   disabled={aiLoading}
                 >
-                  {aiLoading && <ActivityIndicator color="#a78bfa" size="small" />}
-                  <Text style={{ color: '#a78bfa', fontSize: 13, fontWeight: '500' }}>
+                  {aiLoading && <ActivityIndicator color="#4B3FA6" size="small" />}
+                  <Text style={{ color: '#4B3FA6', fontSize: 13, fontWeight: '500' }}>
                     {aiLoading ? 'Consultando IA…' : '✨ Sugerencia IA'}
                   </Text>
                 </Pressable>
@@ -3496,36 +3496,36 @@ function WebCRM() {
                   <View style={[w.aiCard, { marginBottom: 12 }]}>
                     <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6, marginBottom: 12 }}>
                       <Text style={{ fontSize: 14 }}>✨</Text>
-                      <Text style={{ color: '#a78bfa', fontSize: 14, fontWeight: '600' }}>Sugerencia pastoral</Text>
+                      <Text style={{ color: '#4B3FA6', fontSize: 14, fontWeight: '600' }}>Sugerencia pastoral</Text>
                     </View>
                     <View style={{ backgroundColor: 'rgba(124,58,237,0.08)', borderRadius: 12, padding: 14, marginBottom: 10 }}>
                       <Text style={{ color: '#c4b5fd', fontSize: 14, fontStyle: 'italic', lineHeight: 22 }}>
                         {aiSuggestion.verse}
                       </Text>
-                      <Text style={{ color: '#7c3aed', fontSize: 12, textAlign: 'right', marginTop: 6 }}>
+                      <Text style={{ color: '#6D5BD0', fontSize: 12, textAlign: 'right', marginTop: 6 }}>
                         {aiSuggestion.verseRef}
                       </Text>
                     </View>
                     <Text style={[w.sectionLbl, { marginBottom: 4 }]}>ORACIÓN SUGERIDA</Text>
-                    <Text style={{ color: '#94a3b8', fontSize: 13, lineHeight: 20, marginBottom: 12 }}>
+                    <Text style={{ color: '#6B6680', fontSize: 13, lineHeight: 20, marginBottom: 12 }}>
                       {aiSuggestion.prayer}
                     </Text>
                     <Pressable
-                      style={{ backgroundColor: '#1e1b4b', borderRadius: 8, height: 36, alignItems: 'center', justifyContent: 'center' }}
+                      style={{ backgroundColor: '#EEEAFB', borderRadius: 8, height: 36, alignItems: 'center', justifyContent: 'center' }}
                       onPress={() => setNote(prev =>
                         prev
                           ? `${prev}\n\n${aiSuggestion.verseRef}: ${aiSuggestion.verse}\n\n${aiSuggestion.prayer}`
                           : `${aiSuggestion.verseRef}: ${aiSuggestion.verse}\n\n${aiSuggestion.prayer}`
                       )}
                     >
-                      <Text style={{ color: '#a78bfa', fontSize: 13, fontWeight: '600' }}>Copiar como nota pastoral</Text>
+                      <Text style={{ color: '#4B3FA6', fontSize: 13, fontWeight: '600' }}>Copiar como nota pastoral</Text>
                     </Pressable>
                   </View>
                 )}
 
                 {/* Marcar Victoria */}
                 <Pressable
-                  style={[w.victoriaBtn, selected.status === 'victory' && { backgroundColor: '#334155' }]}
+                  style={[w.victoriaBtn, selected.status === 'victory' && { backgroundColor: '#9D98AD' }]}
                   onPress={() => updateStatus(selected.id, selected.status === 'victory' ? 'incoming' : 'victory')}
                 >
                   <Text style={w.victoriaTxt}>
@@ -3550,7 +3550,7 @@ type ViewMode    = 'personal' | 'family' | 'dashboard';
 type CrisisFilter = 'all' | 'Salud' | 'Finanzas' | 'urgent';
 
 const CRISIS_FILTERS: { id: CrisisFilter; label: string; icon: string; color: string }[] = [
-  { id: 'all',      label: 'Todos',    icon: 'view-grid',      color: '#475569' },
+  { id: 'all',      label: 'Todos',    icon: 'view-grid',      color: '#9D98AD' },
   { id: 'Salud',    label: 'Salud',    icon: 'heart-pulse',    color: '#DC2626' },
   { id: 'Finanzas', label: 'Finanzas', icon: 'briefcase',      color: '#2563EB' },
   { id: 'urgent',   label: 'Crisis',   icon: 'alarm-light',    color: '#EF4444' },
@@ -4023,130 +4023,152 @@ export default function HomeScreen() {
 // forcing the fixed-width 3-column desktop CRM (which overflowed horizontally).
 const IS_NARROW = Platform.OS === 'web' && Dimensions.get('window').width < 820;
 
+// ─────────────────────────────────────────────────────────────
+//  DESIGN TOKENS — "Sanctuary at dawn"
+//  Warm, luminous, Apple-style glass. Devotional indigo + coral + gold.
+// ─────────────────────────────────────────────────────────────
+const C = {
+  canvas:    '#FBF7F0',   // warm linen background
+  canvasAlt: '#F3ECFE',   // faint lavender wash for depth
+  glass:     'rgba(255,255,255,0.72)',
+  glassSoft: 'rgba(255,255,255,0.55)',
+  glassLine: 'rgba(255,255,255,0.9)',
+  hairline:  'rgba(45,42,62,0.08)',
+  indigo:    '#6D5BD0',   // primary — devotion
+  indigoSoft:'#EEEAFB',
+  indigoInk: '#4B3FA6',
+  coral:     '#E8846B',   // action warmth
+  gold:      '#C99A3E',   // victories / testimony
+  sage:      '#4A8C7B',   // in battle / peace
+  ink:       '#2D2A3E',   // primary text (aubergine, not black)
+  ink2:      '#6B6680',   // secondary text
+  ink3:      '#9D98AD',   // muted text
+};
+const GLASS_SHADOW = { shadowColor: '#2D2A3E', shadowOpacity: 0.08, shadowRadius: 24, shadowOffset: { width: 0, height: 8 }, elevation: 4 };
+const BLUR = Platform.OS === 'web' ? ({ backdropFilter: 'blur(20px)', WebkitBackdropFilter: 'blur(20px)' } as any) : {};
+
 const w = StyleSheet.create({
   root:    IS_NARROW
-    ? { flexDirection: 'column', backgroundColor: '#020617', height: '100vh' as any, overflowY: 'auto' as any, overflowX: 'hidden' as any, display: 'flex' as any }
-    : { flex: 1, flexDirection: 'row', backgroundColor: '#020617', height: '100vh' as any },
+    ? { flexDirection: 'column', backgroundColor: C.canvas, height: '100vh' as any, overflowY: 'auto' as any, overflowX: 'hidden' as any, display: 'flex' as any }
+    : { flex: 1, flexDirection: 'row', backgroundColor: C.canvas, height: '100vh' as any },
 
-  // Sidebar
+  // Sidebar — glass rail
   sidebar:         IS_NARROW
-    ? { width: '100%' as any, backgroundColor: '#0f0f1a', borderBottomWidth: 1, borderBottomColor: 'rgba(255,255,255,0.06)', padding: 16, paddingTop: 20 }
-    : { width: 240, backgroundColor: '#0f0f1a', borderRightWidth: 1, borderRightColor: 'rgba(255,255,255,0.06)', padding: 20, paddingTop: 24 },
-  sidebarBrand:    { flexDirection: 'row', alignItems: 'center', gap: 10, marginBottom: 24 },
-  sidebarBrandTxt: { fontSize: 18, fontFamily: 'serif', fontWeight: '700', color: '#fff' },
+    ? { width: '100%' as any, backgroundColor: C.glass, ...BLUR, borderBottomWidth: 1, borderBottomColor: C.hairline, padding: 16, paddingTop: 20 }
+    : { width: 248, backgroundColor: C.glass, ...BLUR, borderRightWidth: 1, borderRightColor: C.hairline, padding: 20, paddingTop: 26 },
+  sidebarBrand:    { flexDirection: 'row', alignItems: 'center', gap: 10, marginBottom: 26 },
+  sidebarBrandTxt: { fontSize: 20, fontFamily: 'Georgia, serif', fontWeight: '700', color: C.ink, letterSpacing: 0.2 },
   pastorRow:       { flexDirection: 'row', alignItems: 'center', gap: 10, marginBottom: 20 },
-  pastorAvatar:    { width: 36, height: 36, borderRadius: 18, backgroundColor: '#1e1b4b', alignItems: 'center', justifyContent: 'center' },
-  pastorAvatarTxt: { color: '#fff', fontSize: 13, fontWeight: '700' },
-  pastorName:      { color: '#e2e8f0', fontSize: 13, fontWeight: '600' },
-  pastorSub:       { color: '#475569', fontSize: 11, marginTop: 2 },
-  sidebarDivider:  { height: 1, backgroundColor: 'rgba(255,255,255,0.06)', marginBottom: 8 },
+  pastorAvatar:    { width: 40, height: 40, borderRadius: 20, backgroundColor: C.indigo, alignItems: 'center', justifyContent: 'center', ...GLASS_SHADOW },
+  pastorAvatarTxt: { color: '#fff', fontSize: 14, fontWeight: '700' },
+  pastorName:      { color: C.ink, fontSize: 14, fontWeight: '700' },
+  pastorSub:       { color: C.ink3, fontSize: 11, marginTop: 2 },
+  sidebarDivider:  { height: 1, backgroundColor: C.hairline, marginBottom: 8 },
 
-  navItem:       { flexDirection: 'row', alignItems: 'center', gap: 10, paddingHorizontal: 12, paddingVertical: 10, borderRadius: 10, marginBottom: 2 },
-  navItemActive: { backgroundColor: '#1e1b4b' },
-  navLabel:      { flex: 1, fontSize: 14, color: '#475569', fontWeight: '500' },
-  navLabelActive:{ color: '#e2e8f0', fontWeight: '600' },
-  navBadge:      { backgroundColor: '#1e1b4b', borderRadius: 10, paddingHorizontal: 7, paddingVertical: 2 },
-  navBadgeTxt:   { color: '#a78bfa', fontSize: 11, fontWeight: '700' },
+  navItem:       { flexDirection: 'row', alignItems: 'center', gap: 11, paddingHorizontal: 12, paddingVertical: 11, borderRadius: 14, marginBottom: 3 },
+  navItemActive: { backgroundColor: C.indigoSoft },
+  navLabel:      { flex: 1, fontSize: 14, color: C.ink2, fontWeight: '500' },
+  navLabelActive:{ color: C.indigoInk, fontWeight: '700' },
+  navBadge:      { backgroundColor: C.indigo, borderRadius: 10, paddingHorizontal: 7, paddingVertical: 2, minWidth: 20, alignItems: 'center' },
+  navBadgeTxt:   { color: '#fff', fontSize: 11, fontWeight: '700' },
 
   modoHoyRow:    { flexDirection: 'row', alignItems: 'center', gap: 8, paddingVertical: 12 },
-  modoHoyTxt:    { flex: 1, fontSize: 13, color: '#475569' },
-  toggle:        { width: 36, height: 20, borderRadius: 10, backgroundColor: '#1e293b', justifyContent: 'center', paddingHorizontal: 3 },
-  toggleOn:      { backgroundColor: '#7c3aed' },
-  toggleThumb:   { width: 14, height: 14, borderRadius: 7, backgroundColor: '#475569' },
+  modoHoyTxt:    { flex: 1, fontSize: 13, color: C.ink2 },
+  toggle:        { width: 38, height: 22, borderRadius: 11, backgroundColor: 'rgba(45,42,62,0.15)', justifyContent: 'center', paddingHorizontal: 3 },
+  toggleOn:      { backgroundColor: C.indigo },
+  toggleThumb:   { width: 16, height: 16, borderRadius: 8, backgroundColor: '#fff', ...GLASS_SHADOW },
   toggleThumbOn: { backgroundColor: '#fff', alignSelf: 'flex-end' },
   signOutBtn:    { flexDirection: 'row', alignItems: 'center', gap: 8, paddingVertical: 10 },
-  signOutTxt:    { fontSize: 13, color: '#475569' },
+  signOutTxt:    { fontSize: 13, color: C.ink2 },
 
   // Stats bar
-  statsBar:  { flexDirection: 'row', flexWrap: 'wrap' as any, gap: 8, padding: 16, borderBottomWidth: 1, borderBottomColor: 'rgba(255,255,255,0.06)' },
+  statsBar:  { flexDirection: 'row', flexWrap: 'wrap' as any, gap: 10, padding: 18, borderBottomWidth: 1, borderBottomColor: C.hairline },
   statCard:  IS_NARROW
-    ? { flexGrow: 1, flexBasis: '45%' as any, minWidth: 130, backgroundColor: '#0f0f1a', borderWidth: 1, borderColor: 'rgba(255,255,255,0.06)', borderRadius: 12, padding: 16 }
-    : { flex: 1, backgroundColor: '#0f0f1a', borderWidth: 1, borderColor: 'rgba(255,255,255,0.06)', borderRadius: 12, padding: 16 },
-  statNum:   { fontSize: 28, fontWeight: '600' },
-  statLbl:   { fontSize: 11, color: '#475569', marginTop: 4 },
+    ? { flexGrow: 1, flexBasis: '45%' as any, minWidth: 130, backgroundColor: C.glass, ...BLUR, borderWidth: 1, borderColor: C.glassLine, borderRadius: 18, padding: 16, ...GLASS_SHADOW }
+    : { flex: 1, backgroundColor: C.glass, ...BLUR, borderWidth: 1, borderColor: C.glassLine, borderRadius: 18, padding: 18, ...GLASS_SHADOW },
+  statNum:   { fontSize: 30, fontWeight: '700', letterSpacing: -0.5 },
+  statLbl:   { fontSize: 11, color: C.ink2, marginTop: 4, fontWeight: '500' },
 
   // Columns — stack vertically on narrow screens
   columns:   IS_NARROW ? { flexDirection: 'column' } : { flex: 1, flexDirection: 'row' },
   contentRow:IS_NARROW ? { flexDirection: 'column' } : { flex: 1, flexDirection: 'row' },
 
-  // Feed — concrete height when stacked so inner flex:1 ScrollViews can scroll;
-  // the outer root scrolls to reveal the detail panel stacked below.
   feed:      IS_NARROW
-    ? { width: '100%' as any, height: '72vh' as any, borderBottomWidth: 1, borderBottomColor: 'rgba(255,255,255,0.06)' }
-    : { flex: 1, borderRightWidth: 1, borderRightColor: 'rgba(255,255,255,0.06)' },
-  feedTopBar:{ flexDirection: 'row', alignItems: 'center', gap: 10, margin: 16, flexWrap: 'wrap' as any },
-  newBtn:    { flexDirection: 'row', alignItems: 'center', gap: 6, backgroundColor: '#7c3aed', paddingHorizontal: 14, paddingVertical: 8, borderRadius: 10 },
-  newBtnTxt: { color: '#fff', fontSize: 13, fontWeight: '600' },
-  searchBar: { flexDirection: 'row', alignItems: 'center', gap: 8, backgroundColor: '#0f0f1a', borderWidth: 1, borderColor: 'rgba(255,255,255,0.08)', borderRadius: 12, paddingHorizontal: 12, height: 40 },
-  searchInput:{ flex: 1, color: '#e2e8f0', fontSize: 14 },
-  chipsRow:  { paddingHorizontal: 16, marginBottom: 4 },
-  chip:      { paddingHorizontal: 12, paddingVertical: 6, borderRadius: 99, borderWidth: 1, borderColor: 'rgba(255,255,255,0.08)', backgroundColor: '#0f0f1a', marginRight: 8 },
-  chipActive:{ backgroundColor: '#1e1b4b', borderColor: '#7c3aed' },
-  chipTxt:   { fontSize: 12, color: '#475569' },
-  chipTxtActive: { color: '#a78bfa' },
+    ? { width: '100%' as any, height: '72vh' as any, borderBottomWidth: 1, borderBottomColor: C.hairline }
+    : { flex: 1, borderRightWidth: 1, borderRightColor: C.hairline },
+  feedTopBar:{ flexDirection: 'row', alignItems: 'center', gap: 10, margin: 18, flexWrap: 'wrap' as any },
+  newBtn:    { flexDirection: 'row', alignItems: 'center', gap: 6, backgroundColor: C.indigo, paddingHorizontal: 16, paddingVertical: 10, borderRadius: 14, ...GLASS_SHADOW },
+  newBtnTxt: { color: '#fff', fontSize: 13, fontWeight: '700' },
+  searchBar: { flexDirection: 'row', alignItems: 'center', gap: 8, backgroundColor: C.glassSoft, ...BLUR, borderWidth: 1, borderColor: C.glassLine, borderRadius: 14, paddingHorizontal: 14, height: 44 },
+  searchInput:{ flex: 1, color: C.ink, fontSize: 14, outlineStyle: 'none' as any },
+  chipsRow:  { paddingHorizontal: 18, marginBottom: 6 },
+  chip:      { paddingHorizontal: 14, paddingVertical: 7, borderRadius: 99, borderWidth: 1, borderColor: C.hairline, backgroundColor: C.glassSoft, marginRight: 8 },
+  chipActive:{ backgroundColor: C.indigo, borderColor: C.indigo },
+  chipTxt:   { fontSize: 12, color: C.ink2, fontWeight: '500' },
+  chipTxtActive: { color: '#fff', fontWeight: '600' },
 
-  // Cards
-  card:        { backgroundColor: '#0f0f1a', borderRadius: 16, padding: 16, borderWidth: 1, borderColor: 'rgba(255,255,255,0.06)' },
-  cardUrgent:  { borderColor: 'rgba(251,146,60,0.3)' },
-  cardHover:   { borderColor: 'rgba(255,255,255,0.12)', backgroundColor: '#111827' },
-  cardSelected:{ borderColor: '#7c3aed', borderWidth: 2 },
-  cardRow:     { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: 6 },
-  cardName:    { color: '#fff', fontSize: 15, fontWeight: '500' },
-  cardTime:    { color: '#475569', fontSize: 12 },
-  badge:       { paddingHorizontal: 8, paddingVertical: 3, borderRadius: 6, borderWidth: 1 },
-  badgeTxt:    { fontSize: 11, fontWeight: '600' },
-  urgentBadge: { backgroundColor: 'rgba(251,146,60,0.15)', paddingHorizontal: 8, paddingVertical: 3, borderRadius: 6 },
-  urgentTxt:   { color: '#fb923c', fontSize: 11, fontWeight: '700' },
-  cardExcerpt: { color: '#94a3b8', fontSize: 13, lineHeight: 20 },
+  // Cards — glass
+  card:        { backgroundColor: C.glass, ...BLUR, borderRadius: 20, padding: 18, borderWidth: 1, borderColor: C.glassLine, ...GLASS_SHADOW },
+  cardUrgent:  { borderColor: 'rgba(232,132,107,0.45)', borderLeftWidth: 3, borderLeftColor: C.coral },
+  cardHover:   { borderColor: C.indigo, transform: [{ translateY: -2 }] as any },
+  cardSelected:{ borderColor: C.indigo, borderWidth: 2 },
+  cardRow:     { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: 7 },
+  cardName:    { color: C.ink, fontSize: 15, fontWeight: '700' },
+  cardTime:    { color: C.ink3, fontSize: 12 },
+  badge:       { paddingHorizontal: 9, paddingVertical: 3, borderRadius: 8, borderWidth: 1 },
+  badgeTxt:    { fontSize: 11, fontWeight: '700' },
+  urgentBadge: { backgroundColor: 'rgba(232,132,107,0.16)', paddingHorizontal: 9, paddingVertical: 3, borderRadius: 8 },
+  urgentTxt:   { color: '#C65A3D', fontSize: 11, fontWeight: '700' },
+  cardExcerpt: { color: C.ink2, fontSize: 13, lineHeight: 20 },
   assignedRow: { flexDirection: 'row', alignItems: 'center', gap: 6 },
-  assignedAvatar:    { width: 22, height: 22, borderRadius: 11, backgroundColor: '#1e1b4b', alignItems: 'center', justifyContent: 'center' },
-  assignedAvatarTxt: { color: '#a78bfa', fontSize: 9, fontWeight: '700' },
-  assignedName:      { color: '#64748b', fontSize: 12 },
-  unassigned:        { color: '#334155', fontSize: 12 },
-  hoverActions:  { flexDirection: 'row', gap: 6, marginLeft: 'auto' as any },
-  hoverBtn:      { paddingHorizontal: 12, paddingVertical: 6, borderRadius: 8 },
-  hoverBtnTxt:   { color: '#fff', fontSize: 12, fontWeight: '500' },
+  assignedAvatar:    { width: 24, height: 24, borderRadius: 12, backgroundColor: C.indigoSoft, alignItems: 'center', justifyContent: 'center' },
+  assignedAvatarTxt: { color: C.indigoInk, fontSize: 9, fontWeight: '700' },
+  assignedName:      { color: C.ink2, fontSize: 12, fontWeight: '500' },
+  unassigned:        { color: C.ink3, fontSize: 12 },
+  hoverActions:  { flexDirection: 'row', gap: 6, marginLeft: 'auto' as any, flexWrap: 'wrap' as any },
+  hoverBtn:      { paddingHorizontal: 13, paddingVertical: 7, borderRadius: 10 },
+  hoverBtnTxt:   { color: '#fff', fontSize: 12, fontWeight: '600' },
 
-  // Detail panel
+  // Detail panel — glass
   detail:      IS_NARROW
-    ? { width: '100%' as any, backgroundColor: '#0f0f1a', borderTopWidth: 1, borderTopColor: 'rgba(255,255,255,0.06)' }
-    : { width: 320, backgroundColor: '#0f0f1a', borderLeftWidth: 1, borderLeftColor: 'rgba(255,255,255,0.06)' },
-  detailEmpty: { color: '#334155', fontSize: 15, marginTop: 12 },
-  detailName:  { color: '#fff', fontSize: 18, fontWeight: '600', flex: 1 },
-  prayerBox:   { backgroundColor: '#020617', borderRadius: 12, padding: 16, marginBottom: 20 },
-  prayerTxt:   { color: '#94a3b8', fontSize: 14, lineHeight: 22 },
-  sectionLbl:  { fontSize: 10, fontWeight: '700', color: '#334155', letterSpacing: 1, marginBottom: 10 },
+    ? { width: '100%' as any, backgroundColor: C.glass, ...BLUR, borderTopWidth: 1, borderTopColor: C.hairline }
+    : { width: 340, backgroundColor: C.glass, ...BLUR, borderLeftWidth: 1, borderLeftColor: C.hairline },
+  detailEmpty: { color: C.ink3, fontSize: 15, marginTop: 12 },
+  detailName:  { color: C.ink, fontSize: 19, fontWeight: '700', flex: 1 },
+  prayerBox:   { backgroundColor: C.indigoSoft, borderRadius: 16, padding: 18, marginBottom: 20 },
+  prayerTxt:   { color: C.ink, fontSize: 14, lineHeight: 23 },
+  sectionLbl:  { fontSize: 10, fontWeight: '700', color: C.ink3, letterSpacing: 1.2, marginBottom: 10 },
 
   stepper:     { flexDirection: 'row', alignItems: 'center', marginBottom: 24 },
-  stepDot:     { width: 24, height: 24, borderRadius: 12, backgroundColor: '#1e1b4b', alignItems: 'center', justifyContent: 'center' },
-  stepDotActive: { backgroundColor: '#7c3aed' },
-  stepLbl:     { fontSize: 10, color: '#334155', textAlign: 'center', marginTop: 4, maxWidth: 56 },
-  stepLblActive: { color: '#a78bfa' },
-  stepLine:    { flex: 1, height: 2, backgroundColor: '#1e1b4b', marginBottom: 14 },
+  stepDot:     { width: 26, height: 26, borderRadius: 13, backgroundColor: C.indigoSoft, alignItems: 'center', justifyContent: 'center' },
+  stepDotActive: { backgroundColor: C.indigo },
+  stepLbl:     { fontSize: 10, color: C.ink3, textAlign: 'center', marginTop: 4, maxWidth: 56 },
+  stepLblActive: { color: C.indigoInk, fontWeight: '600' },
+  stepLine:    { flex: 1, height: 2, backgroundColor: C.indigoSoft, marginBottom: 14 },
 
-  assignedBig:    { flexDirection: 'row', alignItems: 'center', gap: 10, backgroundColor: '#020617', borderRadius: 10, padding: 10, marginBottom: 16 },
-  assignedAvatarBig: { width: 32, height: 32, borderRadius: 16, backgroundColor: '#1e1b4b', alignItems: 'center', justifyContent: 'center' },
-  contactBtn:     { paddingHorizontal: 12, paddingVertical: 6, borderRadius: 8, borderWidth: 1, borderColor: '#1e1b4b' },
-  formInput:      { backgroundColor: '#020617', borderWidth: 1, borderColor: 'rgba(255,255,255,0.08)', borderRadius: 10, paddingHorizontal: 12, paddingVertical: 10, color: '#e2e8f0', fontSize: 14 },
-  interInput:     { backgroundColor: '#020617', borderWidth: 1, borderColor: 'rgba(255,255,255,0.08)', borderRadius: 10, paddingHorizontal: 12, paddingVertical: 8, color: '#e2e8f0', fontSize: 14, marginBottom: 16 },
-  noteInput:      { backgroundColor: '#020617', borderWidth: 1, borderColor: 'rgba(255,255,255,0.08)', borderRadius: 8, padding: 12, color: '#e2e8f0', fontSize: 14, minHeight: 80, marginBottom: 20 },
+  assignedBig:    { flexDirection: 'row', alignItems: 'center', gap: 10, backgroundColor: C.canvasAlt, borderRadius: 14, padding: 12, marginBottom: 16 },
+  assignedAvatarBig: { width: 34, height: 34, borderRadius: 17, backgroundColor: C.indigo, alignItems: 'center', justifyContent: 'center' },
+  contactBtn:     { paddingHorizontal: 13, paddingVertical: 7, borderRadius: 10, borderWidth: 1, borderColor: C.indigo, backgroundColor: C.indigoSoft },
+  formInput:      { backgroundColor: C.glassSoft, borderWidth: 1, borderColor: C.hairline, borderRadius: 12, paddingHorizontal: 14, paddingVertical: 11, color: C.ink, fontSize: 14, outlineStyle: 'none' as any },
+  interInput:     { backgroundColor: C.glassSoft, borderWidth: 1, borderColor: C.hairline, borderRadius: 12, paddingHorizontal: 14, paddingVertical: 10, color: C.ink, fontSize: 14, marginBottom: 16, outlineStyle: 'none' as any },
+  noteInput:      { backgroundColor: C.glassSoft, borderWidth: 1, borderColor: C.hairline, borderRadius: 12, padding: 14, color: C.ink, fontSize: 14, minHeight: 80, marginBottom: 20, outlineStyle: 'none' as any },
 
-  catPill:      { paddingHorizontal: 12, paddingVertical: 6, borderRadius: 8, borderWidth: 1, borderColor: 'rgba(255,255,255,0.10)', backgroundColor: '#0f0f1a' },
-  catPillActive:{ backgroundColor: '#7c3aed', borderColor: '#7c3aed' },
-  catPillTxt:   { fontSize: 13, color: '#64748b', fontWeight: '500' },
-  saveNoteBtn:  { backgroundColor: '#1e1b4b', borderRadius: 10, height: 40, alignItems: 'center', justifyContent: 'center', marginBottom: 16 },
-  saveNoteTxt:  { color: '#a78bfa', fontSize: 14, fontWeight: '600' },
-  whatsappBtn:  { backgroundColor: 'rgba(37,211,102,0.1)', borderWidth: 1, borderColor: 'rgba(37,211,102,0.3)', borderRadius: 12, height: 44, alignItems: 'center', justifyContent: 'center', marginBottom: 12 },
-  whatsappTxt:  { color: '#4ade80', fontSize: 15, fontWeight: '600' },
-  shareGroupBtn:{ backgroundColor: 'rgba(124,58,237,0.1)', borderWidth: 1, borderColor: 'rgba(124,58,237,0.3)', borderRadius: 12, height: 44, alignItems: 'center', justifyContent: 'center', marginBottom: 12 },
-  shareGroupTxt:{ color: '#a78bfa', fontSize: 15, fontWeight: '600' },
-  victoriaBtn:  { backgroundColor: '#92400e', borderRadius: 12, height: 52, alignItems: 'center', justifyContent: 'center' },
-  victoriaTxt:  { color: '#fbbf24', fontSize: 16, fontWeight: '600' },
+  catPill:      { paddingHorizontal: 14, paddingVertical: 8, borderRadius: 12, borderWidth: 1, borderColor: C.hairline, backgroundColor: C.glassSoft },
+  catPillActive:{ backgroundColor: C.indigo, borderColor: C.indigo },
+  catPillTxt:   { fontSize: 13, color: C.ink2, fontWeight: '600' },
+  saveNoteBtn:  { backgroundColor: C.indigoSoft, borderRadius: 14, height: 44, alignItems: 'center', justifyContent: 'center', marginBottom: 12 },
+  saveNoteTxt:  { color: C.indigoInk, fontSize: 14, fontWeight: '700' },
+  whatsappBtn:  { backgroundColor: 'rgba(74,140,123,0.12)', borderWidth: 1, borderColor: 'rgba(74,140,123,0.4)', borderRadius: 14, height: 46, alignItems: 'center', justifyContent: 'center', marginBottom: 10 },
+  whatsappTxt:  { color: '#3A6E60', fontSize: 15, fontWeight: '700' },
+  shareGroupBtn:{ backgroundColor: C.indigoSoft, borderWidth: 1, borderColor: 'rgba(109,91,208,0.35)', borderRadius: 14, height: 46, alignItems: 'center', justifyContent: 'center', marginBottom: 10 },
+  shareGroupTxt:{ color: C.indigoInk, fontSize: 15, fontWeight: '700' },
+  victoriaBtn:  { backgroundColor: C.gold, borderRadius: 14, height: 52, alignItems: 'center', justifyContent: 'center', ...GLASS_SHADOW },
+  victoriaTxt:  { color: '#fff', fontSize: 16, fontWeight: '700' },
 
-  // AI card
-  aiCard:       { backgroundColor: '#0f0f1a', borderRadius: 16, padding: 16, borderWidth: 1, borderColor: 'rgba(124,58,237,0.3)' },
-  aiBtn:        { backgroundColor: 'rgba(124,58,237,0.15)', borderRadius: 8, paddingHorizontal: 14, paddingVertical: 6, borderWidth: 1, borderColor: 'rgba(124,58,237,0.4)', alignItems: 'center', justifyContent: 'center' },
-  aiBtnTxt:     { color: '#a78bfa', fontSize: 13, fontWeight: '600' },
+  // AI card — luminous glass
+  aiCard:       { backgroundColor: C.glass, ...BLUR, borderRadius: 20, padding: 18, borderWidth: 1, borderColor: 'rgba(109,91,208,0.3)', ...GLASS_SHADOW },
+  aiBtn:        { backgroundColor: C.indigoSoft, borderRadius: 12, paddingHorizontal: 14, paddingVertical: 8, borderWidth: 1, borderColor: 'rgba(109,91,208,0.4)', alignItems: 'center', justifyContent: 'center' },
+  aiBtnTxt:     { color: C.indigoInk, fontSize: 13, fontWeight: '700' },
 });
 
 // ─────────────────────────────────────────────────────────────
@@ -4177,7 +4199,7 @@ const styles = StyleSheet.create({
   categoryBadge:      { flexDirection: 'row', alignItems: 'center', paddingHorizontal: 8, paddingVertical: 4, borderRadius: 6 },
   categoryText:       { fontSize: 10, fontWeight: '700', marginLeft: 4, textTransform: 'uppercase' },
   sharedBadge:        { flexDirection: 'row', alignItems: 'center', backgroundColor: '#F1F5F9', paddingHorizontal: 8, paddingVertical: 4, borderRadius: 6 },
-  sharedText:         { fontSize: 10, fontWeight: '600', color: '#475569', marginLeft: 4 },
+  sharedText:         { fontSize: 10, fontWeight: '600', color: '#9D98AD', marginLeft: 4 },
   modeBadge:          { padding: 6, borderRadius: 20 },
   cardTitle:          { fontSize: 18, fontWeight: '700', color: '#1E293B', marginBottom: 6 },
   versePreview:       { fontSize: 13, color: '#64748B', marginBottom: 15 },
@@ -4197,7 +4219,7 @@ const styles = StyleSheet.create({
   legendText:         { fontSize: 11, color: '#64748B' },
   crisisFilters:      { marginBottom: 16 },
   crisisChip:         { flexDirection: 'row', alignItems: 'center', gap: 6, paddingHorizontal: 14, paddingVertical: 8, borderRadius: 20, borderWidth: 1.5, borderColor: '#E2E8F0', backgroundColor: '#fff', marginRight: 8 },
-  crisisChipText:     { fontSize: 13, fontWeight: '600', color: '#475569' },
+  crisisChipText:     { fontSize: 13, fontWeight: '600', color: '#9D98AD' },
   crisisChipCount:    { fontSize: 12, fontWeight: '700', color: '#94A3B8' },
   victoriaButton:     { backgroundColor: '#7C3AED', padding: 16, borderRadius: 12, flexDirection: 'row', justifyContent: 'center', alignItems: 'center', gap: 10, marginBottom: 4 },
   victoriaButtonText: { color: '#fff', fontWeight: '700', fontSize: 15 },
@@ -4214,11 +4236,11 @@ const styles = StyleSheet.create({
   trendStatLabel:     { fontSize: 11, color: '#94A3B8', fontWeight: '600', marginTop: 2, textAlign: 'center' },
   trendSection:       { backgroundColor: '#fff', borderRadius: 12, padding: 16, marginBottom: 16 },
   trendSectionTitle:  { fontSize: 11, fontWeight: '700', color: '#94A3B8', letterSpacing: 1, marginBottom: 10 },
-  trendBody:          { fontSize: 15, color: '#334155', lineHeight: 22 },
+  trendBody:          { fontSize: 15, color: '#9D98AD', lineHeight: 22 },
   recommendationRow:  { flexDirection: 'row', alignItems: 'flex-start', gap: 12, marginBottom: 12 },
   recommendationBullet: { width: 24, height: 24, borderRadius: 12, backgroundColor: '#7C3AED', justifyContent: 'center', alignItems: 'center' },
   recommendationBulletText: { color: '#fff', fontSize: 12, fontWeight: '700' },
-  recommendationText: { flex: 1, fontSize: 14, color: '#334155', lineHeight: 20 },
+  recommendationText: { flex: 1, fontSize: 14, color: '#9D98AD', lineHeight: 20 },
   pastoralVerse:      { backgroundColor: '#F5F3FF', borderRadius: 12, padding: 20, borderLeftWidth: 3, borderLeftColor: '#7C3AED' },
   pastoralVerseRef:   { fontSize: 14, fontWeight: '800', color: '#7C3AED' },
   pastoralVerseText:  { fontSize: 16, color: '#3B0764', fontStyle: 'italic', lineHeight: 24, marginTop: 8 },
@@ -4229,9 +4251,9 @@ const styles = StyleSheet.create({
   modalTitle:         { fontSize: 24, fontWeight: '800', color: '#1E293B', textAlign: 'center', marginBottom: 20 },
   scriptureBox:       { backgroundColor: '#fff', padding: 24, borderRadius: 16, borderLeftWidth: 4, marginBottom: 24, shadowColor: '#000', shadowOpacity: 0.05, shadowRadius: 10 },
   scriptureRef:       { fontWeight: '700', fontSize: 14 },
-  scriptureText:      { fontSize: 18, color: '#334155', fontStyle: 'italic', lineHeight: 28, marginTop: 5 },
+  scriptureText:      { fontSize: 18, color: '#9D98AD', fontStyle: 'italic', lineHeight: 28, marginTop: 5 },
   meditationLabel:    { fontSize: 12, fontWeight: '700', color: '#94A3B8', marginBottom: 8, letterSpacing: 1 },
-  meditationText:     { fontSize: 18, color: '#334155', lineHeight: 30 },
+  meditationText:     { fontSize: 18, color: '#9D98AD', lineHeight: 30 },
   modalFooter:        { padding: 20, backgroundColor: '#fff', borderTopWidth: 1, borderTopColor: '#E2E8F0' },
   bigSuccessButton:   { backgroundColor: '#10B981', justifyContent: 'center', alignItems: 'center', padding: 18, borderRadius: 16 },
   bigButtonText:      { color: '#fff', fontSize: 18, fontWeight: '700' },

@@ -148,7 +148,7 @@ export default function LoginScreen() {
           <View style={s.heroWrap}>
             {/* Subtle radial glow behind the shield */}
             <View style={s.glow} />
-            <Ionicons name="shield" size={48} color="#7c3aed" />
+            <Ionicons name="shield" size={48} color="#6D5BD0" />
             <Text style={s.heroTitle}>War Room</Text>
             <Text style={s.heroTagline}>
               El ministerio de oración de tu iglesia,{'\n'}ordenado y en un solo lugar.
@@ -188,7 +188,7 @@ export default function LoginScreen() {
               <TextInput
                 style={[s.input, emailErr ? s.inputErr : null]}
                 placeholder="Email"
-                placeholderTextColor="#475569"
+                placeholderTextColor="#9D98AD"
                 value={email}
                 onChangeText={t => { setEmail(t); if (emailErr) setEmailErr(''); }}
                 autoCapitalize="none"
@@ -200,7 +200,7 @@ export default function LoginScreen() {
               <TextInput
                 style={[s.input, passErr ? s.inputErr : null]}
                 placeholder="Contraseña"
-                placeholderTextColor="#475569"
+                placeholderTextColor="#9D98AD"
                 value={password}
                 onChangeText={t => { setPassword(t); if (passErr) setPassErr(''); }}
                 secureTextEntry
@@ -236,7 +236,7 @@ export default function LoginScreen() {
 
               {/* Google */}
               <Pressable style={s.socialBtn} disabled>
-                <Ionicons name="logo-google" size={17} color="#94a3b8" />
+                <Ionicons name="logo-google" size={17} color="#2D2A3E" />
                 <Text style={s.socialBtnTxt}>Continuar con Google</Text>
               </Pressable>
 
@@ -258,7 +258,7 @@ export default function LoginScreen() {
               <TextInput
                 style={[s.input, nombreErr ? s.inputErr : null]}
                 placeholder="Nombre completo"
-                placeholderTextColor="#475569"
+                placeholderTextColor="#9D98AD"
                 value={nombre}
                 onChangeText={t => { setNombre(t); if (nombreErr) setNombreErr(''); }}
                 autoCapitalize="words"
@@ -269,7 +269,7 @@ export default function LoginScreen() {
               <TextInput
                 style={[s.input, emailErr ? s.inputErr : null]}
                 placeholder="Email"
-                placeholderTextColor="#475569"
+                placeholderTextColor="#9D98AD"
                 value={email}
                 onChangeText={t => { setEmail(t); if (emailErr) setEmailErr(''); }}
                 autoCapitalize="none"
@@ -281,7 +281,7 @@ export default function LoginScreen() {
               <TextInput
                 style={[s.input, passErr ? s.inputErr : null]}
                 placeholder="Contraseña (mínimo 8 caracteres)"
-                placeholderTextColor="#475569"
+                placeholderTextColor="#9D98AD"
                 value={password}
                 onChangeText={t => { setPassword(t); if (passErr) setPassErr(''); }}
                 secureTextEntry
@@ -291,7 +291,7 @@ export default function LoginScreen() {
               <TextInput
                 style={[s.input, confirmErr ? s.inputErr : null]}
                 placeholder="Confirmar contraseña"
-                placeholderTextColor="#475569"
+                placeholderTextColor="#9D98AD"
                 value={confirmPassword}
                 onChangeText={t => { setConfirmPassword(t); if (confirmErr) setConfirmErr(''); }}
                 secureTextEntry
@@ -323,8 +323,8 @@ export default function LoginScreen() {
 }
 
 const s = StyleSheet.create({
-  safe:   { flex: 1, backgroundColor: '#020617' },
-  scroll: { flexGrow: 1, paddingHorizontal: 28, paddingTop: 24, paddingBottom: 48 },
+  safe:   { flex: 1, backgroundColor: '#FBF7F0' },
+  scroll: { flexGrow: 1, paddingHorizontal: 28, paddingTop: 24, paddingBottom: 48, justifyContent: 'center', maxWidth: 440, width: '100%', alignSelf: 'center' },
 
   // ── Hero ──
   heroWrap: {
@@ -334,105 +334,109 @@ const s = StyleSheet.create({
   },
   glow: {
     position: 'absolute',
-    width: 200,
-    height: 200,
-    borderRadius: 100,
-    backgroundColor: 'rgba(124,58,237,0.08)',
-    top: 0,
+    width: 220,
+    height: 220,
+    borderRadius: 110,
+    backgroundColor: 'rgba(109,91,208,0.12)',
+    top: -10,
     alignSelf: 'center',
   },
   heroTitle: {
-    fontSize: 32,
-    fontFamily: 'serif',
+    fontSize: 36,
+    fontFamily: 'Georgia, serif',
     fontWeight: '700',
-    color: '#f8fafc',
-    marginTop: 16,
+    color: '#2D2A3E',
+    marginTop: 18,
     letterSpacing: -0.5,
   },
   heroTagline: {
-    fontSize: 14,
-    color: '#475569',
+    fontSize: 15,
+    color: '#6B6680',
     textAlign: 'center',
-    lineHeight: 22,
-    marginTop: 8,
+    lineHeight: 23,
+    marginTop: 10,
     paddingHorizontal: 20,
   },
   heroDivider: {
     height: 1,
-    backgroundColor: 'rgba(255,255,255,0.06)',
-    marginVertical: 24,
+    backgroundColor: 'rgba(45,42,62,0.08)',
+    marginVertical: 28,
   },
 
   // ── Tab switcher ──
   tabRow: {
     flexDirection: 'row',
-    backgroundColor: 'rgba(255,255,255,0.06)',
-    borderRadius: 12,
+    backgroundColor: 'rgba(255,255,255,0.6)',
+    borderWidth: 1,
+    borderColor: 'rgba(255,255,255,0.9)',
+    borderRadius: 16,
     padding: 4,
-    marginBottom: 24,
+    marginBottom: 26,
   },
-  tabPill:          { flex: 1, paddingVertical: 10, paddingHorizontal: 20, borderRadius: 10, alignItems: 'center' },
-  tabPillActive:    { backgroundColor: '#7c3aed' },
-  tabPillTxt:       { fontSize: 15, color: '#64748b' },
-  tabPillTxtActive: { color: '#fff', fontWeight: '600', fontSize: 15 },
+  tabPill:          { flex: 1, paddingVertical: 11, paddingHorizontal: 20, borderRadius: 12, alignItems: 'center' },
+  tabPillActive:    { backgroundColor: '#6D5BD0' },
+  tabPillTxt:       { fontSize: 15, color: '#6B6680', fontWeight: '500' },
+  tabPillTxtActive: { color: '#fff', fontWeight: '700', fontSize: 15 },
 
   // Welcome back
-  welcome: { fontSize: 14, color: '#a78bfa', textAlign: 'center', fontStyle: 'italic', marginBottom: 16 },
+  welcome: { fontSize: 15, color: '#4B3FA6', textAlign: 'center', fontStyle: 'italic', marginBottom: 18 },
 
-  // Inputs
+  // Inputs — glass
   input: {
-    backgroundColor: 'rgba(255,255,255,0.05)',
+    backgroundColor: 'rgba(255,255,255,0.7)',
     borderWidth: 1,
-    borderColor: 'rgba(255,255,255,0.10)',
+    borderColor: 'rgba(255,255,255,0.9)',
     borderRadius: 16,
     paddingHorizontal: 16,
-    paddingVertical: 13,
-    color: '#f1f5f9',
+    paddingVertical: 14,
+    color: '#2D2A3E',
     fontSize: 16,
-    marginBottom: 4,
+    marginBottom: 6,
+    ...(Platform.OS === 'web' ? { outlineStyle: 'none' as any, boxShadow: '0 4px 16px rgba(45,42,62,0.05)' as any } : {}),
   },
-  inputErr: { borderColor: '#f87171' },
-  fieldErr: { color: '#f87171', fontSize: 12, marginBottom: 10, marginLeft: 2 },
+  inputErr: { borderColor: '#E8846B' },
+  fieldErr: { color: '#C65A3D', fontSize: 12, marginBottom: 10, marginLeft: 2 },
 
   // Message
-  msg:   { fontSize: 13, color: '#f87171', textAlign: 'center', marginVertical: 8 },
-  msgOk: { color: '#34d399' },
+  msg:   { fontSize: 13, color: '#C65A3D', textAlign: 'center', marginVertical: 8 },
+  msgOk: { color: '#3A6E60' },
 
   // Primary button
   primaryBtn: {
-    backgroundColor: '#7c3aed',
+    backgroundColor: '#6D5BD0',
     borderRadius: 16,
     height: 56,
     alignItems: 'center',
     justifyContent: 'center',
-    marginTop: 12,
+    marginTop: 14,
     marginBottom: 8,
+    ...(Platform.OS === 'web' ? { boxShadow: '0 8px 24px rgba(109,91,208,0.35)' as any } : {}),
   },
-  primaryBtnTxt: { color: '#fff', fontWeight: '600', fontSize: 18 },
+  primaryBtnTxt: { color: '#fff', fontWeight: '700', fontSize: 18 },
 
   // Divider
-  divider: { flexDirection: 'row', alignItems: 'center', marginVertical: 20, gap: 10 },
-  divLine: { flex: 1, height: 1, backgroundColor: '#334155' },
-  divTxt:  { color: '#334155', fontSize: 12 },
+  divider: { flexDirection: 'row', alignItems: 'center', marginVertical: 22, gap: 10 },
+  divLine: { flex: 1, height: 1, backgroundColor: 'rgba(45,42,62,0.12)' },
+  divTxt:  { color: '#9D98AD', fontSize: 12 },
 
-  // Social buttons
+  // Social buttons — glass
   socialBtn: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: 'rgba(255,255,255,0.06)',
+    backgroundColor: 'rgba(255,255,255,0.6)',
     borderWidth: 1,
-    borderColor: 'rgba(255,255,255,0.10)',
+    borderColor: 'rgba(255,255,255,0.9)',
     borderRadius: 14,
-    height: 48,
+    height: 50,
     marginBottom: 10,
     gap: 10,
   },
-  socialBtnTxt: { color: '#94a3b8', fontSize: 15, fontWeight: '500' },
-  appleLogo:    { fontSize: 17, color: '#94a3b8' },
+  socialBtnTxt: { color: '#2D2A3E', fontSize: 15, fontWeight: '600' },
+  appleLogo:    { fontSize: 17, color: '#2D2A3E' },
 
   // Links
   linkRow:   { alignItems: 'center', paddingVertical: 10 },
-  forgotTxt: { color: '#6d28d9', fontSize: 13 },
-  switchTxt: { color: '#475569', fontSize: 13 },
+  forgotTxt: { color: '#6D5BD0', fontSize: 13, fontWeight: '600' },
+  switchTxt: { color: '#6B6680', fontSize: 13 },
 });
