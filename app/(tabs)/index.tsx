@@ -1433,35 +1433,35 @@ function WebCRM() {
     const step = STEPS[onboardStep];
     const last = onboardStep === STEPS.length - 1;
     return (
-      <View style={[w.root, { flexDirection: 'column', justifyContent: 'center', alignItems: 'center', padding: 28 }]}>
-        <View style={{ maxWidth: 420, width: '100%' as any, alignItems: 'center' }}>
-          <View style={[{ width: 88, height: 88, borderRadius: 28, alignItems: 'center', justifyContent: 'center', marginBottom: 28, ...GLASS_SHADOW },
+      <View style={[w.root, { flexDirection: 'column', justifyContent: 'center', alignItems: 'center', padding: 24 }]}>
+        <View style={[{ maxWidth: 440, width: '100%' as any, alignItems: 'center', borderRadius: 28, paddingVertical: 48, paddingHorizontal: 28, backgroundColor: C.glass, borderWidth: 1, borderColor: C.glassLine, ...BLUR, ...GLASS_SHADOW }]}>
+          <View style={[{ width: 112, height: 112, borderRadius: 34, alignItems: 'center', justifyContent: 'center', marginBottom: 32, ...GLASS_SHADOW },
             Platform.OS === 'web' ? ({ backgroundImage: `linear-gradient(145deg, ${step.grad[0]}, ${step.grad[1]})` } as any) : { backgroundColor: step.grad[0] }]}>
-            <Ionicons name={step.icon as any} size={38} color="#fff" />
+            <Ionicons name={step.icon as any} size={50} color="#fff" />
           </View>
-          <Text style={{ fontFamily: 'Georgia, serif', fontSize: 28, fontWeight: '700', color: '#2D2A3E', textAlign: 'center', letterSpacing: -0.4 }}>
+          <Text style={{ fontFamily: 'Georgia, serif', fontSize: 34, fontWeight: '700', color: '#2D2A3E', textAlign: 'center', letterSpacing: -0.5, lineHeight: 40 }}>
             {step.title}
           </Text>
-          <Text style={{ fontSize: 15, color: '#6B6680', textAlign: 'center', lineHeight: 23, marginTop: 14, maxWidth: 340 }}>
+          <Text style={{ fontSize: 18, color: '#6B6680', textAlign: 'center', lineHeight: 28, marginTop: 18, maxWidth: 360 }}>
             {step.body}
           </Text>
 
           {/* Progress dots */}
-          <View style={{ flexDirection: 'row', gap: 8, marginTop: 32, marginBottom: 32 }}>
+          <View style={{ flexDirection: 'row', gap: 9, marginTop: 40, marginBottom: 36 }}>
             {STEPS.map((_, i) => (
-              <View key={i} style={{ width: i === onboardStep ? 22 : 8, height: 8, borderRadius: 4, backgroundColor: i === onboardStep ? '#6D5BD0' : '#D9D3EA' }} />
+              <View key={i} style={{ width: i === onboardStep ? 26 : 9, height: 9, borderRadius: 5, backgroundColor: i === onboardStep ? '#6D5BD0' : '#D9D3EA' }} />
             ))}
           </View>
 
           <Pressable
-            style={[w.victoriaBtn, { backgroundColor: '#6D5BD0', width: '100%' as any }]}
+            style={[w.victoriaBtn, { backgroundColor: '#6D5BD0', width: '100%' as any, height: 58 }]}
             onPress={() => { if (last) finishOnboarding(); else setOnboardStep(s => s + 1); }}
           >
-            <Text style={[w.victoriaTxt, { color: '#fff' }]}>{last ? 'Comenzar' : 'Siguiente'}</Text>
+            <Text style={[w.victoriaTxt, { color: '#fff', fontSize: 18 }]}>{last ? 'Comenzar' : 'Siguiente'}</Text>
           </Pressable>
           {!last && (
-            <Pressable onPress={finishOnboarding} style={{ marginTop: 16 }}>
-              <Text style={{ color: '#9D98AD', fontSize: 13 }}>Saltar</Text>
+            <Pressable onPress={finishOnboarding} style={{ marginTop: 18 }}>
+              <Text style={{ color: '#9D98AD', fontSize: 15 }}>Saltar</Text>
             </Pressable>
           )}
         </View>
@@ -1570,26 +1570,34 @@ function WebCRM() {
             </View>
           </View>
           <View style={w.sidebarDivider} />
-          {MEMBER_CIRCLES.map(c => (
-            <Pressable
-              key={c.key}
-              style={[w.navItem, memberCircle === c.key && w.navItemActive]}
-              onPress={() => {
-                // Protect unsaved petition text from being silently discarded
-                if (memberShowForm && memberContent.trim() &&
-                    typeof window !== 'undefined' &&
-                    !window.confirm('Tienes una petición sin guardar. ¿Descartarla y cambiar de espacio?')) {
-                  return;
-                }
-                setMemberCircle(c.key as any); setMemberShowForm(false); setCircleTab('members'); scrollToContent();
-              }}
-            >
-              <Ionicons name={c.icon as any} size={18} color={memberCircle === c.key ? '#4B3FA6' : '#9D98AD'} />
-              <Text style={[w.navLabel, memberCircle === c.key && w.navLabelActive]}>{c.label}</Text>
-            </Pressable>
-          ))}
+          {/* Circle switcher: vertical list on desktop, horizontal pill strip on mobile */}
+          <View style={IS_NARROW ? ({ flexDirection: 'row', flexWrap: 'wrap', gap: 8 } as any) : undefined}>
+          {MEMBER_CIRCLES.map(c => {
+            const activeC = memberCircle === c.key;
+            const onPick = () => {
+              if (memberShowForm && memberContent.trim() &&
+                  typeof window !== 'undefined' &&
+                  !window.confirm('Tienes una petición sin guardar. ¿Descartarla y cambiar de espacio?')) return;
+              setMemberCircle(c.key as any); setMemberShowForm(false); setCircleTab('members'); scrollToContent();
+            };
+            return IS_NARROW ? (
+              <Pressable key={c.key} onPress={onPick}
+                style={[{ flexDirection: 'row', alignItems: 'center', gap: 6, paddingHorizontal: 14, paddingVertical: 9, borderRadius: 99, borderWidth: 1 },
+                  activeC ? { backgroundColor: '#6D5BD0', borderColor: '#6D5BD0' } : { backgroundColor: C.glassSoft, borderColor: C.hairline }]}>
+                <Ionicons name={c.icon as any} size={16} color={activeC ? '#fff' : '#9D98AD'} />
+                <Text style={{ fontSize: 13, fontWeight: '600', color: activeC ? '#fff' : '#6B6680' }}>{c.label}</Text>
+              </Pressable>
+            ) : (
+              <Pressable key={c.key} style={[w.navItem, activeC && w.navItemActive]} onPress={onPick}>
+                <Ionicons name={c.icon as any} size={18} color={activeC ? '#4B3FA6' : '#9D98AD'} />
+                <Text style={[w.navLabel, activeC && w.navLabelActive]}>{c.label}</Text>
+              </Pressable>
+            );
+          })}
+          </View>
 
-          {/* Mi equipo section */}
+          {/* Mi equipo section — full detail on desktop; mobile keeps only join-code below */}
+          {!IS_NARROW && <>
           <View style={w.sidebarDivider} />
           <Text style={[w.sectionLbl, { marginBottom: 8, marginLeft: 4 }]}>MI EQUIPO</Text>
 
@@ -1638,8 +1646,9 @@ function WebCRM() {
               );
             })
           )}
+          </>}
 
-          {/* Ministry join by code */}
+          {/* Ministry join by code — important, visible on all screens */}
           {circles.some((c: any) => c.circle_type === 'ministry') ? (
             <Text style={{ color: '#4ade80', fontSize: 12, marginBottom: 10, marginLeft: 4 }}>✓ Conectado a tu ministerio</Text>
           ) : joinCodeSuccess ? (
@@ -1669,13 +1678,15 @@ function WebCRM() {
             </View>
           )}
 
-          <Pressable
-            style={[w.navItem, { borderStyle: 'dashed', borderWidth: 1, borderColor: '#9D98AD', borderRadius: 8 }]}
-            onPress={() => { setCircleTab('add'); setMemberShowForm(false); }}
-          >
-            <Ionicons name="person-add-outline" size={16} color="#9D98AD" />
-            <Text style={[w.navLabel, { fontSize: 12 }]}>+ Agregar miembro</Text>
-          </Pressable>
+          {!IS_NARROW && (
+            <Pressable
+              style={[w.navItem, { borderStyle: 'dashed', borderWidth: 1, borderColor: '#9D98AD', borderRadius: 8 }]}
+              onPress={() => { setCircleTab('add'); setMemberShowForm(false); }}
+            >
+              <Ionicons name="person-add-outline" size={16} color="#9D98AD" />
+              <Text style={[w.navLabel, { fontSize: 12 }]}>+ Agregar miembro</Text>
+            </Pressable>
+          )}
 
           <View style={{ flex: 1 }} />
           <Pressable style={w.signOutBtn} onPress={openProfileEdit}>
