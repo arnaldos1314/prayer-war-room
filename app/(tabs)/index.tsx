@@ -394,6 +394,15 @@ function WebCRM() {
       }, 60);
     }
   };
+  // Scroll to a specific anchor id (e.g. the new-petition form) on narrow screens.
+  const scrollToId = (id: string) => {
+    if (IS_NARROW && typeof document !== 'undefined') {
+      setTimeout(() => {
+        const el = document.getElementById(id);
+        if (el && (el as any).scrollIntoView) (el as any).scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 120);
+    }
+  };
 
   const STATUS_KEYS: readonly NavKey[] = ['incoming', 'in_battle', 'victory'];
   const statusFilter = STATUS_KEYS.includes(activeNav) ? activeNav : undefined;
@@ -1507,7 +1516,15 @@ function WebCRM() {
             <Pressable
               key={c.key}
               style={[w.navItem, memberCircle === c.key && w.navItemActive]}
-              onPress={() => { setMemberCircle(c.key as any); setMemberShowForm(false); setCircleTab('members'); scrollToContent(); }}
+              onPress={() => {
+                // Protect unsaved petition text from being silently discarded
+                if (memberShowForm && memberContent.trim() &&
+                    typeof window !== 'undefined' &&
+                    !window.confirm('Tienes una petición sin guardar. ¿Descartarla y cambiar de espacio?')) {
+                  return;
+                }
+                setMemberCircle(c.key as any); setMemberShowForm(false); setCircleTab('members'); scrollToContent();
+              }}
             >
               <Ionicons name={c.icon as any} size={18} color={memberCircle === c.key ? '#4B3FA6' : '#9D98AD'} />
               <Text style={[w.navLabel, memberCircle === c.key && w.navLabelActive]}>{c.label}</Text>
@@ -1623,7 +1640,7 @@ function WebCRM() {
             <Text style={{ color: '#2D2A3E', fontFamily: 'Georgia, serif', fontSize: 20, fontWeight: '700', flex: 1 }}>
               {MEMBER_CIRCLES.find(c => c.key === memberCircle)?.label ?? 'Personal'}
             </Text>
-            <Pressable style={w.newBtn} onPress={() => setMemberShowForm(v => !v)}>
+            <Pressable style={w.newBtn} onPress={() => { const opening = !memberShowForm; setMemberShowForm(opening); if (opening) scrollToId('member-form-anchor'); }}>
               <Ionicons name={memberShowForm ? 'close' : 'add'} size={16} color="#fff" />
               <Text style={w.newBtnTxt}>{memberShowForm ? 'Cancelar' : 'Nueva Petición'}</Text>
             </Pressable>
@@ -1648,7 +1665,7 @@ function WebCRM() {
                   </Text>
                   <Pressable
                     style={[w.newBtn, { marginTop: 24, paddingHorizontal: 24, paddingVertical: 12 }]}
-                    onPress={() => { setMemberShowForm(true); setCircleTab('members'); }}
+                    onPress={() => { setMemberShowForm(true); setCircleTab('members'); scrollToId('member-form-anchor'); }}
                   >
                     <Ionicons name="add" size={18} color="#fff" />
                     <Text style={[w.newBtnTxt, { fontSize: 15 }]}>Nueva Petición</Text>
@@ -1755,7 +1772,7 @@ function WebCRM() {
             </View>
 
             {/* Form panel + AI overlay */}
-            <View style={w.detail}>
+            <View style={w.detail} nativeID="member-form-anchor">
               {editingPrayer ? (
                 /* ── Edit prayer request ── */
                 <ScrollView contentContainerStyle={{ padding: 24, paddingBottom: 40 }}>
@@ -2053,6 +2070,18 @@ function WebCRM() {
                     {MEMBER_CIRCLES.find(c => c.key === memberCircle)?.label}
                   </Text>
 
+                  {/* Petition text comes FIRST — that's what the person wants to say */}
+                  <Text style={w.sectionLbl}>¿POR QUÉ QUIERES ORAR?</Text>
+                  <TextInput
+                    style={[w.noteInput as any, { minHeight: 120, marginBottom: 20 }]}
+                    placeholder="Escribe tu petición de oración…"
+                    placeholderTextColor="#9D98AD"
+                    value={memberContent}
+                    onChangeText={setMemberContent}
+                    multiline
+                    textAlignVertical="top"
+                  />
+
                   <Text style={w.sectionLbl}>CATEGORÍA</Text>
                   <View style={{ flexDirection: 'row', flexWrap: 'wrap' as any, gap: 8, marginBottom: 16 }}>
                     {NEW_CATS.map(cat => (
@@ -2064,18 +2093,7 @@ function WebCRM() {
                     ))}
                   </View>
 
-                  <Text style={w.sectionLbl}>PETICIÓN</Text>
-                  <TextInput
-                    style={[w.noteInput as any, { minHeight: 100, marginBottom: 16 }]}
-                    placeholder="Escribe tu petición…"
-                    placeholderTextColor="#9D98AD"
-                    value={memberContent}
-                    onChangeText={setMemberContent}
-                    multiline
-                    textAlignVertical="top"
-                  />
-
-                  <Text style={w.sectionLbl}>VISIBILIDAD</Text>
+                  <Text style={w.sectionLbl}>¿QUIÉN PUEDE VERLA?</Text>
                   {VIS_OPTIONS.map(v => (
                     <Pressable
                       key={v.key}
