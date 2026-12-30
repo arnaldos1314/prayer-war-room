@@ -1,3 +1,4 @@
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import { Ionicons, MaterialCommunityIcons } from '@expo/vector-icons';
 import { User } from '@supabase/supabase-js';
 import * as Speech from 'expo-speech';
@@ -434,6 +435,17 @@ function WebCRM() {
   const [currentUserName, setCurrentUserName] = useState('');
   const [profile,         setProfile]         = useState<{ id?: string; full_name?: string | null; role?: string; church?: string | null; country?: string | null; phone?: string | null; city?: string | null } | null>(null);
   const [profileLoading,  setProfileLoading]  = useState(true);
+
+  // Onboarding — first-run 3-step welcome
+  const [onboardingDone, setOnboardingDone] = useState<boolean | null>(null);
+  const [onboardStep, setOnboardStep] = useState(0);
+  useEffect(() => {
+    AsyncStorage.getItem('@war_room_onboarded').then(v => setOnboardingDone(v === 'true'));
+  }, []);
+  const finishOnboarding = () => {
+    AsyncStorage.setItem('@war_room_onboarded', 'true');
+    setOnboardingDone(true);
+  };
 
   // Ajustes — role management
   const [allProfiles,     setAllProfiles]     = useState<any[]>([]);
@@ -1330,8 +1342,8 @@ function WebCRM() {
   const selectedCatColor = selected ? (CAT_COLORS[selected.category ?? ''] ?? '#6D5BD0') : '#6D5BD0';
   const statusStep = selected ? getStatusStep(selected) : 0;
 
-  // ── Loading gate — wait for profile fetch before rendering anything ──
-  if (profileLoading) {
+  // ── Loading gate — wait for profile fetch and onboarding flag before rendering ──
+  if (profileLoading || onboardingDone === null) {
     return (
       <View style={[w.root, { justifyContent: 'center', alignItems: 'center' }]}>
         <ActivityIndicator color="#6D5BD0" size="large" />
@@ -1407,6 +1419,52 @@ function WebCRM() {
             <Text style={{ color: '#9D98AD', fontSize: 13 }}>Cerrar sesión</Text>
           </Pressable>
         </ScrollView>
+      </View>
+    );
+  }
+
+  // ── First-run onboarding (3 steps) — shown once per device after profile is set ──
+  if (onboardingDone === false) {
+    const STEPS = [
+      { icon: 'heart', grad: ['#6D5BD0', '#8B7FE8'], title: 'Tu cuarto de guerra', body: 'Un espacio para llevar tus peticiones a Dios, por categorías, y ver cómo Él responde.' },
+      { icon: 'users-group', grad: ['#E8846B', '#F0997B'], title: 'Oren juntos', body: 'Comparte peticiones con tu familia, tus amigos o toda la congregación. Nadie ora solo.' },
+      { icon: 'trophy', grad: ['#C99A3E', '#E0B85C'], title: 'Celebra las victorias', body: 'Marca cada oración respondida y comparte tu testimonio. Cada victoria fortalece la fe.' },
+    ] as const;
+    const step = STEPS[onboardStep];
+    const last = onboardStep === STEPS.length - 1;
+    return (
+      <View style={[w.root, { flexDirection: 'column', justifyContent: 'center', alignItems: 'center', padding: 28 }]}>
+        <View style={{ maxWidth: 420, width: '100%' as any, alignItems: 'center' }}>
+          <View style={[{ width: 88, height: 88, borderRadius: 28, alignItems: 'center', justifyContent: 'center', marginBottom: 28, ...GLASS_SHADOW },
+            Platform.OS === 'web' ? ({ backgroundImage: `linear-gradient(145deg, ${step.grad[0]}, ${step.grad[1]})` } as any) : { backgroundColor: step.grad[0] }]}>
+            <Ionicons name={step.icon as any} size={38} color="#fff" />
+          </View>
+          <Text style={{ fontFamily: 'Georgia, serif', fontSize: 28, fontWeight: '700', color: '#2D2A3E', textAlign: 'center', letterSpacing: -0.4 }}>
+            {step.title}
+          </Text>
+          <Text style={{ fontSize: 15, color: '#6B6680', textAlign: 'center', lineHeight: 23, marginTop: 14, maxWidth: 340 }}>
+            {step.body}
+          </Text>
+
+          {/* Progress dots */}
+          <View style={{ flexDirection: 'row', gap: 8, marginTop: 32, marginBottom: 32 }}>
+            {STEPS.map((_, i) => (
+              <View key={i} style={{ width: i === onboardStep ? 22 : 8, height: 8, borderRadius: 4, backgroundColor: i === onboardStep ? '#6D5BD0' : '#D9D3EA' }} />
+            ))}
+          </View>
+
+          <Pressable
+            style={[w.victoriaBtn, { backgroundColor: '#6D5BD0', width: '100%' as any }]}
+            onPress={() => { if (last) finishOnboarding(); else setOnboardStep(s => s + 1); }}
+          >
+            <Text style={[w.victoriaTxt, { color: '#fff' }]}>{last ? 'Comenzar' : 'Siguiente'}</Text>
+          </Pressable>
+          {!last && (
+            <Pressable onPress={finishOnboarding} style={{ marginTop: 16 }}>
+              <Text style={{ color: '#9D98AD', fontSize: 13 }}>Saltar</Text>
+            </Pressable>
+          )}
+        </View>
       </View>
     );
   }
