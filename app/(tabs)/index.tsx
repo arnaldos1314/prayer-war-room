@@ -934,14 +934,21 @@ function WebCRM() {
 
   const handleMemberSubmit = async () => {
     if (!memberContent.trim()) { setMemberErr('Escribe tu petición.'); return; }
-    if (!currentUserId) return;
+    // Resolve the user id defensively — don't bail silently if state hasn't hydrated
+    let uid = currentUserId;
+    if (!uid) {
+      const { data: { user } } = await supabase.auth.getUser();
+      uid = user?.id ?? null;
+      if (uid) setCurrentUserId(uid);
+    }
+    if (!uid) { setMemberErr('Tu sesión expiró. Vuelve a entrar.'); return; }
     setMemberSubmitting(true); setMemberErr('');
     const savedContent = memberContent.trim();
     const savedCat = memberCat;
     try {
       const spaceMap: Record<string, string> = { personal: 'personal', family: 'family', friends: 'family', ministry: 'ministry' };
-      const { data: inserted } = await supabase.from('prayer_requests').insert({
-        user_id:      currentUserId,
+      const { data: inserted, error: insErr } = await supabase.from('prayer_requests').insert({
+        user_id:      uid,
         space_type:   spaceMap[memberCircle] ?? 'personal',
         category:     memberCat,
         title:        memberAnonymous ? null : (currentUserName.trim() || null),
@@ -954,6 +961,13 @@ function WebCRM() {
         wall_approved: false,
         pray_count:   0,
       }).select('id').single();
+
+      // Surface a real failure instead of silently clearing the form
+      if (insErr || !inserted) {
+        setMemberErr(insErr?.message ?? 'No se pudo guardar. Intenta de nuevo.');
+        setMemberSubmitting(false);
+        return;
+      }
 
       setMemberContent(''); setMemberUrgent(false); setMemberCat('salud');
       setMemberVisibility('private'); setMemberAnonymous(false);
@@ -4257,7 +4271,7 @@ const w = StyleSheet.create({
 
   // Detail panel — glass
   detail:      IS_NARROW
-    ? { width: '100%' as any, backgroundColor: C.glass, ...BLUR, borderTopWidth: 1, borderTopColor: C.hairline }
+    ? { width: '100%' as any, minHeight: 620, backgroundColor: C.glass, ...BLUR, borderTopWidth: 1, borderTopColor: C.hairline }
     : { width: 340, backgroundColor: C.glass, ...BLUR, borderLeftWidth: 1, borderLeftColor: C.hairline },
   detailEmpty: { color: C.ink3, fontSize: 15, marginTop: 12 },
   detailName:  { color: C.ink, fontSize: 19, fontWeight: '700', flex: 1 },
